@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hephaestus-forge.local/schemas/stage1a_execution_audit.schema.json",
+  "title": "Scenario execution replay audit binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "scenario", "adv_cap", "commission_multiplier", "tax_multiplier", "slippage_multiplier",
+               "data_snapshot_sha256", "calendar_sha256", "forge_commit", "atropos_commit",
+               "comparison_record_count", "unexplained_differences"],
+  "properties": {
+    "status": {"enum": ["PASS", "FAIL"]},
+    "scenario": {"enum": ["base", "cost_stress", "capacity_stress", "combined_severe"]},
+    "adv_cap": {"type": "number", "minimum": 0, "maximum": 1},
+    "commission_multiplier": {"type": "number", "exclusiveMinimum": 0},
+    "tax_multiplier": {"type": "number", "exclusiveMinimum": 0},
+    "slippage_multiplier": {"type": "number", "exclusiveMinimum": 0},
+    "data_snapshot_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "calendar_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "forge_commit": {"type": "string", "minLength": 1},
+    "atropos_commit": {"type": "string", "minLength": 1},
+    "comparison_record_count": {"type": "integer", "minimum": 1},
+    "unexplained_differences": {"type": "integer", "minimum": 0}
+  }
+}

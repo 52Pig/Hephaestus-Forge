@@ -1,0 +1,87 @@
+# coding=utf8
+"""
+预测器推理配置文件
+位置：Hephaestus-Forge/inference/inference_config.yaml
+"""
+# inference_config.yaml
+# 预测器推理配置
+
+data:
+  # 2025年回测数据目录
+  data_dir: "D:/tool/dataset/source_data/inference_data/2025"
+
+  # 数值特征（需要和训练时保持一致）
+  numerical_features:
+  - last_price
+  - price_mean
+  - volume_total
+  - log_return_mean
+  - log_return_std
+  - log_return_skew
+  - log_return_kurtosis
+  - log_return_range
+  - log_return_positive_ratio
+  - volatility
+  - price_range
+  - price_range_ratio
+
+  # 预测目标（需要和训练时保持一致）
+  target_columns:
+    - "intraday_buy_timing"
+    - "next_day_log_return"
+    - "mid_long_log_return"
+    - "max_drawdown"
+    - "sector_strength"
+    - "excess_log_return_over_sectors"
+    - "market_positive_log_return_ratio_2d"
+
+  # 数据标准化
+  normalize_features: true
+  feature_scaler_type: "standard"
+
+  # 数据分割比例（仅用于数据验证，推理时使用所有数据）
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+model:
+  # 模型设备
+  device: "cuda"
+
+  # 预测器参数（需要和训练时保持一致）
+  predictor_hidden_dims: [512, 256, 128]
+  predictor_dropout_rate: 0.2
+  predictor_use_batch_norm: true
+  sector_embedding_dim: 32
+  lstm_hidden_size: 128
+  lstm_num_layers: 2
+  attention_heads: 4
+
+  # 损失权重（需要和训练时保持一致）
+  loss_weights:
+    intraday_buy_timing: 2.0
+    next_day_log_return: 1.5
+    mid_long_log_return: 1.0
+    max_drawdown: 0.8
+    sector_strength: 0.5
+    excess_log_return_over_sectors: 1.2
+    market_positive_log_return_ratio_2d: 0.7
+
+training:
+  # 训练参数（仅用于参考）
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  use_scheduler: true
+
+inference:
+  # 推理参数
+  batch_size: 64
+  save_predictions: true
+  run_backtest: true
+  visualization: true
+
+  # 回测参数
+  backtest_threshold: 0.7
+  risk_free_rate: 0.02
+  trading_days: 252

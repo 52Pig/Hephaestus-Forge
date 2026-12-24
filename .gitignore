@@ -1,0 +1,50 @@
+﻿# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+/top10_ranker/data/binary_cache_train_v9/
+/top10_ranker/data/binary_cache_val_v9/
+
+# Local training and inference results
+/output/
+
+# Local datasets, model weights, caches and experiment outputs
+*.npy
+*.npz
+*.pt
+*.pth
+*.pkl
+*.pickle
+*.ckpt
+*.onnx
+*.engine
+*.bin
+*.joblib
+*.lock
+*.log
+*.err
+*.tmp
+*.csv
+*.jsonl
+data/**/cache/
+data/**/binary_cache*/
+experiments/**/output/
+experiments/**/outputs/
+experiments/**/results/
+experiments/**/artifacts/
+experiments/**/checkpoints/
+experiments/**/cache/
+archive/**/__pycache__/
+
+# Domain-local runtime artifacts are kept outside the source package.
+/top10_ranker/data/binary_cache_*/
+/top10_ranker/checkpoints*/
+/top10_ranker/output/
+/top10_ranker/export/

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hephaestus-forge.local/schemas/stage1a_validation_selection.schema.json",
+  "title": "Validation-only rule baseline selection record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["selected_rule_id", "candidate_id_excluded", "frozen_at", "validation_period_end",
+               "selection_scope", "selected_from_validation_only", "eligible_rule_ids"],
+  "properties": {
+    "selected_rule_id": {"type": "string", "minLength": 1},
+    "candidate_id_excluded": {"type": "string", "minLength": 1},
+    "frozen_at": {"type": "string", "format": "date-time"},
+    "validation_period_end": {"type": "string", "format": "date"},
+    "selection_scope": {"const": "preregistered_rule_baselines_only"},
+    "selected_from_validation_only": {"const": true},
+    "eligible_rule_ids": {"type": "array", "uniqueItems": true, "minItems": 1,
+                           "items": {"type": "string", "minLength": 1}}
+  }
+}

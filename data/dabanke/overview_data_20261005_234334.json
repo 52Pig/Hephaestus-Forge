@@ -1,0 +1,291 @@
+[
+  {
+    "type": "一字板",
+    "stock_count": 5,
+    "stocks": [
+      {
+        "code": "002058.SZ",
+        "name": ""
+      },
+      {
+        "code": "605303.SH",
+        "name": ""
+      },
+      {
+        "code": "600825.SH",
+        "name": ""
+      },
+      {
+        "code": "605388.SH",
+        "name": ""
+      },
+      {
+        "code": "600241.SH",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "type": "T字板",
+    "stock_count": 1,
+    "stocks": [
+      {
+        "code": "002242.SZ",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "type": "烂板回封",
+    "stock_count": 3,
+    "stocks": [
+      {
+        "code": "000692.SZ",
+        "name": ""
+      },
+      {
+        "code": "600059.SH",
+        "name": ""
+      },
+      {
+        "code": "605287.SH",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "type": "尾盘板",
+    "stock_count": 0,
+    "stocks": []
+  },
+  {
+    "type": "地天板",
+    "stock_count": 1,
+    "stocks": [
+      {
+        "code": "000011.SZ",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "type": "反包板",
+    "stock_count": 0,
+    "stocks": []
+  },
+  {
+    "type": "大长腿",
+    "stock_count": 6,
+    "stocks": [
+      {
+        "code": "000504.SZ",
+        "name": ""
+      },
+      {
+        "code": "000678.SZ",
+        "name": ""
+      },
+      {
+        "code": "000011.SZ",
+        "name": ""
+      },
+      {
+        "code": "600383.SH",
+        "name": ""
+      },
+      {
+        "code": "002244.SZ",
+        "name": ""
+      },
+      {
+        "code": "600657.SH",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "type": "放量突破",
+    "stock_count": 27,
+    "stocks": [
+      {
+        "code": "301190.SZ",
+        "name": ""
+      },
+      {
+        "code": "688806.SH",
+        "name": ""
+      },
+      {
+        "code": "300893.SZ",
+        "name": ""
+      },
+      {
+        "code": "688265.SH",
+        "name": ""
+      },
+      {
+        "code": "000692.SZ",
+        "name": ""
+      },
+      {
+        "code": "001318.SZ",
+        "name": ""
+      },
+      {
+        "code": "002164.SZ",
+        "name": ""
+      },
+      {
+        "code": "002242.SZ",
+        "name": ""
+      },
+      {
+        "code": "603739.SH",
+        "name": ""
+      },
+      {
+        "code": "002866.SZ",
+        "name": ""
+      },
+      {
+        "code": "600663.SH",
+        "name": ""
+      },
+      {
+        "code": "603200.SH",
+        "name": ""
+      },
+      {
+        "code": "600131.SH",
+        "name": ""
+      },
+      {
+        "code": "603590.SH",
+        "name": ""
+      },
+      {
+        "code": "002454.SZ",
+        "name": ""
+      },
+      {
+        "code": "002962.SZ",
+        "name": ""
+      },
+      {
+        "code": "001266.SZ",
+        "name": ""
+      },
+      {
+        "code": "600081.SH",
+        "name": ""
+      },
+      {
+        "code": "603948.SH",
+        "name": ""
+      },
+      {
+        "code": "000678.SZ",
+        "name": ""
+      },
+      {
+        "code": "600592.SH",
+        "name": ""
+      },
+      {
+        "code": "603188.SH",
+        "name": ""
+      },
+      {
+        "code": "600072.SH",
+        "name": ""
+      },
+      {
+        "code": "000011.SZ",
+        "name": ""
+      },
+      {
+        "code": "002188.SZ",
+        "name": ""
+      },
+      {
+        "code": "600241.SH",
+        "name": ""
+      },
+      {
+        "code": "002419.SZ",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "type": "缩量加速",
+    "stock_count": 1,
+    "stocks": [
+      {
+        "code": "002388.SZ",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "type": "天地板",
+    "stock_count": 0,
+    "stocks": []
+  },
+  {
+    "type": "炸板大面",
+    "stock_count": 3,
+    "stocks": [
+      {
+        "code": "002799.SZ",
+        "name": ""
+      },
+      {
+        "code": "603400.SH",
+        "name": ""
+      },
+      {
+        "code": "603396.SH",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "type": "高开低走",
+    "stock_count": 8,
+    "stocks": [
+      {
+        "code": "603636.SH",
+        "name": ""
+      },
+      {
+        "code": "603803.SH",
+        "name": ""
+      },
+      {
+        "code": "002799.SZ",
+        "name": ""
+      },
+      {
+        "code": "603400.SH",
+        "name": ""
+      },
+      {
+        "code": "600982.SH",
+        "name": ""
+      },
+      {
+        "code": "603118.SH",
+        "name": ""
+      },
+      {
+        "code": "603328.SH",
+        "name": ""
+      },
+      {
+        "code": "002849.SZ",
+        "name": ""
+      }
+    ]
+  }
+]

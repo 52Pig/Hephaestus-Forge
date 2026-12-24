@@ -1,0 +1,41 @@
+{
+  "protocol_id": "REPLACE_WITH_FROZEN_PROTOCOL_ID",
+  "risk_budget_version": "a_share_hierarchical_rl_100k_v4",
+  "risk_budget_config": "../configs/hierarchical_rl_risk_budget.template.yaml",
+  "risk_budget_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "feature_manifest_file": "REPLACE_WITH_FROZEN_FEATURE_MANIFEST.json",
+  "feature_manifest_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "data_snapshot_file": "REPLACE_WITH_AUDITED_DATA_SNAPSHOT.json",
+  "data_snapshot_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "universe_file": "REPLACE_WITH_FROZEN_PIT_UNIVERSE.json",
+  "universe_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "calendar_file": "REPLACE_WITH_UNIQUE_OOS_DATES.txt",
+  "calendar_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "forge_commit": "REPLACE_WITH_COMMIT",
+  "atropos_commit": "REPLACE_WITH_COMMIT",
+  "execution_model_version": "REPLACE_WITH_VERSION",
+  "fee_model_version": "REPLACE_WITH_VERSION",
+  "slippage_model_version": "REPLACE_WITH_VERSION",
+  "primary_baseline_id": "top50_equal_weight_80pct",
+  "candidate_strategy_id": "REPLACE_WITH_CANDIDATE_ID",
+  "validation_selected_rule_id": "REPLACE_WITH_VALIDATION_SELECTED_RULE_ID",
+  "validation_selection_frozen_at": "1970-01-01T00:00:00+08:00",
+  "validation_selection_file": "REPLACE_WITH_VALIDATION_SELECTION.json",
+  "validation_selection_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "candidate_class": "BLOCKED_PLACEHOLDER",
+  "evidence": {
+    "stage0_status": "BLOCKED",
+    "forge_atropos_replay_status": "BLOCKED",
+    "unseen_oos_attestation": false,
+    "protocol_frozen": false,
+    "stage0_report": {"path": "REPLACE_WITH_SIGNED_STAGE0_REPORT.json", "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"},
+    "forge_atropos_replay_report": {"path": "REPLACE_WITH_REPLAY_REPORT.json", "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"},
+    "unseen_oos_attestation_file": {"path": "REPLACE_WITH_UNSEEN_OOS_ATTESTATION.json", "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"}
+  },
+  "scenarios": {
+    "base": {"adv_cap": 0.02, "commission_multiplier": 1.0, "tax_multiplier": 1.0, "slippage_multiplier": 1.0, "execution_audit": {"path": "REPLACE_WITH_BASE_EXECUTION_AUDIT.json", "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"}, "strategies": {"top50_equal_weight_80pct": {"records": "REPLACE_TOP50.jsonl", "capacity_attribution": "REPLACE_TOP50_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}, "REPLACE_WITH_CANDIDATE_ID": {"records": "REPLACE_CANDIDATE.jsonl", "capacity_attribution": "REPLACE_CANDIDATE_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}, "REPLACE_WITH_VALIDATION_SELECTED_RULE_ID": {"records": "REPLACE_SELECTED_RULE.jsonl", "capacity_attribution": "REPLACE_SELECTED_RULE_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}}},
+    "cost_stress": {"adv_cap": 0.02, "commission_multiplier": 1.5, "tax_multiplier": 1.0, "slippage_multiplier": 1.5, "execution_audit": {"path": "REPLACE_WITH_COST_STRESS_EXECUTION_AUDIT.json", "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"}, "strategies": {"top50_equal_weight_80pct": {"records": "REPLACE_TOP50.jsonl", "capacity_attribution": "REPLACE_TOP50_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}, "REPLACE_WITH_CANDIDATE_ID": {"records": "REPLACE_CANDIDATE.jsonl", "capacity_attribution": "REPLACE_CANDIDATE_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}, "REPLACE_WITH_VALIDATION_SELECTED_RULE_ID": {"records": "REPLACE_SELECTED_RULE.jsonl", "capacity_attribution": "REPLACE_SELECTED_RULE_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}}},
+    "capacity_stress": {"adv_cap": 0.01, "commission_multiplier": 1.0, "tax_multiplier": 1.0, "slippage_multiplier": 1.0, "execution_audit": {"path": "REPLACE_WITH_CAPACITY_EXECUTION_AUDIT.json", "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"}, "strategies": {"top50_equal_weight_80pct": {"records": "REPLACE_TOP50.jsonl", "capacity_attribution": "REPLACE_TOP50_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}, "REPLACE_WITH_CANDIDATE_ID": {"records": "REPLACE_CANDIDATE.jsonl", "capacity_attribution": "REPLACE_CANDIDATE_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}, "REPLACE_WITH_VALIDATION_SELECTED_RULE_ID": {"records": "REPLACE_SELECTED_RULE.jsonl", "capacity_attribution": "REPLACE_SELECTED_RULE_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}}},
+    "combined_severe": {"adv_cap": 0.01, "commission_multiplier": 1.0, "tax_multiplier": 1.0, "slippage_multiplier": 2.0, "execution_audit": {"path": "REPLACE_WITH_COMBINED_EXECUTION_AUDIT.json", "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"}, "strategies": {"top50_equal_weight_80pct": {"records": "REPLACE_TOP50.jsonl", "capacity_attribution": "REPLACE_TOP50_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}, "REPLACE_WITH_CANDIDATE_ID": {"records": "REPLACE_CANDIDATE.jsonl", "capacity_attribution": "REPLACE_CANDIDATE_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}, "REPLACE_WITH_VALIDATION_SELECTED_RULE_ID": {"records": "REPLACE_SELECTED_RULE.jsonl", "capacity_attribution": "REPLACE_SELECTED_RULE_CAPACITY.jsonl", "execution_model_version": "REPLACE", "fee_schedule_version": "REPLACE"}}}
+  }
+}

@@ -1,0 +1,121 @@
+
+
+6/10
+No.1 | stock:002598.SZ | date:20260302 | score:67.79099      |1
+No.2 | stock:605336.SH | date:20260302 | score:67.600784     |0
+No.3 | stock:688718.SH | date:20260302 | score:67.32767      |0
+No.4 | stock:002633.SZ | date:20260302 | score:67.21359      |1
+No.5 | stock:603585.SH | date:20260302 | score:67.15749      |0
+No.6 | stock:600302.SH | date:20260302 | score:67.12231      |1
+No.7 | stock:000819.SZ | date:20260302 | score:67.1162       |0
+No.8 | stock:000633.SZ | date:20260302 | score:67.109505     |1
+No.9 | stock:002227.SZ | date:20260302 | score:67.103004     |1
+No.10 | stock:603429.SH | date:20260302 | score:67.05619     |1
+
+
+
+
+9/10
+No.1 | stock:001369.SZ | date:20260303 | score:67.98421     |1
+No.2 | stock:002598.SZ | date:20260303 | score:67.88536     |1
+No.3 | stock:605336.SH | date:20260303 | score:67.52774     |1
+No.4 | stock:600889.SH | date:20260303 | score:67.46165     |1
+No.5 | stock:688231.SH | date:20260303 | score:67.35012     |1
+No.6 | stock:688758.SH | date:20260303 | score:67.348946     |1
+No.7 | stock:688046.SH | date:20260303 | score:67.342575     |1
+No.8 | stock:688711.SH | date:20260303 | score:67.29294     |1
+No.9 | stock:688277.SH | date:20260303 | score:67.24253     |0
+No.10 | stock:002855.SZ | date:20260303 | score:67.23982     |1
+
+
+3/10
+No.1 | stock:600889.SH | date:20260304 | score:67.59791     |0
+No.2 | stock:605336.SH | date:20260304 | score:67.532646     |1
+No.3 | stock:002227.SZ | date:20260304 | score:67.27706     |0
+No.4 | stock:000534.SZ | date:20260304 | score:67.185936     |1
+No.5 | stock:605007.SH | date:20260304 | score:67.18054     |0
+No.6 | stock:002921.SZ | date:20260304 | score:67.163345     |0
+No.7 | stock:603488.SH | date:20260304 | score:67.105576     |0
+No.8 | stock:603626.SH | date:20260304 | score:66.91162     |0
+No.9 | stock:603608.SH | date:20260304 | score:66.88881     |0
+No.10 | stock:000506.SZ | date:20260304 | score:66.8859     |1
+
+4/10
+No.1 | stock:605336.SH | date:20260305 | score:67.47373     |1
+No.2 | stock:000985.SZ | date:20260305 | score:67.11301     |0
+No.3 | stock:001376.SZ | date:20260305 | score:66.92624     |0
+No.4 | stock:002748.SZ | date:20260305 | score:66.82934     |0
+No.5 | stock:688260.SH | date:20260305 | score:66.74749     |1
+No.6 | stock:603938.SH | date:20260305 | score:66.68247     |0
+No.7 | stock:688272.SH | date:20260305 | score:66.59731     |1
+No.8 | stock:000593.SZ | date:20260305 | score:66.5425     |0
+No.9 | stock:002227.SZ | date:20260305 | score:66.44059     |0
+No.10 | stock:002857.SZ | date:20260305 | score:66.43216     |1
+
+
+
+8/10
+No.1 | stock:002598.SZ | date:20260306 | score:67.56163     |1
+No.2 | stock:001369.SZ | date:20260306 | score:67.37489     |1
+No.3 | stock:688670.SH | date:20260306 | score:66.99909     |1
+No.4 | stock:603823.SH | date:20260306 | score:66.78959     |1
+No.5 | stock:688221.SH | date:20260306 | score:66.61236     |1
+No.6 | stock:002969.SZ | date:20260306 | score:66.604095    |1
+No.7 | stock:002982.SZ | date:20260306 | score:66.526024     |0
+No.8 | stock:002952.SZ | date:20260306 | score:66.4184    |1
+No.9 | stock:600618.SH | date:20260306 | score:66.28833    |1
+No.10 | stock:688382.SH | date:20260306 | score:66.267715    |0
+
+
+
+
+5/10
+No.1 | stock:001369.SZ | date:20260309 | score:67.33163     |1
+No.2 | stock:603823.SH | date:20260309 | score:67.30326     |0
+No.3 | stock:603289.SH | date:20260309 | score:67.20954     |0
+No.4 | stock:603938.SH | date:20260309 | score:67.14713    |1
+No.5 | stock:603727.SH | date:20260309 | score:67.08406     |0
+No.6 | stock:002828.SZ | date:20260309 | score:67.06843    |1
+No.7 | stock:002849.SZ | date:20260309 | score:66.971466     |0
+No.8 | stock:605336.SH | date:20260309 | score:66.93772     |0
+No.9 | stock:603042.SH | date:20260309 | score:66.92231    |1
+No.10 | stock:001376.SZ | date:20260309 | score:66.92138    |1
+
+
+4/10
+No.1 | stock:001369.SZ | date:20260310 | score:67.59094    |1
+No.2 | stock:601003.SH | date:20260310 | score:67.41482    |1
+No.3 | stock:000510.SZ | date:20260310 | score:67.18618     |0
+No.4 | stock:688488.SH | date:20260310 | score:67.09846     |0
+No.5 | stock:605007.SH | date:20260310 | score:67.078804    |0
+No.6 | stock:600714.SH | date:20260310 | score:66.56166    |1
+No.7 | stock:003018.SZ | date:20260310 | score:66.49407    |1
+No.8 | stock:688693.SH | date:20260310 | score:66.43177     |0
+No.9 | stock:002394.SZ | date:20260310 | score:66.41467     |0
+No.10 | stock:600769.SH | date:20260310 | score:66.28339     |0
+
+
+
+No.1 | stock:002538.SZ | date:20260311 | score:67.37378     |0
+No.2 | stock:600397.SH | date:20260311 | score:67.07247     |0
+No.3 | stock:605007.SH | date:20260311 | score:67.00152     |0
+No.4 | stock:688382.SH | date:20260311 | score:66.986725     |0
+No.5 | stock:603429.SH | date:20260311 | score:66.950645     |0
+No.6 | stock:000510.SZ | date:20260311 | score:66.86743     |0
+No.7 | stock:600618.SH | date:20260311 | score:66.84028     |0
+No.8 | stock:688021.SH | date:20260311 | score:66.565895     |0
+No.9 | stock:600302.SH | date:20260311 | score:66.5452     |0
+No.10 | stock:605378.SH | date:20260311 | score:66.50196    |1
+
+
+
+No.1 | stock:002227.SZ | date:20260312 | score:67.742096
+No.2 | stock:601003.SH | date:20260312 | score:67.425644
+No.3 | stock:603356.SH | date:20260312 | score:67.2943
+No.4 | stock:600889.SH | date:20260312 | score:67.199585
+No.5 | stock:601112.SH | date:20260312 | score:67.19485
+No.6 | stock:688382.SH | date:20260312 | score:67.16851
+No.7 | stock:002636.SZ | date:20260312 | score:67.08382
+No.8 | stock:603429.SH | date:20260312 | score:66.97964
+No.9 | stock:603020.SH | date:20260312 | score:66.97352
+No.10 | stock:603079.SH | date:20260312 | score:66.88064

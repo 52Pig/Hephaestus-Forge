@@ -1,0 +1,33 @@
+﻿# Runtime acceptance budget for offline/Atropos/Hermes inference.
+# Measure on the declared Hermes host; this is an engineering limit, not a trading guarantee.
+schema_version: 1
+runtime_profile_version: a_share_hierarchical_rl_runtime_v1
+benchmark:
+  target_host_identity_required: true
+  warmup_runs: 20
+  measured_runs: 200
+  benchmark_candidate_symbols: 5000
+  benchmark_additional_current_holdings: 5000
+  max_symbols_in_decision_snapshot: 10000
+  include_current_holdings_union: true
+  feature_snapshot_build_p95_ms: 30000
+  end_to_end_timer_starts_before_feature_snapshot_build: true
+  policy_inference_timer_starts_after_snapshot_validation: true
+  end_to_end_timer_includes_snapshot_validation_and_decode: true
+  end_to_end_timer_includes_feature_snapshot_build: true
+  end_to_end_timer_includes_target_quantization_and_risk_validation: true
+  end_to_end_timer_includes_broker_submission: false
+  report_host_cpu_memory_device_and_runtime_versions: true
+inference_limits:
+  # Policy-only time after a validated DecisionSnapshot is resident in memory.
+  policy_inference_p95_ms: 10000
+  end_to_end_snapshot_to_targets_p95_ms: 60000
+  peak_process_resident_memory_bytes: 2147483648
+  accelerator_required: false
+  peak_accelerator_memory_bytes: 0
+  critic_loaded_for_inference: false
+failure_behavior:
+  missed_order_cutoff: reject_new_decision_and_disable_new_buys
+  invalid_or_stale_snapshot: reject_decision_and_disable_new_buys
+  keep_existing_positions_under_account_risk_controls: true
+  emergency_exit_and_manual_halt_remain_available: true

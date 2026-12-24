@@ -1,0 +1,425 @@
+data:
+  augmentation_methods:
+  - noise
+  - shuffle
+  - mask
+  data_dir: ./data
+  # 特征列表 - 使用动态特征提取，这里列出主要特征名称用于验证
+  numerical_features:
+  - last_price
+  - price_mean
+  - volume_total
+  - amount_total
+  - current_high
+  - current_low
+  - open_price
+  - daily_return
+  - intraday_range
+  - near_limit_up
+  - amplitude
+  - distance_to_limit_up
+  - distance_to_limit_down
+  - log_return_mean
+  - log_return_std
+  - log_return_skew
+  - log_return_kurtosis
+  - log_return_range
+  - log_return_positive_ratio
+  - volatility
+  - price_range
+  - price_range_ratio
+  - avg_minute_amount
+  - avg_minute_volume
+  - avg_trade_price
+  - recent_avg_amplitude
+  - recent_max_amplitude
+  # 技术指标特征
+  - ma5
+  - ma10
+  - ma20
+  - ma60
+  - price_ma5_ratio
+  - price_ma10_ratio
+  - price_ma20_ratio
+  - price_ma60_ratio
+  - ema12
+  - ema26
+  - ema_diff
+  - ema_diff_ratio
+  - bb_middle
+  - bb_upper
+  - bb_lower
+  - bb_bandwidth
+  - bb_position
+  - price_bb_position
+  - rsi
+  - rsi_overbought
+  - rsi_oversold
+  - macd_line
+  - macd_signal
+  - macd_histogram
+  - momentum_5
+  - momentum_10
+  - volatility_annual
+  - atr
+  - atr_ratio
+  - bias_20
+  - bias_60
+  - price_position
+  - price_position_60
+  - volume_ma5
+  - volume_ma10
+  - volume_ratio_ma5
+  - volume_ratio_ma10
+  - volume_std
+  - volume_zscore
+  - price_volume_correlation
+  - price_volume_correlation_20
+  - volume_breakout
+  - volume_breakout_strength
+  # 日内特征
+  - minute_return_mean
+  - minute_return_std
+  - minute_return_skew
+  - minute_return_kurtosis
+  - minute_return_positive_ratio
+  - minute_return_autocorr
+  - minute_volume_mean
+  - minute_volume_std
+  - minute_volume_max
+  - minute_volume_range
+  - intraday_return
+  - intraday_volatility
+  - intraday_max_drawdown
+  - price_efficiency
+  - intraday_trend
+  - morning_return
+  - afternoon_return
+  - last_30min_return
+  - price_volume_correlation
+  - momentum_10min
+  - momentum_30min
+  - price_acceleration
+  - avg_trade_amount
+  - volatility_range
+  - minute_ma5
+  - minute_ma10
+  - minute_ma20
+  - price_minute_ma5_ratio
+  - price_minute_ma10_ratio
+  - price_minute_ma20_ratio
+  - minute_ma_alignment
+  # 时间特征
+  - month_sin
+  - month_cos
+  - month_sin_detailed
+  - month_cos_detailed
+  - season_sin
+  - season_cos
+  - weekday_sin
+  - weekday_cos
+  - day_of_year_sin
+  - day_of_year_cos
+  # 市场择时特征
+  - winter_effect
+  - spring_effect
+  - summer_effect
+  - autumn_effect
+  - monday_effect
+  - friday_effect
+  - month_begin_effect
+  - month_end_effect
+  - quarter_end_effect
+  - quarter_begin_effect
+  - year_end_effect
+  - year_begin_effect
+  - major_holiday_effect
+  - earnings_season
+  # 市场情绪特征
+  - market_up_ratio
+  - market_down_ratio
+  - market_limit_up_ratio
+  - market_limit_down_ratio
+  - market_strength_ratio
+  - market_weakness_ratio
+  - market_avg_return
+  - market_return_std
+  - market_volatility
+  - market_volatility_20
+  - market_up_amount_ratio
+  - market_down_amount_ratio
+  - market_amount_concentration
+  # 其他高级特征
+  - price_cv
+  - price_iqr
+  - price_iqr_ratio
+  - last_5min_stability
+  - price_elasticity
+  - vwap
+  - price_vwap_ratio
+  - large_order_ratio
+  - large_order_volume_ratio
+  - recent_volume_concentration
+  - max_consecutive_up
+  - max_consecutive_down
+  - avg_recent_spread
+  - spread_volatility
+  - price_elasticity_avg
+  - price_elasticity_std
+  - avg_trade_size_mean
+  - avg_trade_size_std
+  - large_trade_ratio
+  - small_trade_ratio
+  - liquidity_ratio
+  - turnover_ratio
+  - turnover_stability
+  - avg_trade_size
+  - large_trade_depth
+  - avg_impact_cost
+  - volume_concentration
+  # 数据质量特征
+  - feature_engineered
+  - minute_data_available
+  - num_minute_records
+  - technical_default_used
+  # 价格统计特征
+  - return_mean
+  - return_std
+  - return_skewness
+  - return_kurtosis
+  - sharpe_ratio
+  - price_percentile
+  - price_zscore
+  - momentum_acceleration
+  - reversal_signal
+  - volatility_ratio
+  - high_volatility
+  - envelope_position
+  - envelope_width
+  - price_z_score
+  - price_extreme_high
+  - price_high
+  - price_extreme_low
+  - price_low
+  - price_normal
+  - breakout_high_20
+  - breakout_low_20
+  - trend_consistency
+  - trend_strength
+  - momentum_autocorrelation
+  - momentum_consistency
+  # 风险调整特征
+  - historical_max_drawdown
+  - recovery_capacity
+  - var_95
+  - cvar_95
+  - risk_reward_ratio
+  - volatility_adjusted_price
+  processed_data_path: ./data/processed
+  raw_data_path: D:/tool/dataset/source_data/train_data
+  seq_len: 60
+  # 更新目标列 - 匹配生成的特征文件中的目标
+  target_columns:
+  - next_2d_7d_log_return        # 持有期收益率：T+1最低价买入，T+2到T+9加权对数收益率
+  - next_1d_buy_timing           # T+1日买入时机：预测T+1日最低价的对数收益率
+  - next_2d_rank_score           # T+2日股票强度排序
+  - next_2d_sector_strength      # T+2日板块强度
+  - next_2d_log_return_over_sectors  # T+2日超额对数收益率（相对板块）
+  - next_2d_market_positive_log_return  # T+2日市场正对数收益率比例
+  - next_2d_7d_max_drawdown      # 持有期最大回撤
+  train_ratio: 0.8
+  val_ratio: 0.19
+  test_ratio: 0.01
+  normalize_features: true
+  feature_scaler_type: standard
+  use_data_augmentation: true
+  # 新增：动态特征提取配置
+  auto_extract_features: true
+  exclude_features:
+  - feature_extraction_stats
+  - stock_name
+  - sectors
+  - sectors_list
+  - normalization_method
+  - normalization_applied
+  categorical_features:
+  - sector_count
+  - quarter
+  - season
+  - weekday
+  - is_monday
+  - is_friday
+  - is_before_weekend
+  - is_quarter_end
+  - is_month_begin
+  - is_year_end
+  - is_half_year_end
+  - rsi_overbought
+  - rsi_oversold
+  - volume_breakout
+  - breakout_high
+  - breakout_low
+  - ma_bullish_alignment
+  - ma_bearish_alignment
+  - ma_golden_cross
+  - ma_death_cross
+  - intraday_trend
+  - reversal_signal
+  - high_volatility
+  - price_extreme_high
+  - price_high
+  - price_extreme_low
+  - price_low
+  - price_normal
+  - breakout_high_20
+  - breakout_low_20
+
+model:
+  device: cuda
+  seed: 42
+  action_space_dim: 10
+  attention_heads: 4
+  # 预测器隐藏层维度 - 根据特征数量调整
+  predictor_hidden_dims: [512, 256, 128]  # 增加维度以适应更多特征
+  predictor_dropout_rate: 0.3
+  predictor_use_batch_norm: true
+  sector_embedding_dim: 8
+  lstm_hidden_size: 128  # 增加以适应序列数据
+  lstm_num_layers: 2
+  portfolio_hidden_dims: [256, 128, 64]
+  portfolio_dropout_rate: 0.2
+  portfolio_use_layer_norm: true
+  # 更新损失权重 - 匹配新目标
+  loss_weights:
+    next_2d_7d_log_return: 1.5        # 主要收益目标
+    next_1d_buy_timing: 1.0           # 买入时机
+    next_2d_rank_score: 1.2           # 排名得分
+    next_2d_sector_strength: 0.8      # 板块强度
+    next_2d_log_return_over_sectors: 1.3  # 超额收益
+    next_2d_market_positive_log_return: 1.5  # 市场情绪
+    next_2d_7d_max_drawdown: 2.0      # 风险控制（回撤越小越好）
+  # 特征提取器配置 - 调整以适应更多特征
+  feature_extractor:
+    hidden_dims: [512, 256, 128]  # 增加维度
+    dropout_rate: 0.2
+    activation: "relu"
+  # 新增：特征分组配置
+  feature_groups:
+    price_tech: [ma5, ma10, ma20, ma60, ema12, ema26, rsi, macd_line, macd_signal, macd_histogram]
+    volume: [volume_total, amount_total, volume_ma5, volume_ma10, volume_ratio_ma5, volume_ratio_ma10]
+    intraday: [intraday_return, intraday_volatility, intraday_max_drawdown, morning_return, afternoon_return]
+    market: [market_up_ratio, market_down_ratio, market_avg_return, market_volatility]
+    time: [month_sin, month_cos, weekday_sin, weekday_cos, day_of_year_sin, day_of_year_cos]
+    risk: [historical_max_drawdown, var_95, cvar_95, risk_reward_ratio]
+  # 多目标学习配置
+  multi_task:
+    use_shared_backbone: true
+    task_specific_layers: [64, 32]  # 每个任务的特定层
+    gradient_balancing: true
+    uncertainty_weighting: true  # 使用不确定性加权
+
+ppo:
+  batch_size: 16
+  learning_rate: 5e-5
+  mini_batch_size: 8
+  # 缓冲区配置
+  buffer_size: 500
+  ppo_epochs: 5
+  buffer_keep_size: 200
+  gamma: 0.95
+  gae_lambda: 0.9
+  value_clip: 0.1
+  entropy_coef: 0.1
+  value_coef: 0.5
+  use_adaptive_clip: true
+  clip_epsilon: 0.05
+  max_grad_norm: 0.1
+  # 奖励权重 - 根据新目标调整
+  reward_weights:
+    return: 1.0              # 总收益
+    sharpe: 0.3              # 夏普比率
+    drawdown: -8.0           # 回撤惩罚（增加）
+    diversity: 0.2           # 多样性奖励
+    turnover: -0.1           # 换手率惩罚
+    risk_penalty: -1.0       # 风险惩罚（增加）
+    sector_alignment: 0.5    # 新增：板块对齐奖励
+    market_timing: 0.3       # 新增：市场择时奖励
+  ppo_clip_epsilon: 0.05
+  top_n: 10
+  transaction_cost: 0.001
+  max_position: 0.2
+  min_position: 0.01
+  # 新增：多目标奖励
+  multi_objective_rewards:
+    enabled: true
+    objectives:
+      - name: "holding_return"
+        weight: 1.0
+        target: "next_2d_7d_log_return"
+      - name: "buy_timing"
+        weight: 0.8
+        target: "next_1d_buy_timing"
+      - name: "risk_adjusted"
+        weight: 1.2
+        targets: ["next_2d_7d_max_drawdown", "next_2d_log_return_over_sectors"]
+
+training:
+  num_epochs: 10
+  batch_size: 64
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  use_scheduler: true
+  scheduler_type: cosine
+  scheduler_params:
+    T_max: 50
+    eta_min: 1.0e-06
+  grad_clip: 0.5
+  grad_accumulation_steps: 1
+  early_stopping_patience: 10000
+  early_stopping_min_delta: 0.0001
+  # 自适应损失权重配置
+  use_adaptive_weights: true
+  min_loss_weight: 0.1
+  max_loss_weight: 5.0
+  adjustment_factor: 1.2
+  weight_adjust_patience: 3
+  performance_window: 5
+  save_checkpoint_freq: 5
+  checkpoint_dir: ./output/training/checkpoints
+  log_dir: ./output/training/logs
+  use_wandb: false
+  wandb_project: a_stock_drl_trading
+  # 新增：多目标训练策略
+  multi_task_strategy: "gradient_surgery"  # 梯度手术，避免任务间干扰
+  task_sampling: "proportional"  # 按比例采样任务
+  # 新增：特征重要性分析
+  feature_importance_tracking: true
+  importance_update_freq: 10
+
+backtest:
+  initial_capital: 1000000.0
+  commission_rate: 0.0003
+  slippage: 0.0001
+  benchmark: 000300.SH
+  max_drawdown_limit: 0.2
+  stop_loss: 0.05
+  take_profit: 0.15
+  rebalance_freq: daily
+  position_limit: 20
+  # 新增：多目标回测指标
+  multi_objective_metrics:
+    enabled: true
+    metrics:
+      - name: "holding_return_rank"
+        weight: 0.3
+      - name: "buy_timing_score"
+        weight: 0.2
+      - name: "risk_adjusted_score"
+        weight: 0.3
+      - name: "sector_alignment"
+        weight: 0.1
+      - name: "market_timing"
+        weight: 0.1
+  # 新增：特征重要性回测
+  feature_importance_backtest: true
+  top_features_to_track: 20

@@ -1,0 +1,193 @@
+# Feature manifest for the hierarchical RL DecisionSnapshot.
+# This file is a contract template. It is not approved until every source,
+# cutoff, unit, transform, and missing-value policy has a Stage 0 evidence link.
+manifest_version: hier_rl_features_v1_draft
+status: draft_blocked_by_stage0_audit
+timezone: Asia/Shanghai
+decision_cutoff_policy: T_minus_1_close_before_next_session_execution
+
+# Source registry.  These paths are intentionally separate until the Stage 0
+# adapter proves units, 09:30 auction treatment, corporate actions, and PIT
+# metadata.  A filename/date is not evidence that the snapshot is valid.
+source_registry:
+  raw_daily_execution_candidate:
+    path: D:/tool/dataset/csv_data
+    schema: date,open,high,low,close,volume,amount[,adj_factor]
+    price_basis: raw_unadjusted
+    volume_basis: provider_unit_pending; normalize_to_shares_only_after_source_confirmation
+    amount_basis: raw_cny_pending_full_audit
+    status: audit_required
+  historical_minute_feature_candidate:
+    path: D:/tool/dataset/source_data/quant_data/<year>/hs_quant_base_YYYYMMDD.json
+    schema: line_delimited_symbol_object
+    typical_session: 09:31-15:00;240_rows
+    price_basis: source_adj_factor_over_latest_adj_factor
+    volume_basis: source_unit_pending_reconciliation
+    amount_basis: source_amount_pending_reconciliation
+    status: audit_required
+  current_minute_reference_only:
+    path: D:/tool/dataset/quant_data/hs_quant_base_YYYYMMDD.json
+    schema: line_delimited_symbol_object
+    typical_session: 09:30-15:00;241_rows
+    price_basis: raw_unadjusted
+    volume_basis: unit_differs_from_historical_source_in_sample
+    amount_basis: sample_matches_raw_daily
+    status: do_not_merge_before_adapter_audit
+normalizer:
+  fit_scope: training_period_only
+  method: per_feature_training_median_mad
+  artifact_version: null
+  clip_quantiles: [0.005, 0.995]
+  missing_indicator_required: true
+  transform_order: source_validation_then_feature_transform_then_training_only_fit_then_clip
+  zero_mad_policy: mask_feature_and_raise_audit_warning
+
+feature_groups:
+  stock_features:
+    - name: close_raw_cny
+      dtype: float32
+      unit: CNY_per_share
+      source_field: raw_daily.close
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: raw_unadjusted
+      adjustment: none
+      missing_policy: mask_and_zero_fill; exclude_if_no_valid_price
+      allowed_in_execution: false
+      evidence: null
+    - name: close_feature_adjusted
+      dtype: float32
+      unit: CNY_per_share
+      source_field: adjusted_feature_price.close
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: versioned_adjusted_feature_price
+      adjustment: point_in_time_factor_as_of_each_decision_date; only_effective_and_visible_actions
+      missing_policy: mask_and_zero_fill; never_use_current_or_future_factor_to_backfill
+      allowed_in_execution: false
+      evidence: null
+    - name: log_return_1d
+      dtype: float32
+      unit: log_return
+      source_field: log(close_feature_adjusted_t / close_feature_adjusted_t_minus_1)
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: decision_date_point_in_time_adjusted_feature_price
+      adjustment: use_only_action_factors_effective_and_visible_by_decision_cutoff
+      missing_policy: mask_until_full_valid_history
+      allowed_in_execution: false
+      evidence: null
+    - name: log_return_20d
+      dtype: float32
+      unit: log_return
+      source_field: log(close_feature_adjusted_t / close_feature_adjusted_t_minus_20_sessions)
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: decision_date_point_in_time_adjusted_feature_price
+      adjustment: use_only_action_factors_effective_and_visible_by_decision_cutoff
+      missing_policy: mask_until_full_valid_history
+      allowed_in_execution: false
+      evidence: null
+    - name: realized_volatility_20d
+      dtype: float32
+      unit: annualized_volatility_ratio
+      source_field: sample_std(last_20_valid_daily_log_returns) * sqrt(252)
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: decision_date_point_in_time_adjusted_feature_price
+      adjustment: as_defined_for_log_return_1d
+      missing_policy: mask_until_full_valid_history
+      allowed_in_execution: false
+      evidence: null
+    - name: volume_raw_shares
+      dtype: float32
+      unit: shares
+      source_field: adapter.raw_volume_shares
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: not_applicable
+      adjustment: none; source_volume_scale_factor_must_be_verified
+      missing_policy: confirmed_zero_on_suspension_only; missing_data_invalid
+      allowed_in_execution: false
+      evidence: null
+    - name: amount_raw_cny
+      dtype: float32
+      unit: CNY
+      source_field: raw_daily.amount
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: raw_unadjusted
+      adjustment: none
+      missing_policy: confirmed_zero_on_suspension_only; missing_data_invalid
+      allowed_in_execution: true_for_adv_only
+      evidence: null
+    - name: volume_split_adjusted_shares
+      dtype: float32
+      unit: current_share_units
+      source_field: derived_from_raw_volume_and_split_unit_factor
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: not_applicable
+      adjustment: split_and_bonus_share_unit_only
+      missing_policy: feature_disabled_until_factor_decomposition_audited
+      allowed_in_execution: false
+      evidence: null
+  market_features:
+    - name: index_return_1d
+      dtype: float32
+      unit: log_return
+      source_field: pit_index_close
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: versioned_index_feature_basis
+      adjustment: manifest_defined
+      missing_policy: mask_and_zero_fill; block_if_market_data_missing
+      allowed_in_execution: false
+      evidence: null
+  account_features:
+    - name: nav_log_return_1d
+      dtype: float32
+      unit: log_return
+      source_field: account_ledger.previous_close_to_current_close
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: raw_mark_with_account_events
+      adjustment: none
+      missing_policy: zero_only_at_account_initialization; otherwise_invalid
+      allowed_in_execution: false
+      evidence: null
+  derived_liquidity_features:
+    - name: adv20_raw_amount_cny
+      dtype: float32
+      unit: CNY
+      source_field: mean(amount_raw_cny[T_minus_20:T_minus_1])
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: raw_unadjusted
+      adjustment: none
+      missing_policy: invalid_if_any_required_day_missing; confirmed_suspension_zero_counts
+      allowed_in_execution: true_for_capacity_check
+      evidence: null
+    - name: amount_to_adv20_ratio
+      dtype: float32
+      unit: ratio
+      source_field: amount_raw_cny_t_minus_1 / adv20_raw_amount_cny
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: raw_unadjusted
+      adjustment: none
+      missing_policy: invalid_if_adv20_validity_mask_is_zero
+      allowed_in_execution: false
+      evidence: null
+    - name: adv20_validity_mask
+      dtype: uint8
+      unit: boolean
+      source_field: derived_from_adv20_raw_amount_cny
+      point_in_time_cutoff: T_minus_1_close
+      price_basis: not_applicable
+      adjustment: none
+      missing_policy: one_only_when_all_required_days_are_classified
+      allowed_in_execution: true_for_new_order_mask
+      evidence: null
+
+forbidden_observation_fields:
+  - future_return_targets
+  - next_session_open_or_vwap
+  - post_decision_fills
+  - post_cutoff_tradability_state
+  - current_or_future_adjustment_factor
+  - current_industry_or_universe_snapshot
+
+freeze_requirements:
+  every_feature_has_source_hash: false
+  every_feature_has_pit_evidence: false
+  every_feature_has_boundary_test: false
+  approved_by_stage0_audit: false
