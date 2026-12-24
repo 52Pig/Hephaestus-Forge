@@ -30,7 +30,7 @@ Forge must not add raw-data ETL, regenerate the corpus, or produce the backtest 
 | `experiments/` | Research and experiment entry points | Isolated research area |
 | `archive/` | Frozen historical implementations and reports | Frozen |
 | `scripts/` | Explicit operational utilities | Review before reuse |
-| `environment/`, `position_management/`, `ranking/` | Existing model domains retained for compatibility | Existing domains |
+| `environment/`, `position_manage/`, `rank/` | Existing model domains retained for compatibility | Existing domains |
 
 ## Runtime files
 

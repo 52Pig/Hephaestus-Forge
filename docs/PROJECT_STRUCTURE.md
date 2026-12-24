@@ -22,8 +22,8 @@ Hephaestus-Forge/
 ├─ data/                           # 数据契约、加载与 sources 外部数据适配
 ├─ models/ training/               # 模型组件、训练器与目标函数
 ├─ recall/                         # 召回模型方向
-├─ ranking/                        # 排序模型方向（Top10）
-├─ position_management/            # 持仓量管理模型方向
+├─ rank/                        # 排序模型方向（Top10）
+├─ position_manage/            # 持仓量管理模型方向
 ├─ evaluation/ inference/          # 评估与推理
 ├─ experiments/                    # 当前实验、legacy、incubate
 ├─ docs/ tests/ configs/            # 文档、测试与配置
@@ -40,7 +40,7 @@ Hephaestus-Forge/
 | models/components/ | 不带业务语义的 PyTorch 积木，供不同网络组合；只依赖张量和 PyTorch。 |
 | training/ | 根业务训练器、通用目标函数、训练状态和 checkpoint 能力。历史训练入口暂时兼容，重复逻辑逐步迁移。 |
 | evaluation/ | 只读评估指标、验证方案与分段稳定性分析；不更新模型参数。 |
-| position_management/ | 持仓状态、仓位决策、组合约束和执行适配；本项目不提供独立回测业务。 |
+| position_manage/ | 持仓状态、仓位决策、组合约束和执行适配；本项目不提供独立回测业务。 |
 | inference/ | 加载验证过的模型和对应预处理状态，按发布契约执行预测。 |
 | experiments/ | 研究和实验入口。按功能命名文件，不按模型架构建目录。 |
 | recall/ | 召回业务域。只保留已验证或正在验证的候选生成实现；无效探索代码应删除或归档，不作为正式模型入口。 |
@@ -119,7 +119,7 @@ Hephaestus-Forge/
 
 ### 命名规则
 
-- 目录按稳定职责命名：`recall`、`ranking`、`position_management`、`models`、`training`、`data`。
+- 目录按稳定职责命名：`recall`、`ranking`、`position_manage`、`models`、`training`、`data`。
 - 文件按职责命名：`transformer.py`、`din.py`、`mlp.py`，不使用 `v1`、`v2`、`final`、`new` 作为长期目录或公共组件名称。
 - 同一结构的超参数差异放入配置和 registry；只有输入输出契约或业务语义发生实质变化时才新增实现。
 - 运行产物、checkpoint、缓存和导出文件只能写入 `artifacts/`。

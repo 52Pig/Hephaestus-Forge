@@ -5,7 +5,7 @@ The repository has six development areas and one runtime package boundary.
 | Path | Responsibility |
 | --- | --- |
 | api/ | Public, reusable model components shared by business models |
-| src/ | Business-side model, recall, training, evaluation, inference, and compatibility code |
+| src/ | Business-side model, recall, rank, position management, training, evaluation, inference, and compatibility code |
 | config/ | Configuration entry point and configuration files |
 | docs/ | Architecture, contracts, plans, change logs, and archived historical code |
 | scripts/ | Training, evaluation, deployment, scheduled-run, and shell/PowerShell entry points |
@@ -13,6 +13,8 @@ The repository has six development areas and one runtime package boundary.
 | utils/ | Shared utility classes and helper functions |
 
 quant_etl remains the owner of raw-data ETL and Word2Vec corpus generation. Forge only consumes an accepted dataset and trains or exports models. src/data contains existing loaders and compatibility adapters, not a new ETL pipeline.
+
+The business layer is organized as src/recall/, src/rank/, and src/position_manage/. These packages assemble network structures from src/models/ and reusable components from api/components/. They own business semantics and training orchestration, while api/ stays domain-neutral.
 
 ## Rules for new code
 

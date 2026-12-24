@@ -16,21 +16,21 @@ Hephaestus-Forge loads accepted datasets produced by `quant_etl`, trains and eva
 Hephaestus-Forge/
 |- data/ (含 sources/) models/ training/       # 公共训练基础能力
 |- recall/                                      # 召回模型方向
-|- ranking/                                     # 排序模型方向（Top10 属于此处）
-|- position_management/                         # 持仓量管理模型方向
+|- rank/                                     # 排序模型方向（Top10 属于此处）
+|- position_manage/                         # 持仓量管理模型方向
 |- evaluation/ inference/                       # 公共评估与推理边界
 |- configs/ experiments/ docs/ tests/          # 配置、实验入口、文档、测试
 |- output/                                    # 按训练生命周期管理的运行产物
 |- archive/                                    # 已冻结历史实现
 ```
 
-运行产生的文件统一写入 `output/<业务域>/<运行阶段>/<产物类型>/<模型族>/<模型版本>/<run_id>/`。业务域只有 `recall/`、`ranking/`、`position_management/`；运行阶段为 `training/`、`inference/`、`evaluation/`，分别保存权重、推理结果和评估报告，并在阶段内按 `logs/`、`cache/` 分类。`model_family` 表示模型族，`model_version` 表示可复现实验版本，`run_id` 表示同一版本的一次运行。版本通过配置和注册表表达，不复制 `model_v1.py`、`model_v2.py`；公共组件放在 `models/components/`，训练目标放在 `training/objectives/`。无法归属业务域的数据审计和框架运行信息放在 `output/framework/`。
+运行产生的文件统一写入 `output/<业务域>/<运行阶段>/<产物类型>/<模型族>/<模型版本>/<run_id>/`。业务域只有 `recall/`、`rank/`、`position_manage/`；运行阶段为 `training/`、`inference/`、`evaluation/`，分别保存权重、推理结果和评估报告，并在阶段内按 `logs/`、`cache/` 分类。`model_family` 表示模型族，`model_version` 表示可复现实验版本，`run_id` 表示同一版本的一次运行。版本通过配置和注册表表达，不复制 `model_v1.py`、`model_v2.py`；公共组件放在 `api/components/`，训练目标放在 `training/objectives/`。无法归属业务域的数据审计和框架运行信息放在 `output/framework/`。
 
 项目只保留三个业务研究方向：
 
 1. `recall/`：从全市场或候选池生成可排序候选集。
-2. `ranking/`：对候选集建模、训练排序目标并输出排序结果。
-3. `position_management/`：根据预测信号、持仓状态和约束输出目标持仓或仓位调整。
+2. `rank/`：对候选集建模、训练排序目标并输出排序结果。
+3. `position_manage/`：根据预测信号、持仓状态和约束输出目标持仓或仓位调整。
 
 `data/`、`models/`、`training/`、`evaluation/`、`inference/` 是三个研究方向共享的基础层，不新增第四套业务目录。
 
