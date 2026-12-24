@@ -10,8 +10,8 @@
 - [逐日记录契约](rl_daily_data_contract.md)
 - [逐日记录 JSON Schema](../schemas/rl_daily_record.schema.json)
 - [逐日记录样例](../examples/rl_daily_record.sample.json)
-- [账户风险预算模板](../configs/hierarchical_rl_risk_budget.template.yaml)
-- [推理运行预算模板](../configs/hierarchical_rl_runtime.template.yaml)
+- [账户风险预算模板](../config/business/position_manage/hierarchical_rl_risk_budget.template.yaml)
+- [推理运行预算模板](../config/business/position_manage/hierarchical_rl_runtime.template.yaml)
 
 ## 1. 冻结的首版边界
 
@@ -76,7 +76,7 @@ MVP 候选生成器冻结为以下确定性规则：以 T-1 收盘为信息截�
 - 训练窗口按连续日期生成；训练/验证/测试按时间隔离，所有 scaler、候选生成阈值和超参选择仅使用训练/验证。测试区间只在配置冻结后运行一次。
 - 训练波动若无法从信号中辨识，先固定/预训练股票编码器并跑规则基线，再解冻联合训练；保留 seed、数据版本和模型包以复现。
 
-高层 counterfactual critic 不能在全市场阶段对每只股票、每个替代动作串行重新编码整个状态。采用可交换的 action-set DeepSets critic：逐股状态编码一次；对已采样动作计算 `z_i=phi(x_i,a_i)` 并聚合 `Q_H(s,a)=rho(g, sum_i z_i)`，其中 `g` 是市场/账户全局编码；替换股票 i 的动作时，只用 `sum_j z_j - z_i + phi(x_i,a'_i)` 重算输出，不重复编码其他证券。将所有合法替代动作分块批量算出 counterfactual Q，内存峰值与批大小一起记录。该聚合结构、分块顺序和网络版本进入 checkpoint；不能静默抽样替代股票或动作。扩池门槛须对最多 10,000 证券的“候选 + 当前持仓”完整并集报告 critic 更新耗时/峰值内存，以及[运行模板](../configs/hierarchical_rl_runtime.template.yaml)规定主机上的 p50/p95 actor 推理和端到端时间。低层自回归 actor 每个标的的前向/采样次数、约束状态更新次数与端到端占时也须单独报告，不能用平均维度时间外推总耗时。若需要换成近似 critic，必须作为新算法版本，并先在小池对照参考 critic 的 Q 误差、优势排序一致率、梯度方差和策略收益。
+高层 counterfactual critic 不能在全市场阶段对每只股票、每个替代动作串行重新编码整个状态。采用可交换的 action-set DeepSets critic：逐股状态编码一次；对已采样动作计算 `z_i=phi(x_i,a_i)` 并聚合 `Q_H(s,a)=rho(g, sum_i z_i)`，其中 `g` 是市场/账户全局编码；替换股票 i 的动作时，只用 `sum_j z_j - z_i + phi(x_i,a'_i)` 重算输出，不重复编码其他证券。将所有合法替代动作分块批量算出 counterfactual Q，内存峰值与批大小一起记录。该聚合结构、分块顺序和网络版本进入 checkpoint；不能静默抽样替代股票或动作。扩池门槛须对最多 10,000 证券的“候选 + 当前持仓”完整并集报告 critic 更新耗时/峰值内存，以及[运行模板](../config/business/position_manage/hierarchical_rl_runtime.template.yaml)规定主机上的 p50/p95 actor 推理和端到端时间。低层自回归 actor 每个标的的前向/采样次数、约束状态更新次数与端到端占时也须单独报告，不能用平均维度时间外推总耗时。若需要换成近似 critic，必须作为新算法版本，并先在小池对照参考 critic 的 Q 误差、优势排序一致率、梯度方差和策略收益。
 
 ### 4.1 逐股票信用分配
 
@@ -141,13 +141,13 @@ DecisionSnapshot {
 
 硬风控为可配置且版本化的执行层：单票/行业/总暴露、现金储备、换手、参与率、价格限制、ST/黑名单、最大回撤熔断、订单频率。硬风控调整不反向改写策略动作；记录原目标、拒绝/缩减量、原因、成交、延期量和真实后态。超限频繁发生是策略失败信号，不能因“被风控保护”仍判为策略通过。
 
-首版实盘接口保持“模型只发布目标，Hermes 负责生成订单意图并在具备明确授权的券商通道上提交订单”。账户现金、持仓、可卖数量、冻结资金、委托和成交状态必须来自券商书面授权的查询/回报接口，并与本地账本逐日对账；不得用网页抓取、终端私有数据库读取、UI 自动化、逆向协议或未授权第三方接口替代。当前开户券商已明确不提供本项目所需的自动化交易或账户查询接口，因此 `go_live=false`，首版只能运行影子模式或人工确认执行，不能提交真实订单；MiniQMT/QMT 不能作为当前账户的默认生产依赖。未来获得授权后，Atropos 与 Hermes 仍各自使用本地账本/适配器，不共享进程内策略对象。模型包包含 actor/critic、feature manifest、normalizer、动作分布版本、风险预算版本、训练区间、数据哈希、推理代码版本和校验和；版本/schema/日期/状态校验失败则禁止新开仓。Hermes 推理预算以[运行模板](../configs/hierarchical_rl_runtime.template.yaml)为准：在声明的目标主机上，对最多 10,000 个“5,000 个全市场候选 + 最多 5,000 个当前持仓并集”证券测量，不允许截掉持仓；特征快照构建 p95 不超过 30 秒，策略推理 p95 不超过 10 秒，从特征构建开始到目标权重/风控校验完成的端到端 p95 不超过 60 秒，峰值进程驻留内存不超过 2 GiB；指标须在同版本 bundle/特征流程和冻结主机上可复现。超时、过期或无效快照不生成新买单，原账户风险控制与紧急退出仍有效。Critic 不随推理进程加载。
+首版实盘接口保持“模型只发布目标，Hermes 负责生成订单意图并在具备明确授权的券商通道上提交订单”。账户现金、持仓、可卖数量、冻结资金、委托和成交状态必须来自券商书面授权的查询/回报接口，并与本地账本逐日对账；不得用网页抓取、终端私有数据库读取、UI 自动化、逆向协议或未授权第三方接口替代。当前开户券商已明确不提供本项目所需的自动化交易或账户查询接口，因此 `go_live=false`，首版只能运行影子模式或人工确认执行，不能提交真实订单；MiniQMT/QMT 不能作为当前账户的默认生产依赖。未来获得授权后，Atropos 与 Hermes 仍各自使用本地账本/适配器，不共享进程内策略对象。模型包包含 actor/critic、feature manifest、normalizer、动作分布版本、风险预算版本、训练区间、数据哈希、推理代码版本和校验和；版本/schema/日期/状态校验失败则禁止新开仓。Hermes 推理预算以[运行模板](../config/business/position_manage/hierarchical_rl_runtime.template.yaml)为准：在声明的目标主机上，对最多 10,000 个“5,000 个全市场候选 + 最多 5,000 个当前持仓并集”证券测量，不允许截掉持仓；特征快照构建 p95 不超过 30 秒，策略推理 p95 不超过 10 秒，从特征构建开始到目标权重/风控校验完成的端到端 p95 不超过 60 秒，峰值进程驻留内存不超过 2 GiB；指标须在同版本 bundle/特征流程和冻结主机上可复现。超时、过期或无效快照不生成新买单，原账户风险控制与紧急退出仍有效。Critic 不随推理进程加载。
 
 ## 7. 开发阶段、交付物与退出门槛
 
 ### 阶段 0：数据审计与基准冻结
 
-交付：逐字段 feature manifest（以 [`hierarchical_rl_feature_manifest.template.yaml`](../configs/hierarchical_rl_feature_manifest.template.yaml) 为起点）、point-in-time 股票池与退市覆盖报告、价格/涨跌停/停牌/企业行为可用性报告、候选生成器回测、风险预算 YAML、冻结的时间切分和成交假设。模板中的 `status`、`evidence` 和 `freeze_requirements` 未全部通过前，不能生成训练快照。
+交付：逐字段 feature manifest（以 [`hierarchical_rl_feature_manifest.template.yaml`](../config/business/position_manage/hierarchical_rl_feature_manifest.template.yaml) 为起点）、point-in-time 股票池与退市覆盖报告、价格/涨跌停/停牌/企业行为可用性报告、候选生成器回测、风险预算 YAML、冻结的时间切分和成交假设。模板中的 `status`、`evidence` 和 `freeze_requirements` 未全部通过前，不能生成训练快照。
 
 通过条件：随机抽取多个历史日期可从原始数据复现完整状态和后续成交；无未来字段；退市与停牌样本被正确保留/屏蔽；风险预算必填字段全部冻结。失败则停止策略训练。
 

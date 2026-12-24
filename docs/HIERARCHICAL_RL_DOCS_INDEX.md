@@ -8,9 +8,9 @@
 2. [总体实施方案](A_SHARE_HIERARCHICAL_RL_IMPLEMENTATION_PLAN.md)：Forge、Atropos、Hermes 与数据工程的职责和集成边界。
 3. [逐日数据契约](rl_daily_data_contract.md)：决策、概率、订单、成交、账本和奖励的唯一审计记录。
 4. [JSON Schema](../schemas/rl_daily_record.schema.json) 与[逐日样例](../examples/rl_daily_record.sample.json)：机器可读字段和账本示例。
-5. [首版风险预算](../configs/hierarchical_rl_risk_budget.template.yaml)：10 万元账户的研究约束与验收门槛（risk budget v4）。
-6. [Feature manifest 模板](../configs/hierarchical_rl_feature_manifest.template.yaml)：逐列固定来源、时点、单位、复权和缺失处理；当前为草案，未通过 Stage 0。
-7. [推理运行预算模板](../configs/hierarchical_rl_runtime.template.yaml)：冻结最多 10,000 证券（5,000 候选加 5,000 当前持仓）快照的延迟、内存和超时安全行为。
+5. [首版风险预算](../config/business/position_manage/hierarchical_rl_risk_budget.template.yaml)：10 万元账户的研究约束与验收门槛（risk budget v4）。
+6. [Feature manifest 模板](../config/business/position_manage/hierarchical_rl_feature_manifest.template.yaml)：逐列固定来源、时点、单位、复权和缺失处理；当前为草案，未通过 Stage 0。
+7. [推理运行预算模板](../config/business/position_manage/hierarchical_rl_runtime.template.yaml)：冻结最多 10,000 证券（5,000 候选加 5,000 当前持仓）快照的延迟、内存和超时安全行为。
 
 8. [Atropos fee alignment](ATROPOS_FEE_ALIGNMENT.md): order-level minimum commission, partial-fill accounting, and Stage 1 acceptance tests.
 9. Training seeds and checkpoint selection are frozen in the predevelopment specification and risk-budget template.

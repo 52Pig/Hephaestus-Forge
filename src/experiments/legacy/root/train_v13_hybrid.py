@@ -169,7 +169,7 @@ def main():
     print("=" * 60)
 
     # 加载配置和模型
-    cfg = load_config("config_2025.yaml")
+    cfg = load_config("config/business/recall/config_2025.yaml")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     print("\n加载v12模型...")

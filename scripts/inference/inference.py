@@ -21,7 +21,7 @@ from config import Config
 class TradingInference:
     """交易推理引擎"""
 
-    def __init__(self, predictor_path, portfolio_path, config_path='conf/config.yaml'):
+    def __init__(self, predictor_path, portfolio_path, config_path='config/business/recall/config.yaml'):
         # 加载配置
         self.config = Config.load(config_path)
         self.device = torch.device(self.config.model.device)
@@ -311,7 +311,7 @@ def main():
                         help='预测模型路径，如：./artifacts/checkpoints/best_predictor_model.pth')
     parser.add_argument('--portfolio_model', type=str, required=True,
                         help='组合优化模型路径，如：./artifacts/checkpoints/final_portfolio_model.pth')
-    parser.add_argument('--config', type=str, default='conf/config.yaml',
+    parser.add_argument('--config', type=str, default='config/business/recall/config.yaml',
                         help='配置文件路径')
     parser.add_argument('--test_data', type=str, default=None,
                         help='测试数据路径（CSV格式）')

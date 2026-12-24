@@ -9,8 +9,8 @@
 - 执行脚本：[`audit_stage0_dataset.py`](../scripts/audit_stage0_dataset.py)
 - 机器结果：[`stage0_dataset_inventory.json`](../artifacts/outputs/stage0_dataset_inventory.json)
 - 审计模板：[`STAGE0_DATA_AUDIT_REPORT_TEMPLATE.md`](STAGE0_DATA_AUDIT_REPORT_TEMPLATE.md)
-- 当前研究风险配置：[`hierarchical_rl_risk_budget.template.yaml`](../configs/hierarchical_rl_risk_budget.template.yaml)，版本 `a_share_hierarchical_rl_100k_v4`
-- 特征契约草案：[`hierarchical_rl_feature_manifest.template.yaml`](../configs/hierarchical_rl_feature_manifest.template.yaml)，仍为草案，不可用于冻结训练列
+- 当前研究风险配置：[`hierarchical_rl_risk_budget.template.yaml`](../config/business/position_manage/hierarchical_rl_risk_budget.template.yaml)，版本 `a_share_hierarchical_rl_100k_v4`
+- 特征契约草案：[`hierarchical_rl_feature_manifest.template.yaml`](../config/business/position_manage/hierarchical_rl_feature_manifest.template.yaml)，仍为草案，不可用于冻结训练列
 - 数据根目录：`D:\tool\dataset`
 - 本轮只检查文件覆盖、部分字段/日期、JSON 解析和行业快照统计；没有证明所有字段满足 point-in-time 可得性、没有完成逐笔执行回放，也没有批准训练。
 

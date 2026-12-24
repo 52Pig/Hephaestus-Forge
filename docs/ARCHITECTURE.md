@@ -1,46 +1,71 @@
 # Forge repository architecture
 
-The repository has six development areas and one runtime package boundary.
+## Repository areas
 
 | Path | Responsibility |
 | --- | --- |
-| api/ | Public, reusable model components shared by business models |
-| src/ | Business-side model, recall, rank, position management, training, evaluation, inference, and compatibility code |
-| config/ | Configuration entry point and configuration files |
-| docs/ | Architecture, contracts, plans, change logs, and archived historical code |
-| scripts/ | Training, evaluation, deployment, scheduled-run, and shell/PowerShell entry points |
-| tests/ | Unit and contract tests |
-| utils/ | Shared utility classes and helper functions |
+| `api/` | Domain neutral, reusable model components, losses, metrics, exporters, contracts, and runtime support |
+| `src/` | Business models, recall, ranking, position management, training, evaluation, inference, and compatibility code |
+| `config/` | Architecture-level and business-level configuration |
+| `docs/` | Architecture, contracts, plans, change records, and archived historical material |
+| `scripts/` | Training, evaluation, deployment, and operational entry points |
+| `tests/` | Unit and contract tests |
+| `utils/` | Shared utilities |
 
-quant_etl remains the owner of raw-data ETL and Word2Vec corpus generation. Forge only consumes an accepted dataset and trains or exports models. src/data contains existing loaders and compatibility adapters, not a new ETL pipeline.
+`quant_etl` owns raw data processing and Word2Vec corpus generation. Forge consumes accepted datasets, trains and evaluates models, and exports ONNX or TensorRT Engine artifacts. `src/data/` contains loaders and compatibility adapters. It does not implement the upstream ETL pipeline.
 
-The business layer is organized as src/recall/, src/rank/, and src/position_manage/. These packages assemble network structures from src/recall/models/ and reusable components from api/models/. They own business semantics and training orchestration, while api/ stays domain-neutral.
+## Business layer
 
-## Rules for new code
+Business code belongs under `src/recall/`, `src/rank/`, or `src/position_manage/`. Each business area owns its model assembly and business-specific training behavior. Business code may import shared capabilities from `api/` and training orchestration from `src/training/`.
 
-- Put reusable neural-network building blocks in api/models/.
-- Put recall and other business model implementations under src/.
-- Put training entry points in scripts/ and reusable training logic in src/training/.
-- Put configuration in config/ and runtime artifacts under ignored output/.
-- Put tests in tests/ and project contracts or change records in docs/.
-- Do not add new top-level directories without updating this document.
+## Public API packages
 
-Historical experiments and archived source are retained under src/experiments/ and docs/archive/code/ for reference. They are not active Forge entry points.
-
-## Public API layout
-
-The pi/ package contains domain-neutral capabilities that can be reused by recall, rank, and position management. A module belongs here only when its inputs and outputs do not depend on one business domain.
+`api/` holds capabilities that are independent of a single business area.
 
 | Path | Responsibility |
 | --- | --- |
-| pi/models/ | Reusable model components and model building blocks |
-| pi/layers/ | Low-level neural-network layers shared by multiple models |
-| pi/losses/ | Reusable loss functions and training objectives |
-| pi/metrics/ | Domain-neutral evaluation metrics |
-| pi/exporters/ | ONNX and TensorRT export adapters and validation |
-| pi/contracts/ | Shared schemas, manifests, and typed input/output contracts |
-| pi/runtime/ | Device, model-loading, and inference runtime utilities |
+| `api/models/` | Reusable model components and model building blocks |
+| `api/layers/` | Low-level neural-network layers shared by models |
+| `api/losses/` | Reusable loss functions and training objectives |
+| `api/metrics/` | Domain-neutral evaluation metrics |
+| `api/exporters/` | ONNX and TensorRT export adapters and validation |
+| `api/contracts/` | Shared schemas, manifests, and typed input/output contracts |
+| `api/runtime/` | Device, model loading, and inference runtime utilities |
 
-New public API code must avoid business names, raw-data paths, ETL logic, and Atropos-specific backtest behavior. Business-specific composition belongs under src/recall/, src/rank/, or src/position_manage/. src/training/ may orchestrate public API components, but it does not redefine shared losses or layers.
+Public API packages must not import business packages or `quant_etl`. Business-specific model composition belongs under the relevant `src/` business area. Add a public API capability when it is reused across business areas or forms part of the Forge-to-Atropos artifact contract.
 
-Dependencies point inward from business code to pi. Public API packages must not import src/recall, src/rank, src/position_manage, or quant_etl. Add a new pi/ subdirectory only when the capability is shared by at least two business areas or is part of the Forge-to-Atropos artifact contract.
+## Configuration layout
+
+Configuration files are grouped by scope under `config/`.
+
+```text
+config/
+├── __init__.py
+├── architecture/
+│   ├── test_minimal.yaml
+│   └── legacy/
+│       └── config.ini
+└── business/
+    ├── recall/
+    │   ├── config.yaml
+    │   ├── config_2025.yaml
+    │   └── ...
+    ├── rank/
+    └── position_manage/
+        ├── hierarchical_rl_feature_manifest.template.yaml
+        ├── hierarchical_rl_risk_budget.template.yaml
+        └── hierarchical_rl_runtime.template.yaml
+```
+
+`architecture/` is for settings that configure Forge itself or provide framework-level test and compatibility defaults. `business/recall/`, `business/rank/`, and `business/position_manage/` contain settings owned by each business area. A business configuration must not be placed in the architecture directory. When a new business area needs configuration, add it under its named business directory.
+
+The current general model training YAML files are grouped under recall because the existing trainer and model family consume them. The hierarchical RL feature, risk, and runtime templates are grouped under position management because they define the account decision policy and its runtime contract. The rank directory is reserved for ranking-specific settings as that business area is implemented.
+
+## Development rules
+
+- Put reusable model building blocks in `api/models/` or `api/layers/`.
+- Put reusable objectives and loss functions in `api/losses/`.
+- Put reusable training orchestration in `src/training/`.
+- Put business-specific models and configuration in their corresponding `src/` and `config/business/` areas.
+- Keep datasets, checkpoints, exported models, and run results under ignored runtime output locations.
+- Update this document when adding a repository area or changing a package boundary.

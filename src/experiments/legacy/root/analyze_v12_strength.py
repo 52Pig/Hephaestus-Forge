@@ -192,7 +192,7 @@ def find_complementary_strategies():
 
 
 def main():
-    cfg = load_config("config_2025.yaml")
+    cfg = load_config("config/business/recall/config_2025.yaml")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     print("加载v12模型...")

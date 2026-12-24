@@ -26,7 +26,7 @@ def parse_args():
                         choices=['train', 'evaluate', 'predict'],
                         help='运行模式: train, evaluate, predict')
 
-    parser.add_argument('--config', type=str, default='config.yaml',
+    parser.add_argument('--config', type=str, default='config/business/recall/config.yaml',
                         help='配置文件路径')
 
     parser.add_argument('--data_path', type=str, default='./data/raw/sample_data.jsonl',

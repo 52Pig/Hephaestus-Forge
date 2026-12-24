@@ -77,7 +77,7 @@ Hephaestus-Forge/
 ├── inference/             # 推理模块
 │   ├── predictor_inference.py 
 │   └── portfolio_inference.py
-└── config.yaml            # 模型训练配置文件
+└── config/business/recall/config.yaml            # 模型训练配置文件
 ```
 
 ---
@@ -441,14 +441,14 @@ python inference.py \
 # 使用配置文件
 python inference/predictor_inference.py \
     --model "./artifacts/checkpoints/best_predictor_model.pth" \
-    --config "config.yaml" \
+    --config "config/business/recall/config.yaml" \
     --input "./data/test_data.csv" \
     --output "./output/predictions.json"
 
 # 带回测的推理
 python inference/predictor_inf.py \
     --model "./artifacts/checkpoints/best_predictor_model.pth" \
-    --config "config.yaml" \
+    --config "config/business/recall/config.yaml" \
     --data_dir "D:/tool/dataset/source_data/inference_data/" \
     --output "./output/2025_backtest" \
     --batch_size 128 \
@@ -465,7 +465,7 @@ python inference/predictor_inf.py \
 ```bash
 python inference/predictor_inference.py \
     --model "./artifacts/checkpoints/best_predictor_model.pth" \
-    --config "config.yaml" \
+    --config "config/business/recall/config.yaml" \
     --data_dir "D:/tool/dataset/source_data/inference_data/" \
     --output "./output/2025_backtest" \
     --batch_size 128 \
@@ -479,7 +479,7 @@ python inference/predictor_inference.py \
 ```bash
 python inference/predictor_inference.py \
     --model "./artifacts/checkpoints/best_predictor_model.pth" \
-    --config "config.yaml" \
+    --config "config/business/recall/config.yaml" \
     --data_dir "./data" \
     --output_dir "./output/2025_backtest_q1" \
     --start_date "2025-01-01" \
@@ -494,7 +494,7 @@ python inference/predictor_inference.py \
 ```bash
 python inference/predictor_inference.py \
     --model "./artifacts/checkpoints/best_predictor_model.pth" \
-    --config "config.yaml" \
+    --config "config/business/recall/config.yaml" \
     --data_dir "./data" \
     --output_dir "./output/2025_intraday" \
     --signal_strategy "intraday" \
@@ -507,7 +507,7 @@ python inference/predictor_inference.py \
 ```bash
 python inference/predictor_inference.py \
     --model "./artifacts/checkpoints/best_predictor_model.pth" \
-    --config "config.yaml" \
+    --config "config/business/recall/config.yaml" \
     --data_dir "./data" \
     --output_dir "./output/2025_backtest_full" \
     --scaler_path "./artifacts/checkpoints/feature_scalers.pkl" \
@@ -519,7 +519,7 @@ python inference/predictor_inference.py \
 ```bash
 python inference/predictor_inference.py \
     --model "./artifacts/checkpoints/best_predictor_model.pth" \
-    --config "config.yaml" \
+    --config "config/business/recall/config.yaml" \
     --data_dir "./data" \
     --output_dir "./output/2025_backtest" \
     --device "cpu"
@@ -535,7 +535,7 @@ python inference/predictor_inference.py \
 python data/preprocess_to_binary.py \
     --data_dir D:\tool\dataset\source_data\train_data \
     --output_dir D:\tool\dataset\source_data\train_data_binary_cache \
-    --config config.yaml \
+    --config config/business/recall/config.yaml \
     --drop_shared_features
 ```
 
@@ -554,7 +554,7 @@ python data/preprocess_infer_to_binary.py \
 
 ```powershell
 Start-Process -FilePath "D:\tool\pyclient\python396\python.exe" `
-    -ArgumentList "main_separate.py --mode predictor --data_path D:/tool/dataset/source_data/train_data_binary_cache --batch_size 5120 --epochs 10 --output_dir ./output_predictor --config config.yaml" `
+    -ArgumentList "main_separate.py --mode predictor --data_path D:/tool/dataset/source_data/train_data_binary_cache --batch_size 5120 --epochs 10 --output_dir ./output_predictor --config config/business/recall/config.yaml" `
     -WorkingDirectory "D:\tool\pycharm_workspace\Hephaestus-Forge\" `
     -WindowStyle Hidden `
     -RedirectStandardOutput "train.log" `
@@ -568,7 +568,7 @@ python inference/infer_from_binary.py \
     --model_path D:/tool/pycharm_workspace/Hephaestus-Forge/checkpoints/best_predictor_model.pth \
     --meta_file D:/tool/dataset/source_data/train_data_binary_cache/meta.pkl \
     --data_dir D:/tool/dataset/source_data/infer_data_binary_cache \
-    --config config.yaml \
+    --config config/business/recall/config.yaml \
     --output_dir D:/tool/pycharm_workspace/Hephaestus-Forge/inference_results \
     --batch_size 128
 ```
@@ -602,7 +602,7 @@ Stop-Process -Id 67512 -Force
 
 ```powershell
 Start-Process -FilePath "D:\tool\pyclient\python396\python.exe" `
-    -ArgumentList "main_separate.py --mode predictor --data_path D:/tool/dataset/source_data/train_data --batch_size 64 --epochs 20 --output_dir ./output_predictor --config config.yaml" `
+    -ArgumentList "main_separate.py --mode predictor --data_path D:/tool/dataset/source_data/train_data --batch_size 64 --epochs 20 --output_dir ./output_predictor --config config/business/recall/config.yaml" `
     -WorkingDirectory "D:\tool\pycharm_workspace\Hephaestus-Forge\" `
     -WindowStyle Hidden `
     -RedirectStandardOutput "train.log" `
@@ -613,11 +613,11 @@ Start-Process -FilePath "D:\tool\pyclient\python396\python.exe" `
 
 ## 配置文件
 
-主配置文件：`config.yaml`
+主配置文件：`config/business/recall/config.yaml`
 
 模型配置：
 - `recall/top10_exploration/config.py`（双塔模型配置）
-- `conf/config.ini`（通用配置）
+- `conf/config/architecture/legacy/config.ini`（通用配置）
 
 ---
 

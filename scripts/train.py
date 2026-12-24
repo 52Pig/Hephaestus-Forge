@@ -24,7 +24,7 @@ def parse_args():
     """解析命令行参数"""
     parser = argparse.ArgumentParser(description='训练A股深度强化学习量化交易模型')
 
-    parser.add_argument('--config', type=str, default='./config/config.yaml',
+    parser.add_argument('--config', type=str, default='./config/business/recall/config.yaml',
                         help='配置文件路径')
 
     parser.add_argument('--data_path', type=str, default='./data/raw/sample_data.jsonl',

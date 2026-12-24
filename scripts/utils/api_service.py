@@ -44,7 +44,7 @@ async def startup_event():
     try:
         inference_system = TradingSystemInference(
             model_dir="./output_efficient",
-            config_path="conf/config.yaml"
+            config_path="config/business/recall/config.yaml"
         )
         print("模型加载成功")
     except Exception as e:
