@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from evaluation.baseline_metrics import (check_stage1a_gates, paired_moving_block_bootstrap,
+from src.evaluation.baseline_metrics import (check_stage1a_gates, paired_moving_block_bootstrap,
                                          summarize_daily_records)
 from scripts.validate_rl_daily_record import SCHEMA_PATH, validate
 

@@ -2,6 +2,8 @@
 __pycache__/
 *.py[cod]
 .idea/
+.claude/
+.idea/
 
 # Test and tooling caches
 .pytest_cache/
@@ -15,6 +17,13 @@ htmlcov/
 
 # Local training and inference results
 /output/
+output/
+src/data/dabanke/
+src/data/market_metadata/*.jsonl.gz
+src/data/sources/**/log*.txt
+src/experiments/**/outputs/
+src/experiments/**/backtest_debug.txt
+src/inference/backtest_results/
 
 # Local datasets, model weights, caches and experiment outputs
 *.npy

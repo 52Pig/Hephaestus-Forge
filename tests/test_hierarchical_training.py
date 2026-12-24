@@ -3,12 +3,12 @@ from dataclasses import replace
 import pytest
 import torch
 
-from models.centralized_critic import HighActionSetCritic, LowFactorCritic
-from training.centralized_critic_trainer import CentralizedCriticTrainer
-from training.hierarchical_batch import EvaluatedAction, HierarchicalBatchRunner
-from training.hierarchical_ppo import HierarchicalPPO
-from training.hierarchical_rollout import DailyTransition, HierarchicalRollout
-from training.hierarchical_training import (CentralizedCriticBatch,
+from src.models.centralized_critic import HighActionSetCritic, LowFactorCritic
+from src.training.centralized_critic_trainer import CentralizedCriticTrainer
+from src.training.hierarchical_batch import EvaluatedAction, HierarchicalBatchRunner
+from src.training.hierarchical_ppo import HierarchicalPPO
+from src.training.hierarchical_rollout import DailyTransition, HierarchicalRollout
+from src.training.hierarchical_training import (CentralizedCriticBatch,
                                              HierarchicalTrainingCoordinator,
                                              materialize_critic_batch)
 

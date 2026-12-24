@@ -1,5 +1,7 @@
 # Hephaestus-Forge
 
+The repository layout is intentionally compact. Public model components live in api/, business-side training code lives in src/, configuration lives in config/, operational entry points live in scripts/, tests live in tests/, and shared helpers live in utils/. See docs/ARCHITECTURE.md.
+
 ## Current project boundary
 
 Hephaestus-Forge loads accepted datasets produced by `quant_etl`, trains and evaluates models, and exports ONNX and TensorRT Engine artifacts for `Atropos`. Raw-data ETL, minute-level aggregation, sector membership processing, corpus generation, and backtest report generation belong to the other projects. See [docs/REPOSITORY_MAP.md](docs/REPOSITORY_MAP.md) and [docs/PROJECT_BOUNDARIES.md](docs/PROJECT_BOUNDARIES.md).

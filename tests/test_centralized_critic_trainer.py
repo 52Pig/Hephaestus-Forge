@@ -2,8 +2,8 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from models.centralized_critic import HighActionSetCritic, LowFactorCritic
-from training.centralized_critic_trainer import CentralizedCriticTrainer
+from src.models.centralized_critic import HighActionSetCritic, LowFactorCritic
+from src.training.centralized_critic_trainer import CentralizedCriticTrainer
 
 
 def _trainer():

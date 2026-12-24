@@ -25,8 +25,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from environment.rl_execution_adapter import ExecutionConfig, Instrument, RLExecutionAdapter
-from models.hierarchical_policy import HierarchicalPolicy
+from src.environment.rl_execution_adapter import ExecutionConfig, Instrument, RLExecutionAdapter
+from src.models.hierarchical_policy import HierarchicalPolicy
 
 
 @dataclass

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from training.daily_record_rollout import rollout_from_daily_records
-from training.hierarchical_run import run_hierarchical_update
+from src.training.daily_record_rollout import rollout_from_daily_records
+from src.training.hierarchical_run import run_hierarchical_update
 
 
 ROOT = Path(__file__).resolve().parents[1]

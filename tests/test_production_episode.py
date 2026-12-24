@@ -6,15 +6,15 @@ from pathlib import Path
 import pytest
 import torch
 
-from inference.hierarchical_bundle import (
+from src.inference.hierarchical_bundle import (
     BundleError,
     export_hierarchical_bundle,
     load_hierarchical_bundle,
     verify_hierarchical_bundle,
 )
-from models.hierarchical_policy import HierarchicalPolicy
-from training.daily_record_store import DailyRecordStore
-from training.production_episode import PolicyTrace, ProductionEpisode, build_daily_record
+from src.models.hierarchical_policy import HierarchicalPolicy
+from src.training.daily_record_store import DailyRecordStore
+from src.training.production_episode import PolicyTrace, ProductionEpisode, build_daily_record
 
 
 ROOT = Path(__file__).resolve().parents[1]

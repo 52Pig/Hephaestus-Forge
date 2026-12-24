@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from data.rl_snapshot import MarketSnapshot, select_liquidity_candidates
+from src.data.rl_snapshot import MarketSnapshot, select_liquidity_candidates
 
 
 def _row(symbol="000001.SZ", industry="Bank"):

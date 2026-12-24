@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from training.daily_record_store import DailyRecordStore
-from training.production_rollout_runner import ProductionRolloutRunner
+from src.training.daily_record_store import DailyRecordStore
+from src.training.production_rollout_runner import ProductionRolloutRunner
 
 
 ROOT = Path(__file__).resolve().parents[1]
