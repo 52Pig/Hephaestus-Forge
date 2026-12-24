@@ -1,0 +1,331 @@
+{
+  "schema_version": "2.6.0",
+  "decision_id": "rl-hier-2026-10-26-demo-001",
+  "trade_date": "2026-10-26",
+  "decision_time_high": "2026-10-23T15:05:00+08:00",
+  "decision_time_low": "2026-10-26T09:20:00+08:00",
+  "high_state_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "high_state_ref": "state://2026-10-23/high/rl-hier-2026-10-26-demo-001",
+  "high_feature_cutoff_time": "2026-10-23T15:00:00+08:00",
+  "high_action": {
+    "600000.SH": "LONG",
+    "000001.SZ": "EXIT"
+  },
+  "high_action_prob": {
+    "sampling_mode": "factorized_masked_categorical_v1",
+    "joint_log_prob": -0.5516476183,
+    "per_symbol": {
+      "600000.SH": {
+        "selected_action": "LONG",
+        "valid_actions": [
+          "LONG",
+          "FLAT"
+        ],
+        "probabilities": {
+          "LONG": 0.72,
+          "FLAT": 0.28,
+          "EXIT": 0.0
+        }
+      },
+      "000001.SZ": {
+        "selected_action": "EXIT",
+        "valid_actions": [
+          "LONG",
+          "EXIT"
+        ],
+        "probabilities": {
+          "LONG": 0.2,
+          "FLAT": 0.0,
+          "EXIT": 0.8
+        }
+      }
+    },
+    "policy_version": "hier-high-0007"
+  },
+  "eligible_pool": [
+    "600000.SH"
+  ],
+  "exit_target": {
+    "000001.SZ": 0.0
+  },
+  "low_state_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "low_state_ref": "state://2026-10-26/low/rl-hier-2026-10-26-demo-001",
+  "low_feature_cutoff_time": "2026-10-26T09:19:00+08:00",
+  "low_action_pre_projection": {
+    "representation": "actor_feasible_sample_diagnostic",
+    "values": {
+      "600000.SH": 0.06,
+      "__cash__": 0.94
+    }
+  },
+  "low_action_prob": {
+    "action_basis": "low_action_post_projection.weights",
+    "distribution": "bernoulli_beta_capped_autoregressive_v1",
+    "old_log_prob": 2.4203681286504297,
+    "policy_version": "hier-rl-0007",
+    "action_terms": [
+      {
+        "symbol": "600000.SH",
+        "included": true,
+        "gate_probability": 0.8,
+        "gate_log_prob": -0.2231435513142097,
+        "cap": 0.08,
+        "sampled_weight": 0.06,
+        "conditional_distribution": "Beta",
+        "alpha": 2.0,
+        "beta": 2.0,
+        "normalized_sample": 0.75,
+        "conditional_weight_log_prob": 2.6435116799646394,
+        "sequence_index": 0,
+        "remaining_exposure_before": 0.8,
+        "industry_remaining_before": 0.2,
+        "single_name_cap": 0.08
+      }
+    ],
+    "rollout_context": {
+      "rollout_id": "rollout-demo-20261026-001",
+      "rng_seed": 47,
+      "rng_algorithm": "PCG64",
+      "rng_stream": "low-action-sampling",
+      "permutation_symbols": [
+        "600000.SH"
+      ]
+    }
+  },
+  "projection_constraints": {
+    "max_single_name_weight": 0.08,
+    "max_total_exposure": 0.8,
+    "industry_caps": {
+      "Banking": 0.2
+    },
+    "cash_buffer": 0.2,
+    "lot_rules_by_symbol": {
+      "600000.SH": {
+        "buy_lot_size": 100,
+        "odd_lot_sell_rule": "sell_all_residual",
+        "rule_version": "cn-equity-lot-v1"
+      },
+      "000001.SZ": {
+        "buy_lot_size": 100,
+        "odd_lot_sell_rule": "sell_all_residual",
+        "rule_version": "cn-equity-lot-v1"
+      }
+    },
+    "turnover_cap": 0.2,
+    "constraint_version": "cn-a-share-v1",
+    "industry_by_symbol": {
+      "600000.SH": "Banking"
+    },
+    "max_adv_participation": 0.02
+  },
+  "low_action_post_projection": {
+    "weights": {
+      "600000.SH": 0.06
+    },
+    "cash_weight": 0.94,
+    "feasible_set_id": "cn-a-share-v1"
+  },
+  "target_positions": {
+    "600000.SH": 600,
+    "000001.SZ": 0
+  },
+  "orders": [
+    {
+      "order_id": "ord-buy-001",
+      "client_order_id": "rl-hier-2026-10-26-demo-001:buy:600000.SH:600",
+      "submitted_at": "2026-10-26T09:30:00+08:00",
+      "symbol": "600000.SH",
+      "side": "BUY",
+      "qty": 600,
+      "price_type": "LIMIT",
+      "limit_price": 10.0,
+      "status": "FILLED",
+      "filled_qty_before": 0,
+      "notional_reference_price": 10.0,
+      "submitted_qty_today": 600,
+      "notional_reference_time": "2026-10-23T15:00:00+08:00"
+    },
+    {
+      "order_id": "ord-sell-002",
+      "client_order_id": "rl-hier-2026-10-26-demo-001:sell:000001.SZ:800",
+      "submitted_at": "2026-10-26T09:30:00+08:00",
+      "symbol": "000001.SZ",
+      "side": "SELL",
+      "qty": 800,
+      "price_type": "LIMIT",
+      "limit_price": 12.4,
+      "status": "PARTIAL",
+      "filled_qty_before": 0,
+      "notional_reference_price": 12.4,
+      "submitted_qty_today": 800,
+      "notional_reference_time": "2026-10-23T15:00:00+08:00"
+    }
+  ],
+  "fills": [
+    {
+      "order_id": "ord-buy-001",
+      "symbol": "600000.SH",
+      "side": "BUY",
+      "qty": 600,
+      "price": 10.0,
+      "reference_price": 10.0,
+      "commission": 5,
+      "stamp_tax": 0,
+      "transfer_fee": 0.060000000000000005,
+      "fee": 5.06,
+      "slippage_cost": 0.0,
+      "fill_time": "2026-10-26T09:31:02+08:00"
+    },
+    {
+      "order_id": "ord-sell-002",
+      "symbol": "000001.SZ",
+      "side": "SELL",
+      "qty": 200,
+      "price": 12.4,
+      "reference_price": 12.4,
+      "commission": 5,
+      "stamp_tax": 1.24,
+      "transfer_fee": 0.024800000000000003,
+      "fee": 6.2648,
+      "slippage_cost": 0.0,
+      "fill_time": "2026-10-26T09:32:11+08:00"
+    }
+  ],
+  "unfilled": [
+    {
+      "order_id": "ord-sell-002",
+      "symbol": "000001.SZ",
+      "side": "SELL",
+      "remaining_qty": 600,
+      "reason": "PARTIAL_FILL_LOW_LIQUIDITY",
+      "target_gap_qty": 600
+    }
+  ],
+  "deferred": [],
+  "t1_blocked": [],
+  "limit_blocked": [],
+  "actual_positions_before": {
+    "000001.SZ": {
+      "quantity": 800,
+      "sellable_quantity": 800,
+      "market_value": 9920.0,
+      "weight": 0.0992,
+      "mark_price": 12.4,
+      "mark_price_as_of": "2026-10-23T15:00:00+08:00",
+      "mark_status": "FRESH_CLOSE",
+      "valuation_source": "raw-close"
+    }
+  },
+  "actual_cash_before": 90080.0,
+  "available_cash_before": 90080.0,
+  "frozen_cash_before": 0.0,
+  "actual_positions_after": {
+    "600000.SH": {
+      "quantity": 600,
+      "sellable_quantity": 0,
+      "market_value": 6000.0,
+      "weight": 0.06000679564959373,
+      "mark_price": 10.0,
+      "mark_price_as_of": "2026-10-26T15:00:00+08:00",
+      "mark_status": "FRESH_CLOSE",
+      "valuation_source": "raw-close"
+    },
+    "000001.SZ": {
+      "quantity": 600,
+      "sellable_quantity": 600,
+      "market_value": 7440.0,
+      "weight": 0.07440842660549622,
+      "mark_price": 12.4,
+      "mark_price_as_of": "2026-10-26T15:00:00+08:00",
+      "mark_status": "FRESH_CLOSE",
+      "valuation_source": "raw-close"
+    }
+  },
+  "actual_cash_after": 86548.6752,
+  "available_cash_after": 86548.6752,
+  "frozen_cash_after": 0.0,
+  "account_events": [],
+  "data_lineage": {
+    "universe_snapshot_id": "pit-universe-2026-10-23-v4",
+    "feature_snapshot_id": "features-2026-10-26-v12",
+    "corporate_action_version": "corp-actions-2026-10-26-v2",
+    "price_basis": "raw_execution_adjusted_features",
+    "execution_calendar_version": "cn-trading-calendar-v1",
+    "industry_classification_version": "csrc-pit-v1",
+    "adv_snapshot_version": "adv20-pit-v1",
+    "risk_budget_version": "a_share_hierarchical_rl_100k_v4",
+    "mark_snapshot_version": "raw-close-2026-10-26-v1",
+    "valuation_policy_version": "nav-mark-v1",
+    "fee_schedule_version": "illustrative-fees-v1",
+    "high_policy_version": "hier-high-0007",
+    "low_policy_version": "hier-rl-0007",
+    "rollout_id": "rollout-demo-20261026-001",
+    "rollout_seed": 47,
+    "rng_algorithm": "PCG64"
+  },
+  "nav_before": 100000.0,
+  "mark_time": "2026-10-26T15:00:00+08:00",
+  "nav_after": 99988.6752,
+  "reward_nav_return": -0.00011324800000001023,
+  "reward_log_return": -0.00011325441303894269,
+  "reward_cost_adjusted": -0.00011325441303894269,
+  "reward_penalty": 0.0,
+  "reward_total": -0.00011325441303894269,
+  "market_data_version": "daily-bars-v3:2026-10-26",
+  "feature_schema_version": "features-v12",
+  "execution_model_version": "atropos-cn-equity-v1",
+  "execution_risk_metrics": {
+    "nav_before": 100000.0,
+    "submitted_buy_notional": 6000.0,
+    "submitted_sell_notional": 9920.0,
+    "filled_buy_notional": 6000.0,
+    "filled_sell_notional": 2480.0,
+    "submitted_turnover": 0.1592,
+    "filled_turnover": 0.0848,
+    "adv_participation_by_symbol": {
+      "600000.SH": 0.006,
+      "000001.SZ": 0.01984
+    },
+    "trailing_adv_notional_by_symbol": {
+      "600000.SH": 1000000.0,
+      "000001.SZ": 500000.0
+    },
+    "active_buy_notional": 6000.0,
+    "active_sell_notional": 9920.0,
+    "active_turnover": 0.1592
+  },
+  "risk_control_events": [],
+  "nav_before_time": "2026-10-26T09:19:00+08:00",
+  "nav_reference_before": 100000.0,
+  "nav_reference_time": "2026-10-23T15:00:00+08:00",
+  "other_assets_before": 0.0,
+  "other_liabilities_before": 0.0,
+  "other_assets_after": 0.0,
+  "other_liabilities_after": 0.0,
+  "option_rollout": {
+    "option_id": "high-option-20261026-001",
+    "window_id": "high-window-2026-10-26-001",
+    "start_trade_date": "2026-10-26",
+    "planned_duration_trading_days": 1,
+    "actual_duration_trading_days": 1,
+    "step_index": 1,
+    "is_terminal": true,
+    "termination_reason": "SCHEDULED_END",
+    "discounted_reward_total": -0.00011325441303894269,
+    "origin_decision_id": "rl-hier-2026-10-26-demo-001",
+    "discount_factor": 1.0
+  },
+  "training_trace": {
+    "high_counterfactual_advantage_by_symbol": {
+      "600000.SH": 8e-05,
+      "000001.SZ": -3e-05
+    },
+    "low_factor_advantage_by_symbol": {
+      "600000.SH": -0.00011
+    },
+    "high_option_discounted_return": -0.00011325441303894269,
+    "advantage_estimator_version": "counterfactual-factor-v1",
+    "high_action_origin_decision_id": "rl-hier-2026-10-26-demo-001"
+  }
+}
+

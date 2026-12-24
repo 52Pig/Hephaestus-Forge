@@ -1,0 +1,210 @@
+﻿# Research mandate for the initial CNY 100,000 account. Fractions are ratios.
+# Freeze thresholds before the final holdout is examined; these are not live risk limits or order authorization.
+schema_version: 4
+risk_budget_version: a_share_hierarchical_rl_100k_v4
+mandate_name: a_share_hierarchical_rl_100k_v4
+account:
+  initial_capital_cny: 100000
+  benchmark: CSI All Share (000985.CSI)
+  benchmark_return_basis: total_return
+limits:
+  # Research/acceptance limits, informed by current non-RL OOS evidence.
+  # These are stop/go thresholds, not guarantees against gaps, suspensions, or limit-down queues.
+  # Drawdown values are positive loss magnitudes (e.g. 0.15 means -15% peak-to-trough).
+  max_drawdown: 0.15
+  drawdown_warning: 0.10
+  drawdown_derisk: 0.12
+  max_stress_drawdown: 0.20
+  # Hard research/acceptance cap (15%, not a forecast): must pass in every scored OOS window.
+  # References differ by strategy: Top-K=30 walk-forward standard OOS vol ~11.87%; low-vol v2 rebalance-10d ~7.75%. See the matching outputs in outputs/v20_low_volatility_walkforward/ and outputs/v20_benchmarks/low_volatility_v2_results/.
+  annualized_volatility: 0.15
+  # Annualized Sharpe uses daily net simple returns, zero risk-free rate, sample std, and sqrt(252).
+  # Floors are conservative research gates informed by the legacy K=30 walk-forward (.691 base/.633 stress),
+  # not claims that legacy results satisfy the new 80% exposure / 2% ADV / 100k-account constraints.
+  min_sharpe_base: 0.60
+  min_sharpe_stress: 0.50
+
+  derisk_gross_exposure_cap: 0.50
+  # Compatibility field name: hard gross order-load cap measured as active_turnover.
+  # Sum new order intent plus carried opening remainder at point-in-time reference prices,
+  # before fills/cancels; divide by nav_before. This is not realized turnover.
+  max_active_turnover: 0.2
+  max_gross_exposure: 0.8
+  max_single_name_weight: 0.08
+  max_industry_weight: 0.2
+  # Gross absolute BUY + SELL order-load notional per symbol / trailing 20-session raw amount ADV.
+  # New intent plus carried opening remainder; cancellation/rejection does not release the day's budget.
+  max_adv_participation: 0.02
+  max_single_day_loss: 0.015
+evaluation:
+  # Periods remain empty until PIT data coverage is audited and the split is preregistered.
+  train_periods: []
+  validation_periods: []
+  final_test_periods: []
+  rolling_oos_window_trading_days: 252
+  rolling_oos_step_trading_days: 63
+  training_window_trading_days: 1260
+  validation_window_trading_days: 252
+  oos_scored_block_trading_days: 63
+  oos_rolling_windows_are_overlapping_diagnostics_only: true
+  # Require at least max(4, ceil(80% * number_of_full_252_session_windows)) to pass.
+  # Overlapping rolling windows are stability diagnostics, not bootstrap samples.
+  rolling_window_required_pass_fraction: 0.80
+  rolling_window_pass_definition: positive_net_cagr_and_absolute_plus_relative_drawdown_limits
+  all_rolling_windows_must_obey_absolute_drawdown_and_volatility_caps: true
+  bootstrap_series: unique_stitched_oos_daily_returns_each_trade_date_once
+  bootstrap_pairing: strategy_and_primary_baseline_daily_simple_returns_same_dates
+  bootstrap_statistic: annualized_net_cagr_difference_recomputed_after_compounding_each_resampled_series
+  bootstrap_confidence_interval: two_sided_percentile_2_5_to_97_5
+  minimum_training_seeds: 5
+  training_seeds: [11, 29, 47, 71, 101]  # Freeze before validation; do not replace failed runs after viewing results.
+  seed_selection_metric: highest_validation_net_cagr_subject_to_all_risk_limits
+  seed_selection_tie_breakers: [lower_validation_max_drawdown, lower_validation_filled_turnover, lower_seed]
+  candidate_selection_scope: [high_level_period_1, high_level_period_5, high_level_period_10, rule_low_level, learned_low_level, joint_model]
+  candidate_selection_once_per_validation_protocol: true
+  multiple_candidate_reporting: report_all_pre_registered_candidates_and_selection_count
+  selected_checkpoint_test_evaluations_per_window: 1
+  pre_rl_feasibility_gate:
+    required_before_any_ppo_training: true
+    candidate: existing_point_in_time_signal_with_rule_based_allocation
+    primary_baseline: Point-in-time top-50 equal-weight with 80% gross exposure and identical constraints/costs
+    require_positive_net_cagr: true
+    require_base_max_drawdown_at_or_below_limit: true
+    require_stress_max_drawdown_at_or_below_limit: true
+    require_minimum_net_cagr_difference_vs_primary_baseline: 0.02
+    require_paired_bootstrap_ci_lower_gt_zero: true
+    bootstrap_uses_unique_stitched_oos_dates: true
+    require_cost_and_capacity_stress_pass: true
+    require_base_sharpe_at_or_above_floor: true
+    require_stress_sharpe_at_or_above_floor: true
+    on_failure: stop_ppo_and_retain_best_simple_baseline
+    retry_only_after_documented_data_or_execution_bug_fix: true
+  baseline_selection:
+    primary_baseline: Point-in-time top-50 equal-weight, 80% gross exposure, same constraints and execution costs
+    rule_baseline_candidates:
+      - Point-in-time top-50 equal-weight, 80% gross exposure
+      - Existing point-in-time low-volatility plus liquidity filter, rerun under all frozen constraints
+      - Fixed high-level direction with rule-based volatility-budget low-level allocation
+    selection_rule: highest_validation_net_cagr_among_pre_registered_rule_baselines_passing_risk_gates
+    selection_tie_breakers: [lower_validation_max_drawdown, lower_validation_filled_turnover, stable_rule_id]
+    selected_baseline_frozen_before_each_oos_window: true
+    candidate_under_test_excluded_from_baseline_selection: true
+    no_baseline_selection_or_tuning_on_oos: true
+    on_no_risk_eligible_rule_baseline: fail_gate_and_stop
+  learned_model_acceptance:
+    require_net_cagr_at_least_primary_baseline_plus: 0.02
+    require_net_cagr_not_below_selected_rule_baseline: true
+    max_base_drawdown_underperformance_vs_selected_rule_baseline: 0.03
+    max_stress_drawdown_underperformance_vs_selected_rule_baseline: 0.03
+    require_positive_unique_stitched_oos_net_cagr: true
+    require_positive_stress_relative_cagr_vs_primary_baseline: true
+    require_paired_bootstrap_ci_lower_gt_zero: true
+    require_at_least_four_252_session_rolling_windows_to_pass: true
+    all_exposure_and_execution_hard_limits_pass_every_scored_block: true
+
+  minimum_passing_rolling_windows: 4
+  paired_block_bootstrap_confidence_level: 0.95
+  minimum_net_cagr_difference_vs_baseline: 0.02
+  required_net_cagr_positive: true
+  require_hard_exposure_and_execution_limits_in_every_oos_scored_block: true
+  require_stress_net_cagr_improvement_vs_primary_baseline: true
+  # Research execution-viability thresholds; historical fill rates under looser constraints do not transfer.
+  minimum_base_executable_order_notional_fill_ratio: 0.95
+  minimum_stress_executable_order_notional_fill_ratio: 0.90
+  fill_ratio_denominator: eligible_new_target_gap_notional_after_t1_halt_price_limit_masks_before_adv_or_turnover_caps
+  fill_ratio_numerator: filled_notional_attributed_to_originating_target_gap
+  carried_order_fills_attributed_and_counted_once: true
+  report_order_fill_ratio_by_side_and_252_session_window: true
+  rolling_sharpe_is_report_only_not_individual_window_gate: true
+  aspirational_nonbinding_targets:
+    annualized_net_cagr_range: [0.08, 0.12]
+    annualized_sharpe_range: [0.60, 0.90]
+    maximum_drawdown_range: [0.10, 0.13]
+    binding: false
+  baseline_strategies:
+  - CSI All Share buy-and-hold total-return benchmark
+  - Point-in-time top-50 equal-weight with 80% gross exposure and identical constraints/costs
+  - Point-in-time low-volatility plus liquidity filter rerun under identical frozen constraints
+  - Fixed high-level direction with rule-based volatility-budget low-level allocation
+  cost_and_capacity_stress_cases:
+  - Base: actual execution costs, 2% ADV participation cap, 20% active-order-load cap, and CNY 100,000 initial NAV
+  - Cost stress: 1.5x commissions, taxes unchanged, 1.5x estimated slippage, and 2% ADV cap
+  - Capacity stress: 1% ADV participation cap with base costs
+  - Combined severe stress: 2x estimated slippage and 1% ADV participation cap
+  stress_gate_policy:
+    base:
+      max_drawdown: 0.15
+      max_annualized_volatility: 0.15
+      min_sharpe: 0.60
+      minimum_net_cagr: 0.0
+      require_strictly_positive_net_cagr: true
+      min_fill_ratio: 0.95
+      min_cagr_gain_vs_primary_baseline: 0.02
+      paired_bootstrap_ci_lower_gt_zero: true
+    cost_stress:
+      max_drawdown: 0.20
+      max_annualized_volatility: 0.15
+      min_sharpe: 0.50
+      minimum_net_cagr: 0.0
+      require_strictly_positive_net_cagr: true
+      min_fill_ratio: 0.95
+      min_cagr_gain_vs_primary_baseline: 0.0
+      require_strictly_positive_relative_cagr_vs_primary_baseline: true
+    capacity_stress:
+      max_drawdown: 0.20
+      max_annualized_volatility: 0.15
+      min_sharpe: 0.50
+      minimum_net_cagr: 0.0
+      require_strictly_positive_net_cagr: true
+      min_fill_ratio: 0.90
+      min_cagr_gain_vs_primary_baseline: 0.0
+      require_strictly_positive_relative_cagr_vs_primary_baseline: true
+    combined_severe_stress:
+      max_drawdown: 0.20
+      max_annualized_volatility: 0.15
+      min_sharpe: 0.50
+      minimum_net_cagr: 0.0
+      require_strictly_positive_net_cagr: true
+      min_fill_ratio: 0.90
+      min_cagr_gain_vs_primary_baseline: 0.0
+      require_strictly_positive_relative_cagr_vs_primary_baseline: true
+    all_scenarios_must_pass: true
+    stress_sharpe_and_relative_gain_apply_per_scenario: true
+  final_test_used_once: true
+  primary_baseline: Point-in-time top-50 equal-weight, 80% gross exposure, same constraints and execution costs
+  paired_block_bootstrap_method: paired_moving_block
+  paired_block_bootstrap_block_length_trading_days: 20
+  paired_block_bootstrap_resamples: 10000
+  paired_block_bootstrap_seed: 20261025
+deployment:
+  # Aspirational target for future deployment review, not a current release authorization or a frozen gate.
+  target_base_sharpe_for_future_review: 0.80
+  target_stress_sharpe_for_future_review: 0.80
+  sharpe_target_is_binding_release_gate: false
+  # Release-gated fields; populate only after shadow/paper approval.
+  shadow_start_date: null
+  paper_start_date: null
+  initial_live_risk_budget: null
+  rollback_model_version: null
+risk_controls:
+  intraday_loss_basis: marked_nav_vs_previous_session_close
+  intraday_loss_action: cancel_open_buy_orders_and_disable_new_buys_until_next_session
+  drawdown_basis: end_of_day_nav_peak_to_trough
+  drawdown_warning_action: alert_and_forbid_increasing_gross_exposure
+  drawdown_derisk_action: cancel_open_buy_orders_and_cap_gross_exposure_at_0_50
+  drawdown_action: latch_halt_new_buys_and_target_zero_for_sellable_positions
+  drawdown_limit_is_not_guaranteed: true  # Gaps, T+1, suspensions, and limit-down queues can cause overshoot.
+  auto_rearm: false  # Applies to the 15% latched HALT state; a de-risk cap can clear only under the condition below.
+  derisk_release_condition: drawdown_below_0_10_for_5_consecutive_closes_and_all_limits_pass
+  derisk_release_requires_operator_reset: false
+  halt_release_requires_operator_reset: true
+  rearm_requires: explicit_operator_reset_with_versioned_approval
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hephaestus-forge.local/schemas/corporate_action_event.schema.json",
+  "title": "Traceable A-share corporate action event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id", "symbol", "event_type", "effective_date", "cash_delta",
+    "share_delta", "sellable_share_delta", "source", "source_hash"
+  ],
+  "properties": {
+    "schema_version": {"const": "corporate_action_event/1.0.0"},
+    "event_id": {"type": "string", "minLength": 1},
+    "symbol": {
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^[0-9]{6}\\.(SH|SZ|BJ)$"}
+      ]
+    },
+    "event_type": {
+      "enum": ["CASH_DIVIDEND", "BONUS_SHARES", "STOCK_SPLIT", "RIGHTS_SUBSCRIPTION",
+               "DELISTING_SETTLEMENT", "WITHHOLDING_TAX", "OTHER_CORPORATE_ACTION"]
+    },
+    "effective_date": {"type": "string", "format": "date"},
+    "cash_delta": {"type": "number"},
+    "share_delta": {"type": "integer"},
+    "sellable_share_delta": {"type": "integer"},
+    "other_asset_delta": {"type": "number"},
+    "other_liability_delta": {"type": "number"},
+    "source": {"type": "string", "minLength": 1},
+    "source_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}

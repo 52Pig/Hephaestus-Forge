@@ -1,0 +1,134 @@
+data:
+  augmentation_methods:
+  - noise
+  - shuffle
+  - mask
+  data_dir: ./data
+  numerical_features:
+  - last_price
+  - price_mean
+  - volume_total
+  - log_return_mean
+  - log_return_std
+  - log_return_skew
+  - log_return_kurtosis
+  - log_return_range
+  - log_return_positive_ratio
+  - volatility
+  - price_range
+  - price_range_ratio
+  processed_data_path: ./data/processed
+  raw_data_path: D:/tool/dataset/source_data/train_data
+  seq_len: 60
+  target_columns:
+  - intraday_buy_timing
+  - next_day_log_return
+  - mid_long_log_return
+  - max_drawdown
+  - sector_strength
+  - excess_log_return_over_sectors
+  - market_positive_log_return_ratio_2d
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  normalize_features: true
+  feature_scaler_type: standard
+  use_data_augmentation: true
+
+model:
+  device: cuda
+  seed: 42
+  action_space_dim: 10
+  attention_heads: 4
+  predictor_hidden_dims: [256, 128, 64]
+  predictor_dropout_rate: 0.3
+  predictor_use_batch_norm: true
+  sector_embedding_dim: 8
+  lstm_hidden_size: 64
+  lstm_num_layers: 2
+  portfolio_hidden_dims: [256, 128, 64]
+  portfolio_dropout_rate: 0.2
+  portfolio_use_layer_norm: true
+  loss_weights:
+    intraday_buy_timing: 1.0
+    next_day_log_return: 1.5
+    mid_long_log_return: 1.2
+    max_drawdown: 2.0
+    sector_strength: 0.8
+    excess_log_return_over_sectors: 1.3
+    market_positive_log_return_ratio_2d: 1.5
+  # 特征提取器配置
+  feature_extractor:
+    hidden_dims: [256, 128, 64]  # 隐藏层维度，第一层应该是特征维度
+    dropout_rate: 0.2
+    activation: "relu"
+
+ppo:
+  batch_size: 16  # 减少批次大小，适应经验数量
+  learning_rate: 5e-5
+  mini_batch_size: 8  # 更小的mini-batch
+  # 缓冲区配置
+  buffer_size: 500
+  ppo_epochs: 5  # PPO更新轮次
+  buffer_keep_size: 200  # 训练后保留的经验数量
+  gamma: 0.95
+  gae_lambda: 0.9
+  value_clip: 0.1
+  entropy_coef: 0.1   # 鼓励更加探索
+  value_coef: 0.5
+  use_adaptive_clip: true  # 启用自适应裁剪
+  clip_epsilon: 0.05
+  max_grad_norm: 0.1  # 梯度裁剪阈值
+
+  # 奖励权重
+  reward_weights:
+    return: 1.0
+    sharpe: 0.2
+    drawdown: -5.0
+    diversity: 0.1
+    turnover: -0.05
+    risk_penalty: -0.5  # 风险惩罚
+  ppo_clip_epsilon: 0.05
+  top_n: 10
+  transaction_cost: 0.001
+  max_position: 0.2
+  min_position: 0.01
+
+
+training:
+  num_epochs: 10
+  batch_size: 64
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  use_scheduler: true
+  scheduler_type: cosine
+  scheduler_params:
+    T_max: 50
+    eta_min: 1.0e-06
+  grad_clip: 0.5
+  grad_accumulation_steps: 1
+  early_stopping_patience: 10000    # 禁用早停
+  early_stopping_min_delta: 0.0001
+  # 自适应损失权重配置 - 新增
+  use_adaptive_weights: true
+  min_loss_weight: 0.1
+  max_loss_weight: 5.0
+  adjustment_factor: 1.2
+  weight_adjust_patience: 3
+  performance_window: 5
+  save_checkpoint_freq: 5
+  checkpoint_dir: ./checkpoints
+  log_dir: ./logs
+  use_wandb: false
+  wandb_project: a_stock_drl_trading
+
+backtest:
+  initial_capital: 1000000.0
+  commission_rate: 0.0003
+  slippage: 0.0001
+  benchmark: 000300.SH
+  max_drawdown_limit: 0.2
+  stop_loss: 0.05
+  take_profit: 0.15
+  rebalance_freq: daily
+  position_limit: 20

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hephaestus-forge.local/schemas/stage1a_report_manifest.schema.json",
+  "title": "Frozen Stage 1A evaluation manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_id", "risk_budget_version", "risk_budget_config", "risk_budget_sha256",
+    "feature_manifest_file", "feature_manifest_sha256", "data_snapshot_file", "data_snapshot_sha256",
+    "universe_file", "universe_sha256", "calendar_file", "calendar_sha256", "forge_commit",
+    "atropos_commit", "execution_model_version", "fee_model_version", "slippage_model_version",
+    "primary_baseline_id", "candidate_strategy_id", "validation_selected_rule_id",
+    "validation_selection_frozen_at", "validation_selection_file", "validation_selection_sha256",
+    "candidate_class", "evidence", "scenarios"
+  ],
+  "properties": {
+    "protocol_id": {"type": "string", "minLength": 1},
+    "risk_budget_version": {"type": "string", "minLength": 1},
+    "risk_budget_config": {"type": "string", "minLength": 1},
+    "risk_budget_sha256": {"$ref": "#/$defs/hash"},
+    "feature_manifest_file": {"type": "string", "minLength": 1},
+    "feature_manifest_sha256": {"$ref": "#/$defs/hash"},
+    "data_snapshot_file": {"type": "string", "minLength": 1},
+    "data_snapshot_sha256": {"$ref": "#/$defs/hash"},
+    "universe_file": {"type": "string", "minLength": 1},
+    "universe_sha256": {"$ref": "#/$defs/hash"},
+    "calendar_file": {"type": "string", "minLength": 1},
+    "calendar_sha256": {"$ref": "#/$defs/hash"},
+    "forge_commit": {"type": "string", "minLength": 1},
+    "atropos_commit": {"type": "string", "minLength": 1},
+    "execution_model_version": {"type": "string", "minLength": 1},
+    "fee_model_version": {"type": "string", "minLength": 1},
+    "slippage_model_version": {"type": "string", "minLength": 1},
+    "primary_baseline_id": {"type": "string", "minLength": 1},
+    "candidate_strategy_id": {"type": "string", "minLength": 1},
+    "validation_selected_rule_id": {"type": "string", "minLength": 1},
+    "validation_selection_frozen_at": {"type": "string", "format": "date-time"},
+    "validation_selection_file": {"type": "string", "minLength": 1},
+    "validation_selection_sha256": {"$ref": "#/$defs/hash"},
+    "candidate_class": {"enum": ["existing_signal_rule_allocation", "BLOCKED_PLACEHOLDER"]},
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["stage0_status", "forge_atropos_replay_status", "unseen_oos_attestation", "protocol_frozen",
+                   "stage0_report", "forge_atropos_replay_report", "unseen_oos_attestation_file"],
+      "properties": {
+        "stage0_status": {"enum": ["PASS", "BLOCKED"]},
+        "forge_atropos_replay_status": {"enum": ["PASS", "BLOCKED"]},
+        "unseen_oos_attestation": {"type": "boolean"},
+        "protocol_frozen": {"type": "boolean"},
+        "stage0_report": {"$ref": "#/$defs/evidenceFile"},
+        "forge_atropos_replay_report": {"$ref": "#/$defs/evidenceFile"},
+        "unseen_oos_attestation_file": {"$ref": "#/$defs/evidenceFile"}
+      }
+    },
+    "scenarios": {
+      "type": "object", "additionalProperties": false,
+      "required": ["base", "cost_stress", "capacity_stress", "combined_severe"],
+      "properties": {
+        "base": {"$ref": "#/$defs/baseScenario"},
+        "cost_stress": {"$ref": "#/$defs/costScenario"},
+        "capacity_stress": {"$ref": "#/$defs/capacityScenario"},
+        "combined_severe": {"$ref": "#/$defs/combinedScenario"}
+      }
+    }
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "evidenceFile": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/hash"}}
+    },
+    "executionAudit": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/hash"}}
+    },
+    "strategy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["records", "capacity_attribution", "execution_model_version", "fee_schedule_version"],
+      "properties": {
+        "records": {"type": "string", "minLength": 1},
+        "capacity_attribution": {"type": "string", "minLength": 1},
+        "execution_model_version": {"type": "string", "minLength": 1},
+        "fee_schedule_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "strategies": {"type": "object", "minProperties": 3, "additionalProperties": {"$ref": "#/$defs/strategy"}},
+    "baseScenario": {
+      "type": "object", "additionalProperties": false,
+      "required": ["adv_cap", "commission_multiplier", "tax_multiplier", "slippage_multiplier", "execution_audit", "strategies"],
+      "properties": {"adv_cap": {"const": 0.02}, "commission_multiplier": {"const": 1.0}, "tax_multiplier": {"const": 1.0},
+                     "slippage_multiplier": {"const": 1.0}, "execution_audit": {"$ref": "#/$defs/executionAudit"},
+                     "strategies": {"$ref": "#/$defs/strategies"}}
+    },
+    "costScenario": {
+      "type": "object", "additionalProperties": false,
+      "required": ["adv_cap", "commission_multiplier", "tax_multiplier", "slippage_multiplier", "execution_audit", "strategies"],
+      "properties": {"adv_cap": {"const": 0.02}, "commission_multiplier": {"const": 1.5}, "tax_multiplier": {"const": 1.0},
+                     "slippage_multiplier": {"const": 1.5}, "execution_audit": {"$ref": "#/$defs/executionAudit"},
+                     "strategies": {"$ref": "#/$defs/strategies"}}
+    },
+    "capacityScenario": {
+      "type": "object", "additionalProperties": false,
+      "required": ["adv_cap", "commission_multiplier", "tax_multiplier", "slippage_multiplier", "execution_audit", "strategies"],
+      "properties": {"adv_cap": {"const": 0.01}, "commission_multiplier": {"const": 1.0}, "tax_multiplier": {"const": 1.0},
+                     "slippage_multiplier": {"const": 1.0}, "execution_audit": {"$ref": "#/$defs/executionAudit"},
+                     "strategies": {"$ref": "#/$defs/strategies"}}
+    },
+    "combinedScenario": {
+      "type": "object", "additionalProperties": false,
+      "required": ["adv_cap", "commission_multiplier", "tax_multiplier", "slippage_multiplier", "execution_audit", "strategies"],
+      "properties": {"adv_cap": {"const": 0.01}, "commission_multiplier": {"const": 1.0}, "tax_multiplier": {"const": 1.0},
+                     "slippage_multiplier": {"const": 2.0}, "execution_audit": {"$ref": "#/$defs/executionAudit"},
+                     "strategies": {"$ref": "#/$defs/strategies"}}
+    }
+  }
+}

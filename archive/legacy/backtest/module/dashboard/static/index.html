@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>策略研究室 · Hephaestus Forge</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#/" aria-label="策略研究室首页">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-copy"><span class="brand-title">FORGE</span><span class="brand-subtitle">策略研究室</span></span>
+      </a>
+      <div class="nav-label">研究工作台</div>
+      <button class="side-link active" data-nav="all" type="button">
+        <span class="nav-icon" aria-hidden="true">▦</span><span>策略总览</span><span class="nav-count" id="nav-all-count">—</span>
+      </button>
+      <div class="nav-label nav-label-spaced">策略类型</div>
+      <button class="side-link" data-nav="basket" type="button"><span class="nav-icon" aria-hidden="true">◫</span><span>题材组合回测</span><span class="nav-count" id="nav-basket-count">—</span></button>
+      <button class="side-link" data-nav="portfolio" type="button"><span class="nav-icon" aria-hidden="true">◉</span><span>题材内选股</span><span class="nav-count" id="nav-portfolio-count">—</span></button>
+      <button class="side-link" data-nav="comparison" type="button"><span class="nav-icon" aria-hidden="true">⇄</span><span>题材与选股对比</span><span class="nav-count" id="nav-comparison-count">—</span></button>
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><span class="status-dot"></span><span>本地回测数据</span></div>
+        <div class="sidebar-footnote">指标来自已保存的实验结果<br>点击策略名称查看完整分析</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">H</span><span>策略研究室</span></div>
+        <div class="topbar-context"><span>Hephaestus Forge</span><span class="crumb-slash">/</span><span id="topbar-current">策略总览</span></div>
+        <div class="topbar-actions">
+          <span class="data-status"><span class="status-dot"></span>数据已加载</span>
+          <button class="icon-button" id="refresh-button" type="button" aria-label="刷新回测数据" title="刷新数据"><span aria-hidden="true">↻</span></button>
+        </div>
+      </header>
+
+      <section id="overview-view" class="page-view" aria-labelledby="overview-title">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span>BACKTEST LIBRARY</div>
+            <h1 id="overview-title">策略总览</h1>
+            <p class="page-description">统一查看回测表现、风险与交易活跃度。选择策略名称，进入净值和逐日表现分析。</p>
+          </div>
+          <div class="heading-meta"><span class="meta-label">数据目录</span><span class="meta-value">outputs / 实验结果</span></div>
+        </div>
+
+        <div class="overview-stats" id="overview-stats" aria-live="polite">
+          <div class="overview-stat"><span class="stat-label">可查看策略</span><strong id="stat-strategies">—</strong><span class="stat-hint">包含完整日度净值</span></div>
+          <div class="overview-stat"><span class="stat-label">实验批次</span><strong id="stat-runs">—</strong><span class="stat-hint">来源于不同回测目录</span></div>
+          <div class="overview-stat"><span class="stat-label">策略类型</span><strong id="stat-families">—</strong><span class="stat-hint">统一口径分类浏览</span></div>
+          <div class="overview-stat overview-stat-accent"><span class="stat-label">数据覆盖</span><strong id="stat-range">—</strong><span class="stat-hint">按回测交易区间识别</span></div>
+        </div>
+
+        <section class="results-section" aria-labelledby="results-title">
+          <div class="section-heading">
+            <div><h2 id="results-title">回测策略</h2><p id="result-count-label" class="section-subtitle">正在读取本地实验结果…</p></div>
+            <div class="sort-control"><label for="sort-select">排序</label><select id="sort-select" aria-label="选择策略排序指标">
+              <option value="sharpe">夏普比率</option><option value="annualized_return">年化收益率</option><option value="max_drawdown">最大回撤</option><option value="trades">交易数</option><option value="win_rate">胜率</option><option value="invested_day_ratio">投入日比例</option><option value="name">策略名称</option>
+            </select><button id="sort-direction" class="sort-direction" type="button" aria-label="切换排序方向" title="切换排序方向">↓</button></div>
+          </div>
+          <div class="table-toolbar">
+            <label class="search-box" for="strategy-search"><span aria-hidden="true">⌕</span><input id="strategy-search" type="search" placeholder="搜索策略、实验目录或年份" autocomplete="off"><kbd>/</kbd></label>
+            <div class="toolbar-note"><span class="legend-dot"></span>点击策略名称查看详情</div>
+          </div>
+          <div class="table-wrap">
+            <table class="strategy-table">
+              <thead><tr>
+                <th class="strategy-col"><button class="th-sort" data-sort="name" type="button">策略名称 <span>↕</span></button></th>
+                <th>类型</th><th>回测区间</th>
+                <th class="numeric"><button class="th-sort" data-sort="sharpe" type="button">夏普比率 <span>↕</span></button></th>
+                <th class="numeric"><button class="th-sort" data-sort="annualized_return" type="button">年化收益 <span>↕</span></button></th>
+                <th class="numeric"><button class="th-sort" data-sort="max_drawdown" type="button">最大回撤 <span>↕</span></button></th>
+                <th class="numeric"><button class="th-sort" data-sort="trades" type="button">交易数 <span>↕</span></button></th>
+                <th class="numeric optional-col">胜率</th><th class="numeric optional-col">投入日比例</th><th class="open-col"></th>
+              </tr></thead>
+              <tbody id="strategy-rows"><tr><td colspan="10" class="loading-cell"><span class="loader"></span>正在整理回测结果…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="page-summary">—</span><div class="pagination"><button id="previous-page" type="button" aria-label="上一页">‹</button><span id="page-number">1 / 1</span><button id="next-page" type="button" aria-label="下一页">›</button></div></div>
+          <div id="overview-error" class="error-banner" role="alert" hidden></div>
+          <p class="method-note">提示：不同实验的样本区间、成本假设和持仓周期可能不同。点击详情可查看策略来源及数据说明；横向比较时请先确认回测口径。</p>
+        </section>
+      </section>
+
+      <section id="detail-view" class="page-view" aria-labelledby="detail-title" hidden>
+        <a href="#/" class="back-link"><span aria-hidden="true">←</span>返回策略总览</a>
+        <div class="detail-heading">
+          <div class="detail-title-block"><div class="eyebrow"><span class="eyebrow-line"></span>STRATEGY DETAIL</div><div class="title-line"><h1 id="detail-title">策略详情</h1><span class="family-chip" id="detail-family">—</span></div><p class="detail-run" id="detail-run">—</p></div>
+          <div class="period-chip"><span class="period-dot"></span><span id="detail-period">—</span></div>
+        </div>
+        <div id="detail-notes" class="notes-row" hidden></div>
+        <div id="detail-error" class="error-banner" role="alert" hidden></div>
+        <div id="detail-loading" class="loading-panel"><span class="loader"></span>正在读取策略净值与交易记录…</div>
+        <div id="detail-content" hidden>
+          <div class="metric-grid" id="detail-metrics"></div>
+
+          <section class="detail-section" aria-labelledby="equity-heading">
+            <div class="section-heading detail-section-heading"><div><h2 id="equity-heading">净值与回撤</h2><p class="section-subtitle">净值按策略实际保存的日度曲线展示，回撤相对历史净值高点计算</p></div><label class="year-select-wrap">查看区间<select id="year-filter" aria-label="选择收益图表的年份"></select></label></div>
+            <div class="chart-grid">
+              <article class="chart-panel"><div class="chart-heading"><div><h3>策略净值</h3><span class="chart-unit">初始净值 = 1.00</span></div><strong id="equity-end-value" class="chart-value">—</strong></div><div id="equity-chart" class="chart-host" role="img" aria-label="策略净值曲线"></div></article>
+              <article class="chart-panel"><div class="chart-heading"><div><h3>回撤曲线</h3><span class="chart-unit">相对历史峰值</span></div><strong id="drawdown-min-value" class="chart-value risk-value">—</strong></div><div id="drawdown-chart" class="chart-host" role="img" aria-label="策略回撤曲线"></div></article>
+            </div>
+          </section>
+
+          <section class="detail-section" aria-labelledby="monthly-heading"><div class="section-heading detail-section-heading"><div><h2 id="monthly-heading">月度收益</h2><p class="section-subtitle">按日收益复利汇总；选择月份可定位到对应交易日</p></div><div class="heat-legend"><span>亏损</span><i class="heat-swatch heat-neg-2"></i><i class="heat-swatch heat-neutral"></i><i class="heat-swatch heat-pos-2"></i><span>盈利</span></div></div><div class="monthly-wrap" id="monthly-grid" role="list" aria-label="月度收益矩阵"></div></section>
+
+          <section class="detail-section" aria-labelledby="daily-heading"><div class="section-heading detail-section-heading"><div><h2 id="daily-heading">每日收益</h2><p class="section-subtitle">展示所选区间的逐日收益，可悬停查看日期、收益与净值</p></div><div class="daily-summary" id="daily-summary">—</div></div><div id="daily-chart" class="daily-chart-host" role="img" aria-label="每日收益柱状图"></div>
+            <div class="subsection-title"><h3>日度明细</h3><span id="daily-row-count" class="subsection-meta">—</span></div><div class="table-wrap compact-table-wrap"><table class="data-table"><thead><tr><th>交易日</th><th class="numeric">日收益</th><th class="numeric">策略净值</th><th class="numeric">当前回撤</th><th>持仓状态</th></tr></thead><tbody id="daily-rows"></tbody></table></div><div class="table-footer"><span id="daily-page-summary">—</span><div class="pagination"><button id="daily-previous" type="button" aria-label="每日明细上一页">‹</button><span id="daily-page-number">1 / 1</span><button id="daily-next" type="button" aria-label="每日明细下一页">›</button></div></div>
+          </section>
+
+          <section class="detail-section" aria-labelledby="trades-heading"><div class="section-heading detail-section-heading"><div><h2 id="trades-heading">交易明细</h2><p class="section-subtitle" id="trade-detail-label">—</p></div><span class="trade-total" id="trade-total">—</span></div><div class="table-wrap compact-table-wrap"><table class="data-table trades-table"><thead id="trade-head"></thead><tbody id="trade-rows"></tbody></table></div><div id="trade-empty" class="empty-state" hidden>该实验没有保存可对应到此策略的逐笔明细。</div></section>
+          <footer class="detail-footer"><span id="data-provenance">指标来源：本地回测实验文件</span><a href="#/" class="back-link back-link-bottom">返回策略总览 ↑</a></footer>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
