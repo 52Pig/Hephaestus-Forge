@@ -10,7 +10,7 @@ from torch.distributions import Normal, Categorical
 from typing import Dict, List, Tuple, Optional, Any
 import numpy as np
 
-from config.config import ModelConfig, PPOConfig
+from config import ModelConfig, PPOConfig
 
 
 class ActorNetwork(nn.Module):

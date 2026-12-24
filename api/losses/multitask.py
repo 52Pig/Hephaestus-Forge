@@ -8,8 +8,8 @@ from typing import Dict, Mapping, Optional
 import torch
 import torch.nn as nn
 
-from src.training.objectives.registry import ObjectiveRegistry
-from src.training.objectives.ranking import (
+from api.losses.registry import ObjectiveRegistry
+from api.losses.ranking import (
     ApproxNDCGLoss,
     ListMLELoss,
     ListwiseRankingLoss,

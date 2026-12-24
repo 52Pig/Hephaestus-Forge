@@ -3,7 +3,7 @@
 import torch
 import torch.nn as nn
 
-from api.components import (
+from api.models import (
     DINAttention,
     MLP,
     MLPBlock,
@@ -51,7 +51,7 @@ def test_public_attention_components_support_transformer_and_din_composition():
 
 
 def test_variable_depth_mlp_preserves_baseline_state_dict_layout():
-    from src.models.xnet_baselines import MLP as XNetBaselineMLP
+    from src.recall.models.xnet_baselines import MLP as XNetBaselineMLP
 
     generic = MLP(4, [7, 5], out_dim=3, act="gelu")
     baseline = XNetBaselineMLP(4, [7, 5], out_dim=3, act="gelu")
@@ -63,7 +63,7 @@ def test_variable_depth_mlp_preserves_baseline_state_dict_layout():
 
 
 def test_predictor_group_encoder_reuses_mlp_with_compatible_parameter_layout():
-    from src.models.multi_target_predictor import GroupEncoder
+    from src.recall.models.multi_target_predictor import GroupEncoder
 
     encoder = GroupEncoder(input_dim=9, hidden_dim=6, output_dim=3, dropout=0.0)
     output = encoder(torch.randn(5, 9))
@@ -80,7 +80,7 @@ def test_predictor_group_encoder_reuses_mlp_with_compatible_parameter_layout():
 
 
 def test_configured_objectives_compose_weighted_pointwise_tasks():
-    from src.training.objectives import MultiTaskObjective, build_objective
+    from api.losses import MultiTaskObjective, build_objective
 
     objective = MultiTaskObjective(
         criteria={
@@ -112,7 +112,7 @@ def test_configured_objectives_compose_weighted_pointwise_tasks():
 
 
 def test_objective_registry_rejects_duplicates_and_reports_unknown_names():
-    from src.training.objectives.registry import ObjectiveRegistry
+    from api.losses.registry import ObjectiveRegistry
 
     registry = ObjectiveRegistry()
     registry.register("custom", lambda value: value)
@@ -134,7 +134,7 @@ def test_objective_registry_rejects_duplicates_and_reports_unknown_names():
 
 
 def test_model_registry_builds_builtin_and_custom_architectures():
-    from src.models.registry import build_model, register_model
+    from src.recall.models.registry import build_model, register_model
 
     builtin = build_model("mlp", in_dim=3, widths=[5], out_dim=2)
     assert builtin(torch.randn(4, 3)).shape == (4, 2)
@@ -153,7 +153,7 @@ def test_model_registry_builds_builtin_and_custom_architectures():
 
 
 def test_grpo_objective_is_public_and_configurable():
-    from src.training.objectives import GRPOConfig, grpo_listwise_objective
+    from api.losses import GRPOConfig, grpo_listwise_objective
 
     scores = torch.randn(10, requires_grad=True)
     rewards = torch.linspace(-0.1, 0.1, 10)
@@ -190,7 +190,7 @@ def test_grpo_objective_is_public_and_configurable():
 
 
 def test_pairwise_logistic_objective_orders_positive_scores_and_has_gradients():
-    from src.training.objectives import PairwiseLogisticLoss
+    from api.losses import PairwiseLogisticLoss
 
     positive = torch.tensor([2.0, 3.0], requires_grad=True)
     negative = torch.tensor([-1.0, 0.0], requires_grad=True)
@@ -205,7 +205,7 @@ def test_pairwise_logistic_objective_orders_positive_scores_and_has_gradients():
 
 
 def test_multitask_objective_supports_single_sample_and_zero_weight_masks():
-    from src.training.objectives import MultiTaskObjective, build_objective
+    from api.losses import MultiTaskObjective, build_objective
 
     objective = MultiTaskObjective({"regression": build_objective("mse")})
     prediction = torch.tensor([2.0], requires_grad=True)
@@ -230,8 +230,8 @@ def test_multitask_objective_supports_single_sample_and_zero_weight_masks():
 
 
 def test_multi_target_predictor_uses_shared_objectives_for_pointwise_and_listwise_tasks():
-    from config.config import ModelConfig
-    from src.models.multi_target_predictor import MultiTargetPredictor
+    from config import ModelConfig
+    from src.recall.models.multi_target_predictor import MultiTargetPredictor
 
     config = ModelConfig()
     config.predictor_hidden_dims = [8, 4]

@@ -1,54 +1,54 @@
-# Hephaestus-Forge 后续实施计划
+# Hephaestus-Forge 鍚庣画瀹炴柦璁″垝
 
-## 当前定位
+## 褰撳墠瀹氫綅
 
-Hephaestus-Forge 负责加载 `quant_etl` 发布的训练数据，完成模型训练，并将模型导出为 ONNX 和 TensorRT Engine。它不负责原始行情清洗、涨停事件生成、回测或 Atropos 推理。
+Hephaestus-Forge 璐熻矗鍔犺浇 `quant_etl` 鍙戝竷鐨勮��缁冩暟鎹�锛屽畬鎴愭ā鍨嬭��缁冿紝骞跺皢妯″瀷瀵煎嚭涓� ONNX 鍜� TensorRT Engine銆傚畠涓嶈礋璐ｅ師濮嬭�屾儏娓呮礂銆佹定鍋滀簨浠剁敓鎴愩�佸洖娴嬫垨 Atropos 鎺ㄧ悊銆�
 
 The Forge training boundary is strict. `quant_etl` owns all raw-data parsing, minute-level aggregation, sector membership handling, corpus generation, manifest generation, and dataset acceptance. Forge only consumes an accepted corpus and manifest. Existing data-source scripts under `data/sources/` are legacy compatibility code and are not part of the Word2Vec pipeline.
 
-## 已完成
+## 宸插畬鎴�
 
-- 三项目职责边界已写入项目文档。
-- `quant_etl` 已生成 2000–2025 的 Word2Vec 聚合语料。
-- 训练入口目录确定为 `recall/word2vec_dataset/`。
-- 本地运行产物统一放在 `output/`，不提交到 Git。
+- 涓夐」鐩�鑱岃矗杈圭晫宸插啓鍏ラ」鐩�鏂囨。銆�
+- `quant_etl` 宸茬敓鎴� 2000鈥�2025 鐨� Word2Vec 鑱氬悎璇�鏂欍��
+- 璁�缁冨叆鍙ｇ洰褰曠‘瀹氫负 `recall/word2vec_dataset/`銆�
+- 鏈�鍦拌繍琛屼骇鐗╃粺涓�鏀惧湪 `output/`锛屼笉鎻愪氦鍒� Git銆�
 
-## 第一阶段：训练数据契约
+## 绗�涓�闃舵�碉細璁�缁冩暟鎹�濂戠害
 
-1. 在 Forge 增加 `recall/word2vec_dataset/loader.py`。
-2. 读取 `word2vec_corpus.txt` 和 `manifest.json`。
-3. 校验数据集版本、文件哈希、行数和 token 数。
-4. 将每行股票代码解析为一个 sentence，拒绝空行、非法代码和 manifest 不一致的数据。
-5. 输出可复现的词表、训练/验证切分和数据审计报告。
+1. 鍦� Forge 澧炲姞 `recall/word2vec_dataset/loader.py`銆�
+2. 璇诲彇 `word2vec_corpus.txt` 鍜� `manifest.json`銆�
+3. 鏍￠獙鏁版嵁闆嗙増鏈�銆佹枃浠跺搱甯屻�佽�屾暟鍜� token 鏁般��
+4. 灏嗘瘡琛岃偂绁ㄤ唬鐮佽В鏋愪负涓�涓� sentence锛屾嫆缁濈┖琛屻�侀潪娉曚唬鐮佸拰 manifest 涓嶄竴鑷寸殑鏁版嵁銆�
+5. 杈撳嚭鍙�澶嶇幇鐨勮瘝琛ㄣ�佽��缁�/楠岃瘉鍒囧垎鍜屾暟鎹�瀹¤�℃姤鍛娿��
 
-验收结果应包含数据集 fingerprint、词表大小、句子数、token 数和低频 token 统计。
+楠屾敹缁撴灉搴斿寘鍚�鏁版嵁闆� fingerprint銆佽瘝琛ㄥぇ灏忋�佸彞瀛愭暟銆乼oken 鏁板拰浣庨�� token 缁熻�°��
 
-## 第二阶段：Word2Vec 基线
+## 绗�浜岄樁娈碉細Word2Vec 鍩虹嚎
 
-1. 实现 `recall/word2vec_dataset/train.py`。
-2. 支持 skip-gram、负采样、`vector_size`、`window`、`min_count`、`epochs` 和随机种子配置。
-3. 默认训练三组基线，`min_count=5`、`10`，并保留 ItemCF 共现基线的输入接口。
-4. 保存 checkpoint、词表、训练配置和训练报告。
-5. 在报告中记录数据集 fingerprint，禁止脱离 manifest 训练。
+1. 瀹炵幇 `recall/word2vec_dataset/train.py`銆�
+2. 鏀�鎸� skip-gram銆佽礋閲囨牱銆乣vector_size`銆乣window`銆乣min_count`銆乣epochs` 鍜岄殢鏈虹�嶅瓙閰嶇疆銆�
+3. 榛樿�よ��缁冧笁缁勫熀绾匡紝`min_count=5`銆乣10`锛屽苟淇濈暀 ItemCF 鍏辩幇鍩虹嚎鐨勮緭鍏ユ帴鍙ｃ��
+4. 淇濆瓨 checkpoint銆佽瘝琛ㄣ�佽��缁冮厤缃�鍜岃��缁冩姤鍛娿��
+5. 鍦ㄦ姤鍛婁腑璁板綍鏁版嵁闆� fingerprint锛岀�佹�㈣劚绂� manifest 璁�缁冦��
 
-## 第三阶段：模型评估
+## 绗�涓夐樁娈碉細妯″瀷璇勪及
 
-1. 使用按时间切分的验证集，避免随机切分造成未来信息泄漏。
-2. 比较 Word2Vec 与 ItemCF 的相似股票结果。
-3. 检查不同随机种子下的近邻稳定性。
-4. 评估未来交易日共同涨停、行业内命中率和候选覆盖率。
-5. 记录低频股票、行业变化和早期数据覆盖不足对结果的影响。
+1. 浣跨敤鎸夋椂闂村垏鍒嗙殑楠岃瘉闆嗭紝閬垮厤闅忔満鍒囧垎閫犳垚鏈�鏉ヤ俊鎭�娉勬紡銆�
+2. 姣旇緝 Word2Vec 涓� ItemCF 鐨勭浉浼艰偂绁ㄧ粨鏋溿��
+3. 妫�鏌ヤ笉鍚岄殢鏈虹�嶅瓙涓嬬殑杩戦偦绋冲畾鎬с��
+4. 璇勪及鏈�鏉ヤ氦鏄撴棩鍏卞悓娑ㄥ仠銆佽�屼笟鍐呭懡涓�鐜囧拰鍊欓�夎�嗙洊鐜囥��
+5. 璁板綍浣庨�戣偂绁ㄣ�佽�屼笟鍙樺寲鍜屾棭鏈熸暟鎹�瑕嗙洊涓嶈冻瀵圭粨鏋滅殑褰卞搷銆�
 
-## 第四阶段：ONNX 与 TensorRT 导出
+## 绗�鍥涢樁娈碉細ONNX 涓� TensorRT 瀵煎嚭
 
-1. 固定推理输入输出 schema。
-2. 导出 ONNX，并执行 CPU 数值一致性检查。
-3. 构建 TensorRT Engine，记录 CUDA、TensorRT、ONNX、设备和构建配置。
-4. 发布模型清单，包含模型 fingerprint、训练数据 fingerprint、词表版本和导出校验结果。
+1. 鍥哄畾鎺ㄧ悊杈撳叆杈撳嚭 schema銆�
+2. 瀵煎嚭 ONNX锛屽苟鎵ц�� CPU 鏁板�间竴鑷存�ф��鏌ャ��
+3. 鏋勫缓 TensorRT Engine锛岃�板綍 CUDA銆乀ensorRT銆丱NNX銆佽�惧�囧拰鏋勫缓閰嶇疆銆�
+4. 鍙戝竷妯″瀷娓呭崟锛屽寘鍚�妯″瀷 fingerprint銆佽��缁冩暟鎹� fingerprint銆佽瘝琛ㄧ増鏈�鍜屽�煎嚭鏍￠獙缁撴灉銆�
 
-## 第五阶段：Atropos 交接
+## 绗�浜旈樁娈碉細Atropos 浜ゆ帴
 
-Forge 交付：
+Forge 浜や粯锛�
 
 ```text
 checkpoint/
@@ -58,16 +58,16 @@ model_manifest.json
 training_report.json
 ```
 
-Atropos 只读取 Engine 和发布清单。Atropos 负责推理、候选生成和回测。任何 fingerprint 或 schema 校验失败都阻止加载。
+Atropos 鍙�璇诲彇 Engine 鍜屽彂甯冩竻鍗曘�侫tropos 璐熻矗鎺ㄧ悊銆佸�欓�夌敓鎴愬拰鍥炴祴銆備换浣� fingerprint 鎴� schema 鏍￠獙澶辫触閮介樆姝㈠姞杞姐��
 
-## 暂停条件
+## 鏆傚仠鏉′欢
 
-- `quant_etl` manifest 无法校验。
-- 训练 corpus 与 manifest 行数不一致。
-- 词表或 checkpoint 未记录数据集 fingerprint。
-- ONNX 与原模型数值误差超过配置阈值。
-- Engine 无法复现固定输入输出 schema。
+- `quant_etl` manifest 鏃犳硶鏍￠獙銆�
+- 璁�缁� corpus 涓� manifest 琛屾暟涓嶄竴鑷淬��
+- 璇嶈〃鎴� checkpoint 鏈�璁板綍鏁版嵁闆� fingerprint銆�
+- ONNX 涓庡師妯″瀷鏁板�艰��宸�瓒呰繃閰嶇疆闃堝�笺��
+- Engine 鏃犳硶澶嶇幇鍥哄畾杈撳叆杈撳嚭 schema銆�
 
-## 当前下一步
+## 褰撳墠涓嬩竴姝�
 
-先实现数据 loader 和审计报告，再实现 Word2Vec 基线训练。完成基线和时间外评估后，才决定是否进入 ONNX、TensorRT 和 Atropos 集成。
+鍏堝疄鐜版暟鎹� loader 鍜屽�¤�℃姤鍛婏紝鍐嶅疄鐜� Word2Vec 鍩虹嚎璁�缁冦�傚畬鎴愬熀绾垮拰鏃堕棿澶栬瘎浼板悗锛屾墠鍐冲畾鏄�鍚﹁繘鍏� ONNX銆乀ensorRT 鍜� Atropos 闆嗘垚銆�

@@ -28,7 +28,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from api.components import MLP as _SharedMLP
+from api.models import MLP as _SharedMLP
 
 class MLP(_SharedMLP):
     """Paper baseline API backed by the project's reusable MLP component."""

@@ -17,12 +17,12 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # 在导入模型之前添加安全全局变量
 import torch.serialization
-from config.config import Config
+from config import Config
 
 # 将Config类添加到安全全局变量中
 torch.serialization.add_safe_globals([Config])
 
-from src.models.multi_target_predictor import MultiTargetPredictor
+from src.recall.models.multi_target_predictor import MultiTargetPredictor
 
 warnings.filterwarnings('ignore')
 

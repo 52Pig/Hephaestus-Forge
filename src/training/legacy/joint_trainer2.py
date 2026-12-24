@@ -15,9 +15,9 @@ import wandb
 import json
 from datetime import datetime
 import torch.nn.functional as F
-from config.config import Config
-from src.models.multi_target_predictor import MultiTargetPredictor
-from src.models.portfolio_optimizer import PPOPortfolioOptimizer
+from config import Config
+from src.recall.models.multi_target_predictor import MultiTargetPredictor
+from src.recall.models.portfolio_optimizer import PPOPortfolioOptimizer
 from src.training.ppo_trainer2 import PPOTrainer  # 导入PPO训练器
 from src.data.data_loader import StockDataLoader
 from utils.logger import Logger

@@ -12,9 +12,9 @@ from datetime import datetime
 from typing import Dict, List, Tuple, Optional, Any
 import pickle
 
-from config.config import Config
-from src.models.multi_target_predictor import MultiTargetPredictor
-from src.models.portfolio_optimizer import PPOPortfolioOptimizer
+from config import Config
+from src.recall.models.multi_target_predictor import MultiTargetPredictor
+from src.recall.models.portfolio_optimizer import PPOPortfolioOptimizer
 
 
 class ModelManager:

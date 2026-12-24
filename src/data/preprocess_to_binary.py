@@ -14,7 +14,7 @@ from typing import Dict, List, Set
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
-from config.config import DataConfig
+from config import DataConfig
 
 
 def _extract_numerical_features(features_dict: Dict, feature_names: List[str],
@@ -237,7 +237,7 @@ if __name__ == '__main__':
     parser.add_argument('--drop_shared_features', action='store_true', default=False,
                         help='剔除 numerical_features_part6 和 part7 中的特征')
     args = parser.parse_args()
-    from config.config import Config
+    from config import Config
 
     data_config = Config.load(args.config).data
     if not hasattr(data_config, 'use_cross_sectional_norm'): data_config.use_cross_sectional_norm = True

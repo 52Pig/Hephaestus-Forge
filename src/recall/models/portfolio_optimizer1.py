@@ -1,4 +1,4 @@
-# coding=utf8
+#coding=utf8
 
 """
 仓位组合优化模型 - 使用PPO算法优化股票选择和仓位分配
@@ -6,11 +6,11 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.distributions import Normal, Categorical, Beta
+from torch.distributions import Normal, Categorical
 from typing import Dict, List, Tuple, Optional, Any
 import numpy as np
 
-from config.config import ModelConfig, PPOConfig
+from config import ModelConfig, PPOConfig
 
 
 class ActorNetwork(nn.Module):
@@ -242,43 +242,6 @@ class PPOPortfolioOptimizer(nn.Module):
 
         return action, log_prob, value
 
-    def act(self, state: torch.Tensor, deterministic: bool = False) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        """
-        根据状态选择动作（用于经验收集）
-
-        Args:
-            state: 状态 [batch_size, state_dim]
-            deterministic: 是否确定性动作
-
-        Returns:
-            actions: 动作 [batch_size, action_dim]
-            log_probs: 对数概率 [batch_size]
-            values: 状态价值 [batch_size]
-        """
-        # 使用actor网络选择动作
-        mean, log_std = self.actor(state)
-        std = torch.exp(log_std)
-
-        # 创建分布
-        dist = Normal(mean, std)
-
-        # 采样动作
-        if deterministic:
-            raw_action = mean
-        else:
-            raw_action = dist.rsample()  # 使用重参数化技巧
-
-        # 计算对数概率
-        log_prob = dist.log_prob(raw_action).sum(dim=-1)
-
-        # 约束动作并归一化
-        action = self._constrain_action(raw_action)
-
-        # 获取状态价值
-        value = self.critic(state).squeeze(-1)
-
-        return action, log_prob, value
-
     def get_action(self, state: torch.Tensor, deterministic: bool = False) -> torch.Tensor:
         """
         获取动作（不计算梯度，用于推理）
@@ -300,82 +263,31 @@ class PPOPortfolioOptimizer(nn.Module):
         评估动作（用于PPO更新）
 
         Args:
-            states: 状态 [batch_size, state_dim]
-            actions: 动作 [batch_size, action_dim]
+            states: 状态
+            actions: 动作
 
         Returns:
-            log_probs: 对数概率 [batch_size]
-            entropy: 熵 [batch_size]
-            values: 价值 [batch_size]
+            log_probs: 对数概率
+            entropy: 熵
+            values: 价值
         """
-        try:
-            # 确保模型在训练模式
-            self.train()
+        # 获取动作分布参数
+        mean, log_std = self.actor(states)
+        std = torch.exp(log_std)
 
-            # 获取动作分布参数
-            mean, log_std = self.actor(states)
-            std = torch.exp(log_std)
+        # 创建分布
+        dist = Normal(mean, std)
 
-            # 限制std的范围避免数值问题
-            std = torch.clamp(std, min=1e-6, max=10.0)
+        # 计算对数概率
+        log_probs = dist.log_prob(actions).sum(dim=-1)
 
-            # 创建分布
-            dist = Normal(mean, std)
+        # 计算熵
+        entropy = dist.entropy().sum(dim=-1)
 
-            # 计算对数概率
-            log_probs = dist.log_prob(actions).sum(dim=-1)
+        # 计算价值
+        values = self.critic(states).squeeze()
 
-            # 检查NaN值
-            if torch.isnan(log_probs).any():
-                print(f"    [PPOPortfolioOptimizer.evaluate_actions] 警告: log_probs包含NaN")
-                log_probs = torch.where(torch.isnan(log_probs),
-                                        torch.zeros_like(log_probs) - 10.0,
-                                        log_probs)
-
-            # 计算熵
-            entropy = dist.entropy().sum(dim=-1)
-
-            if torch.isnan(entropy).any():
-                print(f"    [PPOPortfolioOptimizer.evaluate_actions] 警告: entropy包含NaN")
-                entropy = torch.where(torch.isnan(entropy),
-                                      torch.ones_like(entropy) * 0.1,
-                                      entropy)
-
-            # 计算价值
-            values = self.critic(states)
-
-            # 确保values是正确形状 [batch_size]
-            if values.dim() > 1:
-                values = values.squeeze(-1)
-
-            if torch.isnan(values).any():
-                print(f"    [PPOPortfolioOptimizer.evaluate_actions] 警告: values包含NaN")
-                values = torch.where(torch.isnan(values),
-                                     torch.zeros_like(values),
-                                     values)
-
-            # 确保返回正确的形状
-            if log_probs.dim() > 1:
-                log_probs = log_probs.squeeze(-1)
-            if entropy.dim() > 1:
-                entropy = entropy.squeeze(-1)
-
-            return log_probs, entropy, values
-
-        except Exception as e:
-            print(f"    [PPOPortfolioOptimizer.evaluate_actions] 错误: {e}")
-            import traceback
-            traceback.print_exc()
-
-            # 返回默认值以避免崩溃
-            batch_size = states.shape[0]
-            device = states.device
-
-            log_probs = torch.ones(batch_size, device=device) * -10.0
-            entropy = torch.ones(batch_size, device=device) * 0.1
-            values = torch.zeros(batch_size, device=device)
-
-            return log_probs, entropy, values
+        return log_probs, entropy, values
 
     def _constrain_action(self, raw_action: torch.Tensor) -> torch.Tensor:
         """
@@ -387,13 +299,16 @@ class PPOPortfolioOptimizer(nn.Module):
         Returns:
             约束后的动作（仓位权重）
         """
-        # 1. 应用sigmoid确保在[0, 1]范围内
-        positive_action = torch.sigmoid(raw_action)  # 使用sigmoid而不是tanh
+        # 1. 应用tanh确保在[-1, 1]范围内
+        bounded_action = torch.tanh(raw_action)
 
-        # 2. 应用最小/最大仓位限制
+        # 2. 缩放到[0, 1]范围
+        positive_action = (bounded_action + 1) / 2
+
+        # 3. 应用最小/最大仓位限制
         constrained_action = torch.clamp(positive_action, self.min_position, self.max_position)
 
-        # 3. 归一化确保和为1（仓位权重）
+        # 4. 归一化确保和为1（仓位权重）
         normalized_action = constrained_action / (constrained_action.sum(dim=-1, keepdim=True) + 1e-8)
 
         return normalized_action
@@ -466,8 +381,7 @@ class PPOPortfolioOptimizer(nn.Module):
             stock_features = []
             for target_name in ['intraday_buy_timing', 'next_day_log_return',
                                 'mid_long_log_return', 'max_drawdown',
-                                'sector_strength', 'excess_log_return_over_sectors',
-                                'market_positive_log_return_ratio_2d']:
+                                'sector_strength', 'excess_log_return_over_sectors', 'market_positive_log_return_ratio_2d']:
                 if target_name in predictions:
                     stock_features.append(predictions[target_name][idx].item())
 

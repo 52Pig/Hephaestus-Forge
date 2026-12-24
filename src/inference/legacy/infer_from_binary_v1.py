@@ -23,8 +23,8 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from config.config import Config
-from src.models.multi_target_predictor import MultiTargetPredictor
+from config import Config
+from src.recall.models.multi_target_predictor import MultiTargetPredictor
 
 
 def load_inference_data(data_dir: str, meta_path: str):

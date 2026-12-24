@@ -10,7 +10,7 @@ import torch.nn.functional as F
 from typing import Dict, List, Tuple, Optional, Any
 import numpy as np
 
-from config.config import ModelConfig
+from config import ModelConfig
 
 
 class MultiTargetPredictor(nn.Module):

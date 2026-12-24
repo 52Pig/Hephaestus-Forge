@@ -14,11 +14,11 @@ The repository has six development areas and one runtime package boundary.
 
 quant_etl remains the owner of raw-data ETL and Word2Vec corpus generation. Forge only consumes an accepted dataset and trains or exports models. src/data contains existing loaders and compatibility adapters, not a new ETL pipeline.
 
-The business layer is organized as src/recall/, src/rank/, and src/position_manage/. These packages assemble network structures from src/models/ and reusable components from api/components/. They own business semantics and training orchestration, while api/ stays domain-neutral.
+The business layer is organized as src/recall/, src/rank/, and src/position_manage/. These packages assemble network structures from src/recall/models/ and reusable components from api/models/. They own business semantics and training orchestration, while api/ stays domain-neutral.
 
 ## Rules for new code
 
-- Put reusable neural-network building blocks in api/components/.
+- Put reusable neural-network building blocks in api/models/.
 - Put recall and other business model implementations under src/.
 - Put training entry points in scripts/ and reusable training logic in src/training/.
 - Put configuration in config/ and runtime artifacts under ignored output/.

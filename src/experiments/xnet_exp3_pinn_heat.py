@@ -69,8 +69,8 @@ import torch.nn as nn
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.models.xnet import XNet
-from src.models.xnet_baselines import MLP, SimpleKAN
+from src.recall.models.xnet import XNet
+from src.recall.models.xnet_baselines import MLP, SimpleKAN
 from utils.xnet_experiment import format_table, get_device, regression_metrics, set_seed
 
 def exact_solution(x: torch.Tensor, t: torch.Tensor, nu: float) -> torch.Tensor:

@@ -17,7 +17,7 @@ from datetime import datetime
 # 添加项目根目录到Python路径
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.models.multi_target_predictor import MultiTargetPredictor
+from src.recall.models.multi_target_predictor import MultiTargetPredictor
 from src.training.adaptive_loss import AdaptiveLossWeights  # 导入自适应权重类
 from utils.logger import Logger
 
@@ -149,7 +149,7 @@ class PredictorTrainer:
 
     def train_epoch(self, train_loader, text_indices_lookup=None):
         """训练一个epoch。text_indices_lookup: {(date, stock_code): text_indices_dict}"""
-        from src.models.multi_target_predictor import collate_text_indices
+        from src.recall.models.multi_target_predictor import collate_text_indices
         self.model.train()
         total_loss = 0
         epoch_losses = {}

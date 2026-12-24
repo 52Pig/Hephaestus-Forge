@@ -6,7 +6,7 @@ import pytest
 import torch
 
 from src.inference.hierarchical_bundle import BundleError, export_hierarchical_bundle
-from src.models.hierarchical_policy import HierarchicalPolicy
+from src.recall.models.hierarchical_policy import HierarchicalPolicy
 
 
 def test_real_bundle_to_hermes_orders_and_t1(tmp_path, monkeypatch):

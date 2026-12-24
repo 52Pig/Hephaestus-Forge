@@ -23,8 +23,8 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from config.config import Config
-from src.models.multi_target_predictor import MultiTargetPredictor
+from config import Config
+from src.recall.models.multi_target_predictor import MultiTargetPredictor
 
 def _identify_log_transform_features(feature_names: List[str]) -> Set[str]:
     """识别需要 log1p 变换的特征（与 preprocessing 一致）"""

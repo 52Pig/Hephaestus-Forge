@@ -84,9 +84,9 @@ import torch
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.models.xnet import XNet
-from src.models.xnet_baselines import SimpleKAN
-from src.models.cauchy import CauchyActivation
+from src.recall.models.xnet import XNet
+from src.recall.models.xnet_baselines import SimpleKAN
+from src.recall.models.cauchy import CauchyActivation
 from utils.xnet_experiment import format_table, get_device, set_seed, standardize, train_regression
 
 def generate_series(n_points: int = 300, sigma: float = 0.0, seed: int = 42):

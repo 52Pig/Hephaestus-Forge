@@ -17,7 +17,7 @@ from torch.utils.data import Dataset, DataLoader
 import glob
 from collections import defaultdict
 import linecache  # 可用于缓存文件行，但为避免内存膨胀，我们只用作索引，读取时直接用seek
-from config.config import DataConfig
+from config import DataConfig
 
 
 @dataclass

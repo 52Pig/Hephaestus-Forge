@@ -3,7 +3,7 @@ import sys, os, json, pickle, csv
 from collections import defaultdict
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from src.models.text_embedder import TextEmbedder
+from src.recall.models.text_embedder import TextEmbedder
 
 # Load stock info
 with open("D:/tool/dataset/source_data/source_data/stock_base_info.json", "r", encoding="utf-8") as f:

@@ -1,14 +1,14 @@
 """Reusable objective modules for supervised model training."""
 
-from src.training.objectives.multitask import (
+from api.losses.multitask import (
     MultiTaskLossOutput,
     MultiTaskObjective,
     OBJECTIVES,
     build_objective,
     build_target_criterion,
 )
-from src.training.objectives.policy import GRPOConfig, GRPOLossOutput, grpo_listwise_objective
-from src.training.objectives.ranking import (
+from api.losses.policy import GRPOConfig, GRPOLossOutput, grpo_listwise_objective
+from api.losses.ranking import (
     ApproxNDCGLoss,
     ListMLELoss,
     ListwiseRankingLoss,
@@ -17,7 +17,7 @@ from src.training.objectives.ranking import (
     RankNetLoss,
     StableListwiseSoftmaxLoss,
 )
-from src.training.objectives.registry import ObjectiveRegistry
+from api.losses.registry import ObjectiveRegistry
 
 __all__ = [
     "ObjectiveRegistry",

@@ -15,8 +15,8 @@ import numpy as np
 # 添加项目根目录到Python路径
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.models.multi_target_predictor import MultiTargetPredictor
-from src.models.portfolio_optimizer import PPOPortfolioOptimizer
+from src.recall.models.multi_target_predictor import MultiTargetPredictor
+from src.recall.models.portfolio_optimizer import PPOPortfolioOptimizer
 from src.training.ppo_trainer import PPOTrainer
 
 class PortfolioTrainer:

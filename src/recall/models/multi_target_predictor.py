@@ -7,15 +7,15 @@
 import torch
 import torch.nn as nn
 
-from api.components import MLP
+from api.models import MLP
 from typing import Dict, List, Tuple, Optional, Any
 import numpy as np
 
-from config.config import ModelConfig
+from config import ModelConfig
 
 
-from src.training.objectives import MultiTaskObjective, build_target_criterion
-from src.training.objectives.ranking import (
+from api.losses import MultiTaskObjective, build_target_criterion
+from api.losses.ranking import (
     ApproxNDCGLoss,
     ListMLELoss,
     ListwiseRankingLoss,

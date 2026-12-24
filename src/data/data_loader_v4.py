@@ -16,7 +16,7 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 import glob
 
-from config.config import DataConfig
+from config import DataConfig
 
 
 @dataclass

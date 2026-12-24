@@ -11,7 +11,7 @@ import numpy as np
 from typing import Dict, Optional, Tuple
 from pathlib import Path
 from src.data.data_loader import MemoryEfficientStockDataset
-from config.config import DataConfig
+from config import DataConfig
 from torch.utils.data import DataLoader
 
 

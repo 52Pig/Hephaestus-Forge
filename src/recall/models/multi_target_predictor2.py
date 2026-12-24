@@ -7,11 +7,11 @@
 import torch
 import torch.nn as nn
 
-from src.training.objectives import MultiTaskObjective, build_target_criterion
+from api.losses import MultiTaskObjective, build_target_criterion
 from typing import Dict, List, Tuple, Optional, Any
 import numpy as np
 
-from config.config import ModelConfig
+from config import ModelConfig
 
 
 class MultiTargetPredictor(nn.Module):

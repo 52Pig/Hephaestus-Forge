@@ -2,7 +2,6 @@
 
 """
 仓位组合优化模型 - 使用PPO算法优化股票选择和仓位分配
-D:\tool\pycharm_workspace\Hephaestus-Forge\models\portfolio_optimizer.py
 """
 import torch
 import torch.nn as nn
@@ -11,11 +10,11 @@ from torch.distributions import Normal, Categorical, Beta
 from typing import Dict, List, Tuple, Optional, Any
 import numpy as np
 
-from config.config import ModelConfig, PPOConfig
+from config import ModelConfig, PPOConfig
 
 
 class ActorNetwork(nn.Module):
-    """Actor网络 - 策略网络（改进的权重初始化）"""
+    """Actor网络 - 策略网络"""
 
     def __init__(self, state_dim: int, action_dim: int, hidden_dims: List[int],
                  dropout_rate: float = 0.2, use_layer_norm: bool = True):
@@ -35,6 +34,7 @@ class ActorNetwork(nn.Module):
 
             layers.append(nn.ReLU())
             layers.append(nn.Dropout(dropout_rate))
+
             prev_dim = hidden_dim
 
         # 共享特征提取
@@ -52,18 +52,14 @@ class ActorNetwork(nn.Module):
             nn.Softplus()  # 确保正数
         )
 
-        # 改进的权重初始化
+        # 初始化权重
         self._init_weights()
 
     def _init_weights(self):
-        """改进的权重初始化"""
+        """初始化权重"""
         for module in self.modules():
             if isinstance(module, nn.Linear):
-                # 使用更小的初始化
-                nn.init.xavier_uniform_(module.weight, gain=0.01)
-                nn.init.zeros_(module.bias)
-            elif isinstance(module, nn.LayerNorm):
-                nn.init.ones_(module.weight)
+                nn.init.orthogonal_(module.weight, gain=0.01)
                 nn.init.zeros_(module.bias)
 
     def forward(self, state: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
@@ -86,7 +82,7 @@ class ActorNetwork(nn.Module):
 
 
 class CriticNetwork(nn.Module):
-    """Critic网络 - 价值网络（改进的权重初始化）"""
+    """Critic网络 - 价值网络"""
 
     def __init__(self, state_dim: int, hidden_dims: List[int], dropout_rate: float = 0.2):
         super().__init__()
@@ -104,15 +100,14 @@ class CriticNetwork(nn.Module):
 
         self.network = nn.Sequential(*layers)
 
-        # 改进的权重初始化
+        # 初始化权重
         self._init_weights()
 
     def _init_weights(self):
-        """改进的权重初始化"""
+        """初始化权重"""
         for module in self.modules():
             if isinstance(module, nn.Linear):
-                # 使用更小的初始化
-                nn.init.xavier_uniform_(module.weight, gain=0.1)
+                nn.init.orthogonal_(module.weight, gain=1.0)
                 nn.init.zeros_(module.bias)
 
     def forward(self, state: torch.Tensor) -> torch.Tensor:
@@ -224,12 +219,8 @@ class PPOPortfolioOptimizer(nn.Module):
             value: 状态价值
         """
         # 获取动作分布参数
-        # 获取动作分布参数
         mean, log_std = self.actor(state)
         std = torch.exp(log_std)
-
-        # 限制标准差范围避免数值问题
-        std = torch.clamp(std, min=1e-4, max=1.0)
 
         # 创建分布
         dist = Normal(mean, std)
@@ -240,30 +231,14 @@ class PPOPortfolioOptimizer(nn.Module):
         else:
             raw_action = dist.rsample()  # 使用重参数化技巧
 
-        # 计算对数概率（增加稳定性）
-        log_prob = dist.log_prob(raw_action)
+        # 计算对数概率
+        log_prob = dist.log_prob(raw_action).sum(dim=-1, keepdim=True)
 
-        # 检查并修复NaN值
-        if torch.isnan(log_prob).any():
-            print(f"    [PPOPortfolioOptimizer.forward] 警告: log_prob包含NaN")
-            log_prob = torch.where(torch.isnan(log_prob),
-                                   torch.zeros_like(log_prob) - 10.0,
-                                   log_prob)
-
-        log_prob = log_prob.sum(dim=-1, keepdim=True)
-
-        # 应用动作约束
+        # 应用动作约束（转换为仓位权重）
         action = self._constrain_action(raw_action)
 
         # 计算状态价值
         value = self.critic(state)
-
-        # 检查并修复NaN值
-        if torch.isnan(value).any():
-            print(f"    [PPOPortfolioOptimizer.forward] 警告: value包含NaN")
-            value = torch.where(torch.isnan(value),
-                                torch.zeros_like(value),
-                                value)
 
         return action, log_prob, value
 
@@ -512,29 +487,17 @@ class PPOPortfolioOptimizer(nn.Module):
         self.actor_old.load_state_dict(self.actor.state_dict())
         self.critic_old.load_state_dict(self.critic.state_dict())
 
-    # def save(self, path: str):
-    #     """保存模型"""
-    #     torch.save({
-    #         'actor_state_dict': self.actor.state_dict(),
-    #         'critic_state_dict': self.critic.state_dict(),
-    #         'market_encoder_state_dict': self.market_encoder.state_dict(),
-    #         'state_dim': self.state_dim,
-    #         'action_dim': self.action_dim,
-    #         'config': self.config,
-    #         'ppo_config': self.ppo_config
-    #     }, path)
-    #     print(f"PPO模型保存到: {path}")
-
     def save(self, path: str):
         """保存模型"""
         torch.save({
-            'model_state_dict': self.state_dict(),
+            'actor_state_dict': self.actor.state_dict(),
+            'critic_state_dict': self.critic.state_dict(),
+            'market_encoder_state_dict': self.market_encoder.state_dict(),
             'state_dim': self.state_dim,
             'action_dim': self.action_dim,
             'config': self.config,
             'ppo_config': self.ppo_config
         }, path)
-        print(f"PPO模型保存到: {path}")
 
     @classmethod
     def load(cls, path: str, device: str = 'cpu'):

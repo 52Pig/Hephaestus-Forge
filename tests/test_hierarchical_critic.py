@@ -2,7 +2,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from src.models.centralized_critic import HighActionSetCritic, LowFactorCritic
+from src.recall.models.centralized_critic import HighActionSetCritic, LowFactorCritic
 
 
 def test_high_counterfactual_critic_matches_replacement_forward_and_chunks():
