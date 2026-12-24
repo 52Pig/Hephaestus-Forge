@@ -6,186 +6,186 @@ The repository layout is intentionally compact. Public model components live in 
 
 Hephaestus-Forge loads accepted datasets produced by `quant_etl`, trains and evaluates models, and exports ONNX and TensorRT Engine artifacts for `Atropos`. Raw-data ETL, minute-level aggregation, sector membership processing, corpus generation, and backtest report generation belong to the other projects. See [docs/REPOSITORY_MAP.md](docs/REPOSITORY_MAP.md) and [docs/PROJECT_BOUNDARIES.md](docs/PROJECT_BOUNDARIES.md).
 
-> 褰撳墠椤圭洰鍙�缁存姢鍙�澶嶇敤鐨勬ā鍨嬭��缁冨簳搴с�傚巻鍙� Top10 鎺㈢储鏈�褰㈡垚鏈夋晥绛栫暐锛岀浉鍏充唬鐮併�佷笓灞炰骇鐗╁拰娲诲姩璁�缁冨叆鍙ｅ凡鍒犻櫎锛涗笉瑕佷緷璧栨棫鐨� Top10 璺�寰勩��
+> 当前项目只维护可复用的模型训练底座。历史 Top10 探索未形成有效策略，相关代码、专属产物和活动训练入口已删除；不要依赖旧的 Top10 路径。
 
-## 褰撳墠鐩�褰曠害瀹�
+## 当前目录约定
 
-椤圭洰閲囩敤鈥滄簮鐮併�侀厤缃�銆佸疄楠屻�佷骇鐗┾�濆洓绫昏竟鐣岋細
+项目采用“源码、配置、实验、产物”四类边界：
 
 ```text
 Hephaestus-Forge/
-|- data/ (鍚� sources/) models/ training/       # 鍏�鍏辫��缁冨熀纭�鑳藉姏
-|- recall/                                      # 鍙�鍥炴ā鍨嬫柟鍚�
-|- rank/                                     # 鎺掑簭妯″瀷鏂瑰悜锛圱op10 灞炰簬姝ゅ�勶級
-|- position_manage/                         # 鎸佷粨閲忕�＄悊妯″瀷鏂瑰悜
-|- evaluation/ inference/                       # 鍏�鍏辫瘎浼颁笌鎺ㄧ悊杈圭晫
-|- configs/ experiments/ docs/ tests/          # 閰嶇疆銆佸疄楠屽叆鍙ｃ�佹枃妗ｃ�佹祴璇�
-|- output/                                    # 鎸夎��缁冪敓鍛藉懆鏈熺�＄悊鐨勮繍琛屼骇鐗�
-|- archive/                                    # 宸插喕缁撳巻鍙插疄鐜�
+|- data/ (含 sources/) models/ training/       # 公共训练基础能力
+|- recall/                                      # 召回模型方向
+|- rank/                                     # 排序模型方向（Top10 属于此处）
+|- position_manage/                         # 持仓量管理模型方向
+|- evaluation/ inference/                       # 公共评估与推理边界
+|- configs/ experiments/ docs/ tests/          # 配置、实验入口、文档、测试
+|- output/                                    # 按训练生命周期管理的运行产物
+|- archive/                                    # 已冻结历史实现
 ```
 
-杩愯�屼骇鐢熺殑鏂囦欢缁熶竴鍐欏叆 `output/<涓氬姟鍩�>/<杩愯�岄樁娈�>/<浜х墿绫诲瀷>/<妯″瀷鏃�>/<妯″瀷鐗堟湰>/<run_id>/`銆備笟鍔″煙鍙�鏈� `recall/`銆乣rank/`銆乣position_manage/`锛涜繍琛岄樁娈典负 `training/`銆乣inference/`銆乣evaluation/`锛屽垎鍒�淇濆瓨鏉冮噸銆佹帹鐞嗙粨鏋滃拰璇勪及鎶ュ憡锛屽苟鍦ㄩ樁娈靛唴鎸� `logs/`銆乣cache/` 鍒嗙被銆俙model_family` 琛ㄧず妯″瀷鏃忥紝`model_version` 琛ㄧず鍙�澶嶇幇瀹為獙鐗堟湰锛宍run_id` 琛ㄧず鍚屼竴鐗堟湰鐨勪竴娆¤繍琛屻�傜増鏈�閫氳繃閰嶇疆鍜屾敞鍐岃〃琛ㄨ揪锛屼笉澶嶅埗 `model_v1.py`銆乣model_v2.py`锛涘叕鍏辩粍浠舵斁鍦� `api/models/`锛岃��缁冪洰鏍囨斁鍦� `api/losses/`銆傛棤娉曞綊灞炰笟鍔″煙鐨勬暟鎹�瀹¤�″拰妗嗘灦杩愯�屼俊鎭�鏀惧湪 `output/framework/`銆�
+运行产生的文件统一写入 `output/<业务域>/<运行阶段>/<产物类型>/<模型族>/<模型版本>/<run_id>/`。业务域只有 `recall/`、`rank/`、`position_manage/`；运行阶段为 `training/`、`inference/`、`evaluation/`，分别保存权重、推理结果和评估报告，并在阶段内按 `logs/`、`cache/` 分类。`model_family` 表示模型族，`model_version` 表示可复现实验版本，`run_id` 表示同一版本的一次运行。版本通过配置和注册表表达，不复制 `model_v1.py`、`model_v2.py`；公共组件放在 `api/models/`，训练目标放在 `api/losses/`。无法归属业务域的数据审计和框架运行信息放在 `output/framework/`。
 
-椤圭洰鍙�淇濈暀涓変釜涓氬姟鐮旂┒鏂瑰悜锛�
+项目只保留三个业务研究方向：
 
-1. `recall/`锛氫粠鍏ㄥ競鍦烘垨鍊欓�夋睜鐢熸垚鍙�鎺掑簭鍊欓�夐泦銆�
-2. `rank/`锛氬�瑰�欓�夐泦寤烘ā銆佽��缁冩帓搴忕洰鏍囧苟杈撳嚭鎺掑簭缁撴灉銆�
-3. `position_manage/`锛氭牴鎹�棰勬祴淇″彿銆佹寔浠撶姸鎬佸拰绾︽潫杈撳嚭鐩�鏍囨寔浠撴垨浠撲綅璋冩暣銆�
+1. `recall/`：从全市场或候选池生成可排序候选集。
+2. `rank/`：对候选集建模、训练排序目标并输出排序结果。
+3. `position_manage/`：根据预测信号、持仓状态和约束输出目标持仓或仓位调整。
 
-`data/`銆乣models/`銆乣training/`銆乣evaluation/`銆乣inference/` 鏄�涓変釜鐮旂┒鏂瑰悜鍏变韩鐨勫熀纭�灞傦紝涓嶆柊澧炵��鍥涘�椾笟鍔＄洰褰曘��
+`data/`、`models/`、`training/`、`evaluation/`、`inference/` 是三个研究方向共享的基础层，不新增第四套业务目录。
 
-Hephaestus-Forge 鏄�涓�涓�缁煎悎鎬ч噺鍖栦氦鏄撴�嗘灦锛屽叾璁捐�＄伒鎰熸潵婧愪簬甯岃厞绁炶瘽涓�鐨勭伀绁炪�侀敾閫犱箣绁炶但鑿叉柉鎵樻柉鍙婂叾绮炬箾宸ヨ壓銆傛湰椤圭洰鎻愪緵瀹屾暣鐨勫伐鍏烽泦锛岄�氳繃绯荤粺鍖栫殑鏁版嵁澶勭悊銆佺壒寰佸伐绋嬪拰妯″瀷寮�鍙戯紝閿婚�犵ǔ鍋ョ殑浜ゆ槗妯″瀷銆�
+Hephaestus-Forge 是一个综合性量化交易框架，其设计灵感来源于希腊神话中的火神、锻造之神赫菲斯托斯及其精湛工艺。本项目提供完整的工具集，通过系统化的数据处理、特征工程和模型开发，锻造稳健的交易模型。
 
-璧�鑿叉柉鎵樻柉鏄�鐏�涓庨敾閫犱箣绁烇紝涓轰紬绁炴墦閫犵簿鑹�鐨勬�﹀櫒鍜屽伐鍏枫��
+赫菲斯托斯是火与锻造之神，为众神打造精良的武器和工具。
 
 ---
 
-## 鐩�褰曠粨鏋�
+## 目录结构
 
 ```
 Hephaestus-Forge/
-鈹溾攢鈹� recall/                             # 鍙�鍥炴ā鍨嬪拰鍊欓�夐泦鎺㈢储
-鈹�   鈹溾攢鈹� data/              # 鏁版嵁澶勭悊灞�
-鈹�   鈹�   鈹溾攢鈹� local_sector_loader.py       # 鏈�鍦版澘鍧楁暟鎹�鍔犺浇鍣�锛堟柊锛�
-鈹�   鈹�   鈹溾攢鈹� feature_builder_v2.py        # 鐗瑰緛鏋勫缓鍣� v2锛堟柊锛�
-鈹�   鈹�   鈹溾攢鈹� preprocess_to_binary_topk_v2.py  # 棰勫�勭悊鑴氭湰 v2锛堟柊锛�
-鈹�   鈹�   鈹溾攢鈹� feature_builder.py           # 鐗瑰緛鏋勫缓鍣�锛堟棫鐗堬紝鍙傝�冿級
-鈹�   鈹�   鈹溾攢鈹� market_data_utils.py         # 琛屾儏鏁版嵁宸ュ叿
-鈹�   鈹�   鈹溾攢鈹� stock_id_encoder.py          # 鑲＄エ浠ｇ爜缂栫爜鍣�
-鈹�   鈹�   鈹斺攢鈹� text_embedding_cache.py      # 鏂囨湰 embedding 缂撳瓨
-鈹�   鈹溾攢鈹� models/            # 妯″瀷灞�
-鈹�   鈹�   鈹溾攢鈹� dual_tower_v6.py            # 鍙屽�旀ā鍨� v6锛堝悓妯℃�� attention + hit-bias锛�
-鈹�   鈹�   鈹溾攢鈹� dual_tower_v5.py            # 鍙屽�旀ā鍨� v5锛堝弬鑰冿級
-鈹�   鈹�   鈹斺攢鈹� text_adapter.py             # 鏂囨湰鐗瑰緛閫傞厤鍣�
-鈹�   鈹溾攢鈹� training/          # 璁�缁冩ā鍧�
-鈹�   鈹�   鈹溾攢鈹� train_dual_tower_v6.py      # v6 璁�缁冭剼鏈�
-鈹�   鈹�   鈹溾攢鈹� diagnose_sector_strength_cache.py  # 鏁版嵁璇婃柇鑴氭湰
-鈹�   鈹�   鈹斺攢鈹� INVESTIGATION_SUMMARY_theme_identical.md  # 闂�棰樿皟鏌ユ姤鍛�
-鈹�   鈹斺攢鈹� config.py          # 閰嶇疆绠＄悊
-鈹溾攢鈹� data/                  # 閫氱敤鏁版嵁澶勭悊灞�
-鈹�   鈹溾攢鈹� data_loader.py
-鈹�   鈹溾攢鈹� data_preprocessor.py
-鈹�   鈹斺攢鈹� market_feature_generator.py
-鈹溾攢鈹� models/                # 閫氱敤妯″瀷灞�
-鈹�   鈹溾攢鈹� model_manager.py 
-鈹�   鈹溾攢鈹� multi_target_predictor.py
-鈹�   鈹斺攢鈹� portfolio_optimizer.py
-鈹溾攢鈹� training/              # 閫氱敤璁�缁冩ā鍧�
-鈹�   鈹溾攢鈹� joint_trainer.py 
-鈹�   鈹溾攢鈹� ppo_trainer.py
-鈹�   鈹斺攢鈹� predictor_trainer.py
-鈹溾攢鈹� inference/             # 鎺ㄧ悊妯″潡
-鈹�   鈹溾攢鈹� predictor_inference.py 
-鈹�   鈹斺攢鈹� portfolio_inference.py
-鈹斺攢鈹� config.yaml            # 妯″瀷璁�缁冮厤缃�鏂囦欢
+├── recall/                             # 召回模型和候选集探索
+│   ├── data/              # 数据处理层
+│   │   ├── local_sector_loader.py       # 本地板块数据加载器（新）
+│   │   ├── feature_builder_v2.py        # 特征构建器 v2（新）
+│   │   ├── preprocess_to_binary_topk_v2.py  # 预处理脚本 v2（新）
+│   │   ├── feature_builder.py           # 特征构建器（旧版，参考）
+│   │   ├── market_data_utils.py         # 行情数据工具
+│   │   ├── stock_id_encoder.py          # 股票代码编码器
+│   │   └── text_embedding_cache.py      # 文本 embedding 缓存
+│   ├── models/            # 模型层
+│   │   ├── dual_tower_v6.py            # 双塔模型 v6（同模态 attention + hit-bias）
+│   │   ├── dual_tower_v5.py            # 双塔模型 v5（参考）
+│   │   └── text_adapter.py             # 文本特征适配器
+│   ├── training/          # 训练模块
+│   │   ├── train_dual_tower_v6.py      # v6 训练脚本
+│   │   ├── diagnose_sector_strength_cache.py  # 数据诊断脚本
+│   │   └── INVESTIGATION_SUMMARY_theme_identical.md  # 问题调查报告
+│   └── config.py          # 配置管理
+├── data/                  # 通用数据处理层
+│   ├── data_loader.py
+│   ├── data_preprocessor.py
+│   └── market_feature_generator.py
+├── models/                # 通用模型层
+│   ├── model_manager.py 
+│   ├── multi_target_predictor.py
+│   └── portfolio_optimizer.py
+├── training/              # 通用训练模块
+│   ├── joint_trainer.py 
+│   ├── ppo_trainer.py
+│   └── predictor_trainer.py
+├── inference/             # 推理模块
+│   ├── predictor_inference.py 
+│   └── portfolio_inference.py
+└── config.yaml            # 模型训练配置文件
 ```
 
 ---
 
-## Top-10 Ranker 鍙屽�旀ā鍨�
+## Top-10 Ranker 双塔模型
 
-鍘嗗彶 Top10 鍙屽�旀帰绱㈠凡鍒犻櫎锛屾湭褰㈡垚鏈夋晥绛栫暐锛涚浉鍏� checkpoint 鍜岃繍琛屼骇鐗╀篃宸叉竻鐞嗐��
+历史 Top10 双塔探索已删除，未形成有效策略；相关 checkpoint 和运行产物也已清理。
 
-璇ユ枃妗ｅ寘鍚�:
-- 璁�缁冩牱鏈�鎻愬彇娴佺▼ (浠庡師濮嬫暟鎹�鍒拌��缁冩牱鏈�鐨勫畬鏁磋繃绋�)
-- 瀹屾暣鐗瑰緛鍒楄〃 (宸﹀��/鍙冲��/鏃ユ湡涓婁笅鏂�, 鍏� 50+ 缁寸壒寰�)
-- 鐗瑰緛鎻愬彇鏂规硶 (鏉垮潡寮哄害/浠烽噺鏂滅巼/鍔ㄩ噺/鎶�鏈�鎸囨爣/鏂囨湰 embedding 绛�)
-- 鐗瑰緛澶勭悊娴佺▼ (鏁版嵁娴佸浘/缂哄け鍊煎�勭悊/褰掍竴鍖栫瓥鐣�)
-- 璇︾粏缃戠粶鏋舵瀯 (鍙屽�旂粨鏋�/attention 鏈哄埗/GRU 缂栫爜/铻嶅悎灞�, 鍚�浠ｇ爜绀轰緥)
-- 璁�缁冪洰鏍囪�捐�� (GRPO listwise loss/瓒呭弬鏁�/璇勪及鎸囨爣)
-- 鎵�鏈夐棶棰樹笌瑙ｅ喅鏂规�� (industry_emb 鍏ㄩ浂/theme_emb 鐩稿悓/鏁版嵁婧愪慨澶�/v5 collapse 闂�棰�)
+该文档包含:
+- 训练样本提取流程 (从原始数据到训练样本的完整过程)
+- 完整特征列表 (左塔/右塔/日期上下文, 共 50+ 维特征)
+- 特征提取方法 (板块强度/价量斜率/动量/技术指标/文本 embedding 等)
+- 特征处理流程 (数据流图/缺失值处理/归一化策略)
+- 详细网络架构 (双塔结构/attention 机制/GRU 编码/融合层, 含代码示例)
+- 训练目标设计 (GRPO listwise loss/超参数/评估指标)
+- 所有问题与解决方案 (industry_emb 全零/theme_emb 相同/数据源修复/v5 collapse 问题)
 
-### 妯″瀷鏋舵瀯婕旇繘
+### 模型架构演进
 
-#### v6 妯″瀷锛堟渶鏂扮増锛�2026-08锛�
+#### v6 模型（最新版，2026-08）
 
-**鏍稿績鏀硅繘**锛歋ame-modality attention + Hit-bias 鏈哄埗
+**核心改进**：Same-modality attention + Hit-bias 机制
 
-- **闂�棰�**锛歷5 妯″瀷鐨� overlap ratio 楂樿揪 18.3x锛堥�勬祴 top-10 涓庣湡瀹� top-10 鐨勯噸鍙犺偂绁ㄦ暟杩滆秴闅忔満鍩哄噯锛�
-- **鍘熷洜鍒嗘瀽**锛�
-  - Stock_id embedding锛氫笉鍚岃偂绁ㄧ殑 embedding 姝ｄ氦锛宷uery 鍙�鑳藉尮閰嶅埌瀹屽叏鐩稿悓鐨� key锛堣繃搴︿緷璧栫簿纭�鍖归厤锛�
-  - Name/Theme embedding锛欱ERT 鏂囨湰鍚戦噺鍦ㄤ笉鍚岃偂绁ㄩ棿楂樺害鐩镐技锛屽�艰嚧 attention 鏉冮噸鎺ヨ繎鍧囧寑鍒嗗竷锛堜俊鍙烽��鍖栵級
-- **瑙ｅ喅鏂规��**锛�
-  1. **Same-modality attention**锛歈uery 鍜� Key 鍏变韩鍚屼竴涓� embedding 妯″潡锛岀簿纭�鍖归厤鍦ㄧ粨鏋勪笂寰楀埌楂� attention
-  2. **Hit-bias**锛氭墜鍐欏�氬ご attention锛屽湪鍊欓�夎偂绁ㄦ伆濂芥槸鐑�闂ㄨ偂绁ㄦ椂缁� softmax logits 鍔犲彲瀛︿範鍋忕疆
-  3. **鍒嗘敮鐙�绔�**锛歋tock_id / Name / Theme 涓変釜鍒嗘敮鍚勮嚜鐙�绔嬭�＄畻 attention锛屼簰涓嶅共鎵�
+- **问题**：v5 模型的 overlap ratio 高达 18.3x（预测 top-10 与真实 top-10 的重叠股票数远超随机基准）
+- **原因分析**：
+  - Stock_id embedding：不同股票的 embedding 正交，query 只能匹配到完全相同的 key（过度依赖精确匹配）
+  - Name/Theme embedding：BERT 文本向量在不同股票间高度相似，导致 attention 权重接近均匀分布（信号退化）
+- **解决方案**：
+  1. **Same-modality attention**：Query 和 Key 共享同一个 embedding 模块，精确匹配在结构上得到高 attention
+  2. **Hit-bias**：手写多头 attention，在候选股票恰好是热门股票时给 softmax logits 加可学习偏置
+  3. **分支独立**：Stock_id / Name / Theme 三个分支各自独立计算 attention，互不干扰
 
-- **楠岃瘉缁撴灉**锛堝熀浜� v5 鏁版嵁锛宨ndustry_emb 鍏ㄩ浂锛夛細
-  - Stock_id 鍒嗘敮锛歨it/non-hit 鏉冮噸姣� 50.4x锛堝己鐑堝亸濂界簿纭�鍖归厤锛夆湏
-  - Name 鍒嗘敮锛氱浉瀵规柟宸�浠� v5 鐨� 0.000124 鎻愬崌鍒� 0.349锛堜俊鍙锋樉钁楀�炲己锛夆湏
-  - Overlap ratio锛氫粠 v5 鐨� 18.3x 闄嶄綆鍒� 13.9x锛堟敼杩� 24%锛夆湏
+- **验证结果**（基于 v5 数据，industry_emb 全零）：
+  - Stock_id 分支：hit/non-hit 权重比 50.4x（强烈偏好精确匹配）✓
+  - Name 分支：相对方差从 v5 的 0.000124 提升到 0.349（信号显著增强）✓
+  - Overlap ratio：从 v5 的 18.3x 降低到 13.9x（改进 24%）✓
 
-**鏂囦欢**锛�
+**文件**：
 - `recall/top10_exploration/models/dual_tower_v6.py`
 - `recall/top10_exploration/training/train_dual_tower_v6.py`
 
-#### v5 妯″瀷锛堝弬鑰冿級
+#### v5 模型（参考）
 
-**鏋舵瀯**锛氬乏濉旓紙甯傚満鐑�搴︼級 + 鍙冲�旓紙鍊欓�夎偂绁�锛夛紝閫氳繃 attention 璁＄畻鍖归厤鍒嗘暟
+**架构**：左塔（市场热度） + 右塔（候选股票），通过 attention 计算匹配分数
 
-**闂�棰�**锛�
-- Overlap ratio 楂樿揪 18.3x锛堥�勬祴杩囧害闆嗕腑鍦ㄥ皯鏁拌偂绁�锛�
-- Stock_id embedding 杩囧害渚濊禆绮剧‘鍖归厤
-- Name/Theme embedding 淇″彿閫�鍖栵紙attention 鏉冮噸鎺ヨ繎鍧囧寑锛�
+**问题**：
+- Overlap ratio 高达 18.3x（预测过度集中在少数股票）
+- Stock_id embedding 过度依赖精确匹配
+- Name/Theme embedding 信号退化（attention 权重接近均匀）
 
-**鏂囦欢**锛�
+**文件**：
 - `recall/top10_exploration/models/dual_tower_v5.py`
 
 ---
 
-### 鏁版嵁鍔犺浇淇�澶嶏紙2026-08锛�
+### 数据加载修复（2026-08）
 
-#### 闂�棰樿儗鏅�
+#### 问题背景
 
-鍦� v6 妯″瀷楠岃瘉鏃跺彂鐜伴�勫�勭悊鏁版嵁瀛樺湪闂�棰橈細
-1. **Industry embedding 鍏ㄩ浂**锛氭墍鏈� period 鐨� industry_emb 閮芥槸闆跺悜閲�
-2. **Theme embedding 璺� period 瀹屽叏鐩稿悓**锛氭墍鏈� 7 涓� lookback period 鐨勫�煎畬鍏ㄤ竴鑷�
+在 v6 模型验证时发现预处理数据存在问题：
+1. **Industry embedding 全零**：所有 period 的 industry_emb 都是零向量
+2. **Theme embedding 跨 period 完全相同**：所有 7 个 lookback period 的值完全一致
 
-#### 鏍规湰鍘熷洜
+#### 根本原因
 
-**Industry embedding 鍏ㄩ浂**锛�
-- 鏃х増浠ｇ爜浣跨敤 `xtdata.get_sector_list()` 鑾峰彇鏉垮潡鍒楄〃
-- 閰嶇疆鏂囦欢涓�鐨勮�屼笟鍓嶇紑锛�"璇佺洃浼氳�屼笟"銆�"鐢宠瘉琛屼笟"锛変笌瀹為檯鍓嶇紑锛�"SW2"銆�"CSRC"锛変笉鍖归厤
-- 绛涢�夊悗寰楀埌绌哄垪琛�锛宼op_industries() 杩斿洖 []锛屾墍鏈� slot 濉�鍏呴浂鍚戦噺
+**Industry embedding 全零**：
+- 旧版代码使用 `xtdata.get_sector_list()` 获取板块列表
+- 配置文件中的行业前缀（"证监会行业"、"申证行业"）与实际前缀（"SW2"、"CSRC"）不匹配
+- 筛选后得到空列表，top_industries() 返回 []，所有 slot 填充零向量
 
-**Theme embedding 瀹屽叏鐩稿悓**锛�
-- 浠ｇ爜閫昏緫姝ｇ‘锛堝凡閫氳繃妯℃嫙娴嬭瘯楠岃瘉锛�
-- 楠岃瘉闆嗗墠鍑犲ぉ锛�2025骞�1鏈堝垵锛夋槸鏂板勾绗�涓�鍛�锛屽競鍦鸿�屼负鐗规畩
-- 涓嶅悓鍥炵湅绐楀彛涓嬬殑鏉垮潡寮哄害鎺掑簭鎭板ソ瀹屽叏鐩稿悓锛堝競鍦烘暟鎹�鐗规�э紝闈炰唬鐮侀棶棰橈級
+**Theme embedding 完全相同**：
+- 代码逻辑正确（已通过模拟测试验证）
+- 验证集前几天（2025年1月初）是新年第一周，市场行为特殊
+- 不同回看窗口下的板块强度排序恰好完全相同（市场数据特性，非代码问题）
 
-璇﹁�侊細`recall/top10_exploration/training/INVESTIGATION_SUMMARY_theme_identical.md`
+详见：`recall/top10_exploration/training/INVESTIGATION_SUMMARY_theme_identical.md`
 
-#### 淇�澶嶆柟妗�
+#### 修复方案
 
-**鏍稿績鎬濊矾**锛�
-- **鏉垮潡鎴愬憳鍒楄〃**锛氫粠鏈�鍦版枃浠惰�诲彇锛堜笉渚濊禆 xtdata.get_sector_list()锛�
-- **鏉垮潡寮哄害璁＄畻**锛氫粛鐢� xtdata 鑾峰彇琛屾儏鏁版嵁锛堥渶瑕� QMT锛屼絾杩欐槸鍚堢悊鐨勶級
-- **鍙冲�斾釜鑲＄壒寰�**锛氫粠鏈�鍦版枃浠惰�诲彇琛屼笟/棰樻潗褰掑睘
+**核心思路**：
+- **板块成员列表**：从本地文件读取（不依赖 xtdata.get_sector_list()）
+- **板块强度计算**：仍用 xtdata 获取行情数据（需要 QMT，但这是合理的）
+- **右塔个股特征**：从本地文件读取行业/题材归属
 
-**鏁版嵁婧愬彉鏇�**锛�
+**数据源变更**：
 
-| 鏁版嵁绫诲瀷 | 鏃х増 | 鏂扮増 |
+| 数据类型 | 旧版 | 新版 |
 |---------|------|------|
-| 琛屼笟鏉垮潡鎴愬憳 | xtdata.get_sector_list() | D:/tool/dataset/stock_pools.json (xt_bk 瀛楁��) |
-| 棰樻潗鏉垮潡鎴愬憳 | xtdata.get_sector_list() | D:/tool/dataset/kpl_all_sector_stocks_details.csv |
-| 鍙冲�斾釜鑲¤�屼笟 | xtdata.get_sector_list() | 鍚岃�屼笟鏉垮潡鏁版嵁婧� |
-| 鍙冲�斾釜鑲￠�樻潗 | KplThemeLoader (鏈�鍦癈SV) | 鍚岄�樻潗鏉垮潡鏁版嵁婧� |
-| 琛屾儏鏁版嵁 | xtdata (QMT) | xtdata (QMT锛屾湭鍙樻洿) |
+| 行业板块成员 | xtdata.get_sector_list() | D:/tool/dataset/stock_pools.json (xt_bk 字段) |
+| 题材板块成员 | xtdata.get_sector_list() | D:/tool/dataset/kpl_all_sector_stocks_details.csv |
+| 右塔个股行业 | xtdata.get_sector_list() | 同行业板块数据源 |
+| 右塔个股题材 | KplThemeLoader (本地CSV) | 同题材板块数据源 |
+| 行情数据 | xtdata (QMT) | xtdata (QMT，未变更) |
 
-**琛屼笟鏉垮潡璇嗗埆瑙勫垯**锛�
-- 浠� stock_pools.json 鐨� `xt_bk` 瀛楁�电瓫閫�
-- **SW2 寮�澶�**锛氱敵涓囦簩绾ц�屼笟锛堝�� SW2缁煎悎銆丼W2缁煎悎閲戣瀺锛�
-- **CSRC 寮�澶�**锛氳瘉鐩戜細琛屼笟鍒嗙被锛堝�� CSRC1閲戣瀺淇濋櫓鍜屽叾浠栭噾铻嶆椿鍔ㄣ�丆SRC2閲戣瀺涓氾級
+**行业板块识别规则**：
+- 从 stock_pools.json 的 `xt_bk` 字段筛选
+- **SW2 开头**：申万二级行业（如 SW2综合、SW2综合金融）
+- **CSRC 开头**：证监会行业分类（如 CSRC1金融保险和其他金融活动、CSRC2金融业）
 
-**棰樻潗鏁版嵁鏍煎紡淇�澶�**锛�
-- KPL CSV 涓�鑲＄エ浠ｇ爜鏄�娴�鐐规暟锛�603986.0锛�
-- 杞�鎹�涓� 6 浣嶅瓧绗︿覆鏍煎紡锛�603986锛�
+**题材数据格式修复**：
+- KPL CSV 中股票代码是浮点数（603986.0）
+- 转换为 6 位字符串格式（603986）
 
-#### 瀹炵幇
+#### 实现
 
-**1. LocalSectorLoader**锛坄recall/top10_exploration/data/local_sector_loader.py`锛�
+**1. LocalSectorLoader**（`recall/top10_exploration/data/local_sector_loader.py`）
 
-鏂板�炴ā鍧楋紝璐熻矗浠庢湰鍦版枃浠跺姞杞芥澘鍧楁暟鎹�锛�
+新增模块，负责从本地文件加载板块数据：
 
 ```python
 class LocalSectorLoader:
@@ -193,11 +193,11 @@ class LocalSectorLoader:
                  stock_pools_json_path="D:/tool/dataset/stock_pools.json",
                  kpl_csv_path="D:/tool/dataset/kpl_all_sector_stocks_details.csv")
     
-    # 鍙冲�旀帴鍙ｏ細鑾峰彇涓�鑲＄殑琛屼笟/棰樻潗鍒楄〃锛堟壘涓嶅埌杩斿洖 None锛�
+    # 右塔接口：获取个股的行业/题材列表（找不到返回 None）
     def get_stock_industries(self, stock_code: str) -> Optional[List[str]]
     def get_stock_themes(self, stock_code: str) -> Optional[List[str]]
     
-    # 宸﹀�旀帴鍙ｏ細璁＄畻澶氬懆鏈熸澘鍧楀己搴�
+    # 左塔接口：计算多周期板块强度
     def compute_multi_period_strength(
         self, trade_date: str, 
         lookback_days_list: List[int],
@@ -205,23 +205,23 @@ class LocalSectorLoader:
     ) -> Dict[int, DailySectorStrength]
 ```
 
-**娴嬭瘯缁撴灉**锛�
-- 鎴愬姛鍔犺浇 361 涓�琛屼笟鏉垮潡锛圫W2: 262涓�锛孋SRC: 99涓�锛�
-- 鎴愬姛鍔犺浇 238 涓�棰樻潗鏉垮潡
-- 瑕嗙洊 3,642 鍙�鑲＄エ锛堣�屼笟鏁版嵁锛夛紝4,158 鍙�鑲＄エ锛堥�樻潗鏁版嵁锛�
-- 骞冲潎姣忓彧鑲＄エ 4 涓�琛屼笟锛�3.44 涓�棰樻潗
+**测试结果**：
+- 成功加载 361 个行业板块（SW2: 262个，CSRC: 99个）
+- 成功加载 238 个题材板块
+- 覆盖 3,642 只股票（行业数据），4,158 只股票（题材数据）
+- 平均每只股票 4 个行业，3.44 个题材
 
-**2. FeatureBuilderV2**锛坄recall/top10_exploration/data/feature_builder_v2.py`锛�
+**2. FeatureBuilderV2**（`recall/top10_exploration/data/feature_builder_v2.py`）
 
-鏇挎崲 FeatureBuilder锛屼娇鐢� LocalSectorLoader锛�
+替换 FeatureBuilder，使用 LocalSectorLoader：
 
 ```python
 class FeatureBuilderV2:
     def __init__(self):
-        self.sector_loader = LocalSectorLoader()  # 鏇挎崲 SectorStrengthRanker
+        self.sector_loader = LocalSectorLoader()  # 替换 SectorStrengthRanker
     
     def build_left_tower(self, trade_date: str, universe: List[str]) -> LeftTowerFeatures:
-        # 鍒嗗埆璁＄畻琛屼笟鍜岄�樻潗鐨勫�氬懆鏈熷己搴�
+        # 分别计算行业和题材的多周期强度
         multi_period_industry = self.sector_loader.compute_multi_period_strength(
             trade_date, periods, sector_type="industry"
         )
@@ -231,20 +231,20 @@ class FeatureBuilderV2:
     
     def build_right_tower_batch(self, trade_date: str, stock_codes: List[str]) -> List[RightTowerFeatures]:
         for code in stock_codes:
-            # 浠� LocalSectorLoader 鑾峰彇涓�鑲＄殑琛屼笟/棰樻潗
+            # 从 LocalSectorLoader 获取个股的行业/题材
             industries = self.sector_loader.get_stock_industries(code)
             themes = self.sector_loader.get_stock_themes(code)
-            # 鎵句笉鍒版椂杩斿洖 None锛屼笂灞傜粰榛樿�ゅ悜閲�
+            # 找不到时返回 None，上层给默认向量
 ```
 
-**鎺ュ彛鍏煎�规��**锛�
-- build_left_tower / build_right_tower_batch / build_date_ctx 鎺ュ彛涓庢棫鐗堝畬鍏ㄧ浉鍚�
-- 杈撳嚭鐨勬暟鎹�缁撴瀯锛圠eftTowerFeatures / RightTowerFeatures锛変笌鏃х増瀹屽叏鐩稿悓
-- 澶嶇敤 to_left_tower_arrays / to_right_tower_arrays锛堟潵鑷� feature_builder.py锛�
+**接口兼容性**：
+- build_left_tower / build_right_tower_batch / build_date_ctx 接口与旧版完全相同
+- 输出的数据结构（LeftTowerFeatures / RightTowerFeatures）与旧版完全相同
+- 复用 to_left_tower_arrays / to_right_tower_arrays（来自 feature_builder.py）
 
-**3. preprocess_to_binary_topk_v2.py**锛坄recall/top10_exploration/data/preprocess_to_binary_topk_v2.py`锛�
+**3. preprocess_to_binary_topk_v2.py**（`recall/top10_exploration/data/preprocess_to_binary_topk_v2.py`）
 
-浣跨敤 FeatureBuilderV2 鐨勯�勫�勭悊鑴氭湰锛�
+使用 FeatureBuilderV2 的预处理脚本：
 
 ```python
 from recall.top10_exploration.data.feature_builder_v2 import FeatureBuilderV2
@@ -252,68 +252,68 @@ from recall.top10_exploration.data.feature_builder_v2 import FeatureBuilderV2
 builder = FeatureBuilderV2()
 left_features = builder.build_left_tower(trade_date, universe)
 right_features = builder.build_right_tower_batch(trade_date, stock_codes)
-# 杈撳嚭 .npy 鏂囦欢锛屾牸寮忎笌鏃х増瀹屽叏鐩稿悓
+# 输出 .npy 文件，格式与旧版完全相同
 ```
 
-**杈撳嚭鏍煎紡鍏煎�规��**锛�
-- 浜岃繘鍒剁紦瀛樼洰褰曠粨鏋勪笌鏃х増瀹屽叏鐩稿悓
-- .npy 鏂囦欢鏍煎紡涓庢棫鐗堝畬鍏ㄧ浉鍚�
-- dataset.py / 璁�缁冭剼鏈�鏃犻渶淇�鏀�
+**输出格式兼容性**：
+- 二进制缓存目录结构与旧版完全相同
+- .npy 文件格式与旧版完全相同
+- dataset.py / 训练脚本无需修改
 
-#### 楠岃瘉缁撴灉
+#### 验证结果
 
-**鏃� QMT 鐜�澧冧笅鐨勯獙璇�**锛堝凡閫氳繃锛夛細
+**无 QMT 环境下的验证**（已通过）：
 
-1. **鏉垮潡鎴愬憳鏁版嵁鍔犺浇** 鉁�
-   - 鍔犺浇 361 涓�琛屼笟鏉垮潡锛�238 涓�棰樻潗鏉垮潡
-   - SW2/CSRC 鍓嶇紑璇嗗埆 100% 姝ｇ‘锛堟棤鍏朵粬鍓嶇紑锛�
+1. **板块成员数据加载** ✓
+   - 加载 361 个行业板块，238 个题材板块
+   - SW2/CSRC 前缀识别 100% 正确（无其他前缀）
 
-2. **涓�鑲¤�屼笟/棰樻潗鏌ヨ��** 鉁�
+2. **个股行业/题材查询** ✓
    ```
-   600519锛堣吹宸炶寘鍙帮級锛�
-     琛屼笟: ['SW2鐧介厭', 'SW2鐧介厭鍙婃潈', 'CSRC1鍒堕�犱笟', 'CSRC2閰掋�侀ギ鏂欏拰绮惧埗鑼跺埗閫犱笟']
-     棰樻潗: ['娌�璇丄50鎴愬垎鑲�', '铻嶈祫铻嶅埜鏍囩殑']
+   600519（贵州茅台）：
+     行业: ['SW2白酒', 'SW2白酒及权', 'CSRC1制造业', 'CSRC2酒、饮料和精制茶制造业']
+     题材: ['沪证A50成分股', '融资融券标的']
    
-   000001锛堝钩瀹夐摱琛岋級锛�
-     琛屼笟: ['SW2鑲′唤鍒堕摱琛�', 'SW2鑲′唤鍒堕摱琛屽強鏉�', 'CSRC1閲戣瀺涓�', 'CSRC2璐у竵閲戣瀺鏈嶅姟']
-     棰樻潗: ['绉戞妧閲戣瀺']
+   000001（平安银行）：
+     行业: ['SW2股份制银行', 'SW2股份制银行及权', 'CSRC1金融业', 'CSRC2货币金融服务']
+     题材: ['科技金融']
    
-   300750锛堝畞寰锋椂浠ｏ級锛�
-     琛屼笟: None锛坰tock_pools.json 涓�娌℃湁璇ヨ偂绁�锛�
-     棰樻潗: ['鏅鸿兘姹借溅', '鏅鸿兘椹鹃┒', '鍔ㄦ�佽皟鏁存�傚康', ...]锛堝叡8涓�锛�
+   300750（宁德时代）：
+     行业: None（stock_pools.json 中没有该股票）
+     题材: ['智能汽车', '智能驾驶', '动态调整概念', ...]（共8个）
    ```
 
-3. **FeatureBuilderV2 瀹炰緥鍖�** 鉁�
-   - 鎴愬姛鍒涘缓瀹炰緥锛宻ector_loader 绫诲瀷姝ｇ‘
+3. **FeatureBuilderV2 实例化** ✓
+   - 成功创建实例，sector_loader 类型正确
 
-4. **preprocess_to_binary_topk_v2 瀵煎叆** 鉁�
-   - 鎵�鏈変緷璧栨ā鍧楁�ｅ父瀵煎叆
+4. **preprocess_to_binary_topk_v2 导入** ✓
+   - 所有依赖模块正常导入
 
-**閫昏緫鎺ㄧ悊楠岃瘉**锛圛ndustry embedding 鍏ㄩ浂闂�棰樺凡淇�澶嶏級锛�
+**逻辑推理验证**（Industry embedding 全零问题已修复）：
 
-1. 鏂扮増纭�缂栫爜浣跨敤 "SW2" 鍜� "CSRC" 鍓嶇紑 鉁�
-2. 浠庢湰鍦版枃浠� stock_pools.json 璇诲彇锛堜笉渚濊禆 xtdata锛� 鉁�
-3. 娴嬭瘯楠岃瘉锛氭垚鍔熻瘑鍒� 361 涓�琛屼笟鏉垮潡 鉁�
-4. 娴嬭瘯楠岃瘉锛氫釜鑲℃煡璇㈣繑鍥炴�ｇ‘鐨勮�屼笟鍒楄〃 鉁�
-5. FeatureBuilderV2.build_left_tower() 浼氳皟鐢� compute_multi_period_strength(sector_type="industry") 鉁�
-6. 鍙�瑕佽�屾儏鏁版嵁鍙�鐢�锛圦MT锛夛紝top_industries(5) 灏变細杩斿洖闈炵┖鍒楄〃
-7. to_left_tower_arrays() 浼氬皢杩欎簺琛屼笟鍚嶇О杞�涓洪潪闆� embedding
+1. 新版硬编码使用 "SW2" 和 "CSRC" 前缀 ✓
+2. 从本地文件 stock_pools.json 读取（不依赖 xtdata） ✓
+3. 测试验证：成功识别 361 个行业板块 ✓
+4. 测试验证：个股查询返回正确的行业列表 ✓
+5. FeatureBuilderV2.build_left_tower() 会调用 compute_multi_period_strength(sector_type="industry") ✓
+6. 只要行情数据可用（QMT），top_industries(5) 就会返回非空列表
+7. to_left_tower_arrays() 会将这些行业名称转为非零 embedding
 
-**缁撹��**锛氭柊鐗堜唬鐮佷粠閫昏緫涓婂凡淇�澶� industry embedding 鍏ㄩ浂闂�棰樸��
+**结论**：新版代码从逻辑上已修复 industry embedding 全零问题。
 
-璇﹁�侊細
-- `recall/top10_exploration/data/DATA_LOADING_FIX_SUMMARY.md`锛堜慨澶嶆�荤粨锛�
-- `recall/top10_exploration/data/VERIFICATION_WITHOUT_QMT.md`锛堟棤 QMT 鐜�澧冮獙璇侊級
-- `recall/top10_exploration/data/INTEGRATION_GUIDE_v2.md`锛堥泦鎴愭寚鍗楋級
+详见：
+- `recall/top10_exploration/data/DATA_LOADING_FIX_SUMMARY.md`（修复总结）
+- `recall/top10_exploration/data/VERIFICATION_WITHOUT_QMT.md`（无 QMT 环境验证）
+- `recall/top10_exploration/data/INTEGRATION_GUIDE_v2.md`（集成指南）
 
-#### 浣跨敤鏂规硶
+#### 使用方法
 
-**棰勫�勭悊楠岃瘉闆嗭紙娴嬭瘯鐢�锛岄渶瑕� QMT 鐜�澧冿級**锛�
+**预处理验证集（测试用，需要 QMT 环境）**：
 
 ```bash
 cd /d/tool/pycharm_workspace/Hephaestus-Forge
 
-# 鍙�澶勭悊楠岃瘉闆嗗墠 3 澶╋紙蹇�閫熼獙璇侊級
+# 只处理验证集前 3 天（快速验证）
 python -c "
 from recall.top10_exploration.config import get_top10_config
 cfg = get_top10_config()
@@ -326,13 +326,13 @@ with open('val_dates_test.txt', 'w') as f:
 python -m recall.top10_exploration.data.preprocess_to_binary_topk_v2 val_dates_test.txt
 ```
 
-**棰勫�勭悊瀹屾暣鏁版嵁闆嗭紙闇�瑕� QMT 鐜�澧冿級**锛�
+**预处理完整数据集（需要 QMT 环境）**：
 
 ```bash
-# 璁�缁冮泦
+# 训练集
 python -m recall.top10_exploration.data.preprocess_to_binary_topk_v2
 
-# 楠岃瘉闆嗭紙鍒涘缓鏃ユ湡鏂囦欢锛�
+# 验证集（创建日期文件）
 python -c "
 from recall.top10_exploration.config import get_top10_config
 cfg = get_top10_config()
@@ -343,57 +343,57 @@ with open('val_dates_all.txt', 'w') as f:
 python -m recall.top10_exploration.data.preprocess_to_binary_topk_v2 val_dates_all.txt
 ```
 
-**楠岃瘉棰勫�勭悊缁撴灉**锛�
+**验证预处理结果**：
 
 ```bash
-# 浣跨敤璇婃柇鑴氭湰妫�鏌ユ柊鏁版嵁
+# 使用诊断脚本检查新数据
 python -m recall.top10_exploration.training.diagnose_sector_strength_cache
 
-# 棰勬湡缁撴灉锛�
-# - industry_emb 涓嶅啀鍏ㄩ浂锛堝�傛灉琛屾儏鏁版嵁鍙�鐢�锛�
-# - theme_emb 鍙�鑳戒粛鐒惰法 period 鐩稿悓锛堝競鍦烘暟鎹�鐗规�э級
+# 预期结果：
+# - industry_emb 不再全零（如果行情数据可用）
+# - theme_emb 可能仍然跨 period 相同（市场数据特性）
 ```
 
-#### 鐩稿叧鏂囦欢
+#### 相关文件
 
-**鏂板�炴枃浠�**锛�
-- `recall/top10_exploration/data/local_sector_loader.py`锛堟湰鍦版澘鍧楁暟鎹�鍔犺浇鍣�锛�
-- `recall/top10_exploration/data/feature_builder_v2.py`锛堜娇鐢� LocalSectorLoader 鐨勭壒寰佹瀯寤哄櫒锛�
-- `recall/top10_exploration/data/preprocess_to_binary_topk_v2.py`锛堜娇鐢� FeatureBuilderV2 鐨勯�勫�勭悊鑴氭湰锛�
-- `recall/top10_exploration/data/test_local_sector_loader_only.py`锛堟祴璇曡剼鏈�锛屼笉闇�瑕� QMT锛�
-- `recall/top10_exploration/data/test_feature_builder_v2.py`锛堟祴璇曡剼鏈�锛岄渶瑕� QMT锛�
-- `recall/top10_exploration/data/test_preprocess_v2_minimal.py`锛堟渶灏忓寲娴嬭瘯鑴氭湰锛�
-- `recall/top10_exploration/data/INTEGRATION_GUIDE_v2.md`锛堥泦鎴愭寚鍗楋級
-- `recall/top10_exploration/data/DATA_LOADING_FIX_SUMMARY.md`锛堜慨澶嶆�荤粨锛�
-- `recall/top10_exploration/data/VERIFICATION_WITHOUT_QMT.md`锛堟棤 QMT 鐜�澧冮獙璇佹姤鍛婏級
+**新增文件**：
+- `recall/top10_exploration/data/local_sector_loader.py`（本地板块数据加载器）
+- `recall/top10_exploration/data/feature_builder_v2.py`（使用 LocalSectorLoader 的特征构建器）
+- `recall/top10_exploration/data/preprocess_to_binary_topk_v2.py`（使用 FeatureBuilderV2 的预处理脚本）
+- `recall/top10_exploration/data/test_local_sector_loader_only.py`（测试脚本，不需要 QMT）
+- `recall/top10_exploration/data/test_feature_builder_v2.py`（测试脚本，需要 QMT）
+- `recall/top10_exploration/data/test_preprocess_v2_minimal.py`（最小化测试脚本）
+- `recall/top10_exploration/data/INTEGRATION_GUIDE_v2.md`（集成指南）
+- `recall/top10_exploration/data/DATA_LOADING_FIX_SUMMARY.md`（修复总结）
+- `recall/top10_exploration/data/VERIFICATION_WITHOUT_QMT.md`（无 QMT 环境验证报告）
 
-**鍙傝�冩枃浠�**锛堝彧璇伙級锛�
-- `recall/top10_exploration/data/feature_builder.py`锛堟棫鐗堢壒寰佹瀯寤哄櫒锛�
-- `recall/top10_exploration/data/sector_strength.py`锛堟棫鐗堟澘鍧楀己搴﹁�＄畻锛�
-- `recall/top10_exploration/data/preprocess_to_binary_topk.py`锛堟棫鐗堥�勫�勭悊鑴氭湰锛�
-- `recall/top10_exploration/training/INVESTIGATION_SUMMARY_theme_identical.md`锛堥棶棰樿皟鏌ユ姤鍛婏級
+**参考文件**（只读）：
+- `recall/top10_exploration/data/feature_builder.py`（旧版特征构建器）
+- `recall/top10_exploration/data/sector_strength.py`（旧版板块强度计算）
+- `recall/top10_exploration/data/preprocess_to_binary_topk.py`（旧版预处理脚本）
+- `recall/top10_exploration/training/INVESTIGATION_SUMMARY_theme_identical.md`（问题调查报告）
 
 ---
 
-## 閫氱敤璁�缁冨拰鎺ㄧ悊
+## 通用训练和推理
 
-### 鍐呭瓨鍗犵敤娴嬭瘯
+### 内存占用测试
 
 ```bash
-# 1. 杩愯�岃交閲忕骇璁�缁冿紙娴嬭瘯锛�
+# 1. 运行轻量级训练（测试）
 python train_lightweight.py
 
-# 2. 濡傛灉鎴愬姛锛岃繍琛屽唴瀛橀珮鏁堢増鏈�
+# 2. 如果成功，运行内存高效版本
 python main_efficient.py --mode train --data_path "D:/tool/dataset/source_data/train_data" --max_samples 500000
 
-# 3. 鐩戞帶鍐呭瓨浣跨敤
+# 3. 监控内存使用
 python monitor_memory.py
 
-# 4. 閫愭�ュ�炲姞鏁版嵁閲�
+# 4. 逐步增加数据量
 python main_efficient.py --mode train --data_path "D:/tool/dataset/source_data/train_data" --max_samples 1000000
 ```
 
-### 鑱斿悎璁�缁�
+### 联合训练
 
 ```bash
 python main_efficient.py --mode train \
@@ -403,17 +403,17 @@ python main_efficient.py --mode train \
     --max_samples 100000
 ```
 
-### 鍗曠嫭璁�缁�
+### 单独训练
 
 ```bash
-# 鍗曠嫭璁�缁冨�氱洰鏍囬�勬祴
+# 单独训练多目标预测
 python main_separate.py --mode predictor \
     --data_path "D:/tool/dataset/source_data/train_data" \
     --batch_size 64 \
     --epochs 50 \
     --output_dir ./output_predictor
 
-# 鍗曠嫭璁�缁冪粍鍚堜紭鍖栨ā鍨�
+# 单独训练组合优化模型
 python main_separate.py --mode portfolio \
     --data_path "D:/tool/dataset/source_data/train_data" \
     --predictor_model ./output/training/checkpoints/best_predictor_model.pth \
@@ -421,7 +421,7 @@ python main_separate.py --mode portfolio \
     --epochs 100 \
     --output_dir ./output_portfolio
 
-# 鍚屾椂璁�缁�2涓�妯″瀷
+# 同时训练2个模型
 python main_separate.py --mode both \
     --data_path "D:/tool/dataset/source_data/train_data" \
     --batch_size 64 \
@@ -429,23 +429,23 @@ python main_separate.py --mode both \
     --output_dir ./output_both
 ```
 
-### 鎺ㄧ悊
+### 推理
 
 ```bash
-# 鍩烘湰鎺ㄧ悊
+# 基本推理
 python inference.py \
     --predictor_model ./output/training/checkpoints/best_predictor_model.pth \
     --portfolio_model ./output/training/checkpoints/final_portfolio_model.pth \
     --test_data ./test_stocks.csv
 
-# 浣跨敤閰嶇疆鏂囦欢
+# 使用配置文件
 python inference/predictor_inference.py \
     --model "./artifacts/checkpoints/best_predictor_model.pth" \
     --config "config.yaml" \
     --input "./data/test_data.csv" \
     --output "./output/predictions.json"
 
-# 甯﹀洖娴嬬殑鎺ㄧ悊
+# 带回测的推理
 python inference/predictor_inf.py \
     --model "./artifacts/checkpoints/best_predictor_model.pth" \
     --config "config.yaml" \
@@ -458,9 +458,9 @@ python inference/predictor_inf.py \
     --weights ./artifacts/checkpoints/best_adaptive_weights.pkl
 ```
 
-### 澶氱洰鏍囬�勬祴妯″瀷鍥炴祴
+### 多目标预测模型回测
 
-#### 绀轰緥1锛氫娇鐢ㄩ粯璁ゅ弬鏁拌繘琛�2025骞村洖娴�
+#### 示例1：使用默认参数进行2025年回测
 
 ```bash
 python inference/predictor_inference.py \
@@ -474,7 +474,7 @@ python inference/predictor_inference.py \
     --run_backtest
 ```
 
-#### 绀轰緥2锛氭寚瀹氬洖娴嬫棩鏈熻寖鍥村拰鍙傛暟
+#### 示例2：指定回测日期范围和参数
 
 ```bash
 python inference/predictor_inference.py \
@@ -489,7 +489,7 @@ python inference/predictor_inference.py \
     --initial_capital 500000
 ```
 
-#### 绀轰緥3锛氫娇鐢ㄤ笉鍚岀殑淇″彿绛栫暐
+#### 示例3：使用不同的信号策略
 
 ```bash
 python inference/predictor_inference.py \
@@ -502,7 +502,7 @@ python inference/predictor_inference.py \
     --threshold 0.7
 ```
 
-#### 绀轰緥4锛氭寚瀹氭爣鍑嗗寲鍣ㄥ拰琛屼笟鏄犲皠璺�寰�
+#### 示例4：指定标准化器和行业映射路径
 
 ```bash
 python inference/predictor_inference.py \
@@ -514,7 +514,7 @@ python inference/predictor_inference.py \
     --sector_map_path "./artifacts/checkpoints/sector_to_idx.pkl"
 ```
 
-#### 绀轰緥5锛氫娇鐢–PU杩涜�屾帹鐞嗭紙濡傛灉娌℃湁GPU锛�
+#### 示例5：使用CPU进行推理（如果没有GPU）
 
 ```bash
 python inference/predictor_inference.py \
@@ -527,9 +527,9 @@ python inference/predictor_inference.py \
 
 ---
 
-## 鏁版嵁棰勫�勭悊
+## 数据预处理
 
-### 璁�缁冮泦 JSONL 杞�浜岃繘鍒舵枃浠�
+### 训练集 JSONL 转二进制文件
 
 ```bash
 python data/preprocess_to_binary.py \
@@ -539,7 +539,7 @@ python data/preprocess_to_binary.py \
     --drop_shared_features
 ```
 
-### 鎺ㄧ悊鏁版嵁闆� JSONL 杞�浜岃繘鍒舵枃浠�
+### 推理数据集 JSONL 转二进制文件
 
 ```bash
 python data/preprocess_infer_to_binary.py \
@@ -550,7 +550,7 @@ python data/preprocess_infer_to_binary.py \
     --output_dir D:/tool/dataset/source_data/infer_data_binary_cache
 ```
 
-### 浠庝簩杩涘埗鏂囦欢璁�缁�
+### 从二进制文件训练
 
 ```powershell
 Start-Process -FilePath "D:\tool\pyclient\python396\python.exe" `
@@ -561,7 +561,7 @@ Start-Process -FilePath "D:\tool\pyclient\python396\python.exe" `
     -RedirectStandardError "train.err"
 ```
 
-### 浠庝簩杩涘埗鏂囦欢鎺ㄧ悊
+### 从二进制文件推理
 
 ```bash
 python inference/infer_from_binary.py \
@@ -575,30 +575,30 @@ python inference/infer_from_binary.py \
 
 ---
 
-## Windows 杩涚▼绠＄悊
+## Windows 进程管理
 
-### 鏌ヨ�㈣繘绋�
+### 查询进程
 
 ```powershell
-# 鍒楀嚭鎵�鏈� Python 杩涚▼
+# 列出所有 Python 进程
 Get-Process python* | Format-List *
 
-# 鏌ョ湅鎸囧畾杩涚▼鐨勫懡浠よ��
+# 查看指定进程的命令行
 Get-CimInstance Win32_Process -Filter "ProcessId = 67512" | 
     Format-List Name, ProcessId, CommandLine
 ```
 
-### 缁堟�㈣繘绋�
+### 终止进程
 
 ```powershell
-# 鍩烘湰鐢ㄦ硶锛堝彂閫佺粓姝�淇″彿锛屽厑璁歌繘绋嬫竻鐞嗭級
+# 基本用法（发送终止信号，允许进程清理）
 Stop-Process -Id 41860
 
-# 濡傛灉杩涚▼鏃犲搷搴旓紝寮哄埗缁堟��锛堢珛鍗崇粨鏉燂級
+# 如果进程无响应，强制终止（立即结束）
 Stop-Process -Id 67512 -Force
 ```
 
-### 鍚庡彴鍚�鍔ㄨ��缁冩祦绋�
+### 后台启动训练流程
 
 ```powershell
 Start-Process -FilePath "D:\tool\pyclient\python396\python.exe" `
@@ -611,16 +611,16 @@ Start-Process -FilePath "D:\tool\pyclient\python396\python.exe" `
 
 ---
 
-## 閰嶇疆鏂囦欢
+## 配置文件
 
-涓婚厤缃�鏂囦欢锛歚config.yaml`
+主配置文件：`config.yaml`
 
-妯″瀷閰嶇疆锛�
-- `recall/top10_exploration/config.py`锛堝弻濉旀ā鍨嬮厤缃�锛�
-- `conf/config.ini`锛堥�氱敤閰嶇疆锛�
+模型配置：
+- `recall/top10_exploration/config.py`（双塔模型配置）
+- `conf/config.ini`（通用配置）
 
 ---
 
-## 璁稿彲璇�
+## 许可证
 
-鏈�椤圭洰閬靛惊 MIT 璁稿彲璇併��
+本项目遵循 MIT 许可证。
