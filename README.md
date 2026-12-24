@@ -1,5 +1,9 @@
 # Hephaestus-Forge
 
+## Current project boundary
+
+Hephaestus-Forge loads accepted datasets produced by `quant_etl`, trains and evaluates models, and exports ONNX and TensorRT Engine artifacts for `Atropos`. Raw-data ETL, minute-level aggregation, sector membership processing, corpus generation, and backtest report generation belong to the other projects. See [docs/REPOSITORY_MAP.md](docs/REPOSITORY_MAP.md) and [docs/PROJECT_BOUNDARIES.md](docs/PROJECT_BOUNDARIES.md).
+
 > 当前项目只维护可复用的模型训练底座。历史 Top10 探索未形成有效策略，相关代码、专属产物和活动训练入口已删除；不要依赖旧的 Top10 路径。
 
 ## 当前目录约定

@@ -4,6 +4,8 @@
 
 Hephaestus-Forge 负责加载 `quant_etl` 发布的训练数据，完成模型训练，并将模型导出为 ONNX 和 TensorRT Engine。它不负责原始行情清洗、涨停事件生成、回测或 Atropos 推理。
 
+The Forge training boundary is strict. `quant_etl` owns all raw-data parsing, minute-level aggregation, sector membership handling, corpus generation, manifest generation, and dataset acceptance. Forge only consumes an accepted corpus and manifest. Existing data-source scripts under `data/sources/` are legacy compatibility code and are not part of the Word2Vec pipeline.
+
 ## 已完成
 
 - 三项目职责边界已写入项目文档。

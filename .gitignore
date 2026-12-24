@@ -1,6 +1,7 @@
 ﻿# Python bytecode
 __pycache__/
 *.py[cod]
+.idea/
 
 # Test and tooling caches
 .pytest_cache/
@@ -35,12 +36,29 @@ htmlcov/
 *.jsonl
 data/**/cache/
 data/**/binary_cache*/
+data/**/runtime/
+data/**/raw/
+data/**/processed/
+data/**/samples/
+data/**/debug*
+data/**/log*.txt
+data/dabanke/*.json
+data/dabanke/*.html
+data/market_metadata/*.jsonl.gz
+evaluate_mark.txt
+inference/backtest_results/
+*.html
+*.png
+*.jpg
+*.jpeg
+*.gif
 experiments/**/output/
 experiments/**/outputs/
 experiments/**/results/
 experiments/**/artifacts/
 experiments/**/checkpoints/
 experiments/**/cache/
+experiments/**/backtest_debug.txt
 archive/**/__pycache__/
 
 # Domain-local runtime artifacts are kept outside the source package.
