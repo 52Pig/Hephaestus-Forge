@@ -75,3 +75,6 @@ archive/**/__pycache__/
 /top10_ranker/checkpoints*/
 /top10_ranker/output/
 /top10_ranker/export/
+
+# Local Python virtual environment
+.venv/
