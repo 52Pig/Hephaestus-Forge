@@ -14,7 +14,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from config import Config
 from data.common.data_loader import StockDataLoader
-from src.training.joint_trainer import JointTrainer
+from src.position_manage.joint_trainer import JointTrainer
 from utils.visualization1 import Visualizer
 
 

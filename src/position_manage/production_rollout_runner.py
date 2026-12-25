@@ -10,8 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Iterable, Mapping
 
-from src.training.daily_record_rollout import rollout_from_daily_records
-from src.training.daily_record_store import DailyRecordStore
+from src.position_manage.daily_record_rollout import rollout_from_daily_records
+from src.position_manage.daily_record_store import DailyRecordStore
 
 
 @dataclass(frozen=True)

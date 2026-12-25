@@ -1,6 +1,6 @@
 import time
 
-from src.training.resource_monitor import snapshot_dict
+from utils.resource_monitor import snapshot_dict
 
 
 def test_snapshot_is_json_serializable():

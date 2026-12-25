@@ -11,7 +11,7 @@ import json
 from dataclasses import dataclass
 from typing import Any, Mapping
 
-from src.training.daily_record_store import DailyRecordStore
+from src.position_manage.daily_record_store import DailyRecordStore
 
 
 def state_hash(value: Any) -> str:

@@ -29,7 +29,6 @@ data/
   recall/                         Recall-side source and dataset utilities
   rank/                           Ranking-side source and dataset utilities
   position_manage/                Position-management data utilities
-  training/                       Shared training orchestration
   evaluation/                     Offline evaluation
   inference/                      Forge-side artifact loading
 scripts/                          Operational and deployment scripts
@@ -50,7 +49,7 @@ docs/                             Architecture and operational documentation
 - `src/` contains business model and training code. Do not add a `src/data/` directory.
 - `api/models/` contains components reused by multiple business domains or required by a cross-project artifact contract.
 - `api/losses/`, `api/layers/`, and other `api/` packages are business-neutral and must not import business packages.
-- Shared training orchestration stays in `src/training/` and imports models through their owning package.
+- Training code lives with its owning business package. Cross-business helpers such as checkpointing and resource monitoring live in `utils/`.
 - There is no shared `src/models/` directory and no business model should be added there.
 
 ## Configuration rules

@@ -18,7 +18,7 @@ from datetime import datetime
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.recall.multi_target_predictor import MultiTargetPredictor
-from src.training.adaptive_loss import AdaptiveLossWeights  # 导入自适应权重类
+from src.recall.adaptive_loss import AdaptiveLossWeights  # 导入自适应权重类
 from utils.logger import Logger
 
 

@@ -3,7 +3,7 @@ import pytest
 torch = pytest.importorskip("torch")
 
 from src.position_manage.centralized_critic import HighActionSetCritic, LowFactorCritic
-from src.training.centralized_critic_trainer import CentralizedCriticTrainer
+from src.position_manage.centralized_critic_trainer import CentralizedCriticTrainer
 
 
 def _trainer():

@@ -4,11 +4,11 @@ import pytest
 import torch
 
 from src.position_manage.centralized_critic import HighActionSetCritic, LowFactorCritic
-from src.training.centralized_critic_trainer import CentralizedCriticTrainer
-from src.training.hierarchical_batch import EvaluatedAction, HierarchicalBatchRunner
-from src.training.hierarchical_ppo import HierarchicalPPO
-from src.training.hierarchical_rollout import DailyTransition, HierarchicalRollout
-from src.training.hierarchical_training import (CentralizedCriticBatch,
+from src.position_manage.centralized_critic_trainer import CentralizedCriticTrainer
+from src.position_manage.hierarchical_batch import EvaluatedAction, HierarchicalBatchRunner
+from src.position_manage.hierarchical_ppo import HierarchicalPPO
+from src.position_manage.hierarchical_rollout import DailyTransition, HierarchicalRollout
+from src.position_manage.hierarchical_training import (CentralizedCriticBatch,
                                              HierarchicalTrainingCoordinator,
                                              materialize_critic_batch)
 

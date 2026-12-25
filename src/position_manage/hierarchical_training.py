@@ -11,10 +11,10 @@ from typing import Any, Dict, Mapping, Sequence
 
 import torch
 
-from src.training.centralized_critic_trainer import CentralizedCriticTrainer, CriticTrainResult
-from src.training.hierarchical_batch import (BatchUpdateResult, EvaluatedAction,
+from src.position_manage.centralized_critic_trainer import CentralizedCriticTrainer, CriticTrainResult
+from src.position_manage.hierarchical_batch import (BatchUpdateResult, EvaluatedAction,
                                          Evaluator, HierarchicalBatchRunner)
-from src.training.hierarchical_rollout import HierarchicalRollout
+from src.position_manage.hierarchical_rollout import HierarchicalRollout
 
 
 @dataclass(frozen=True)

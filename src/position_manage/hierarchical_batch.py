@@ -13,8 +13,8 @@ from typing import Any, Callable, Dict, Iterable, Mapping, Sequence
 import numpy as np
 import torch
 
-from src.training.hierarchical_ppo import HierarchicalPPO
-from src.training.hierarchical_rollout import DailyTransition, HierarchicalRollout
+from src.position_manage.hierarchical_ppo import HierarchicalPPO
+from src.position_manage.hierarchical_rollout import DailyTransition, HierarchicalRollout
 
 
 @dataclass(frozen=True)
