@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 import torch
 
-from src.position_manage.models.centralized_critic import HighActionSetCritic, LowFactorCritic
+from src.position_manage.models.hierarchical_rl.centralized_critic import HighActionSetCritic, LowFactorCritic
 from src.training.centralized_critic_trainer import CentralizedCriticTrainer
 from src.training.hierarchical_batch import EvaluatedAction, HierarchicalBatchRunner
 from src.training.hierarchical_ppo import HierarchicalPPO

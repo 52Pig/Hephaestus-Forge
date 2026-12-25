@@ -6,7 +6,7 @@ torch = pytest.importorskip("torch")
 
 from src.environment.rl_ledger import AccountLedger, LedgerFill, OrderFeeAccumulator
 from src.environment.rl_execution_adapter import ExecutionConfig, Instrument, RLExecutionAdapter
-from src.position_manage.models.hierarchical_policy import HierarchicalPolicy
+from src.position_manage.models.hierarchical_rl.hierarchical_policy import HierarchicalPolicy
 from src.training.hierarchical_rollout import DailyTransition, HierarchicalRollout
 from src.training.hierarchical_ppo import HierarchicalPPO
 from src.training.checkpointing import load_checkpoint, save_checkpoint, select_validation_checkpoint

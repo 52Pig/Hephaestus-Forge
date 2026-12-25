@@ -29,7 +29,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from config import Config
 from src.data.unified_data_loader import UnifiedDataLoader
-from src.recall.models.multi_target_predictor import MultiTargetPredictor
+from src.recall.models.multi_target.multi_target_predictor import MultiTargetPredictor
 from utils.metrics import PredictionMetrics, TradingMetrics
 from utils.visualization import Visualizer
 from src.data.mmap_dataset import MMapStockDataset

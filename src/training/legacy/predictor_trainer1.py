@@ -10,7 +10,7 @@ from typing import Dict, List, Tuple, Optional, Any
 from tqdm import tqdm
 import copy
 
-from src.recall.models.multi_target_predictor import MultiTargetPredictor
+from src.recall.models.multi_target.multi_target_predictor import MultiTargetPredictor
 from utils.metrics import PredictionMetrics
 
 

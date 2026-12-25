@@ -459,7 +459,7 @@ def main():
     text_vocab_sizes = checkpoint.get('text_vocab_sizes', meta.get('text_vocab_sizes', {}))
     text_bert_weights = checkpoint.get('text_bert_weights', meta.get('text_bert_weights', {}))
 
-    from src.recall.models.multi_target_predictor import MultiTargetPredictor
+    from src.recall.models.multi_target.multi_target_predictor import MultiTargetPredictor
     model = MultiTargetPredictor(
         model_config, num_numerical, num_sectors, num_global,
         feature_names=feature_names,

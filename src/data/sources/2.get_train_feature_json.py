@@ -500,7 +500,7 @@ class LowMemoryFeatureProcessor:
     def _init_text_embedder(self):
         """初始化 BERT 文本嵌入器，构建各文本类型的词汇表并预计算 BERT 初始化权重。"""
         try:
-            from src.recall.models.text_embedder import TextEmbedder
+            from src.recall.models.text_embedding.text_embedder import TextEmbedder
             # BERT 模型在 data_source/model_cache 下
             model_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'model_cache',
                                      'bert-base-multilingual-cased')
