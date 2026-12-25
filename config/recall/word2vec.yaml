@@ -1,0 +1,14 @@
+business_domain: recall
+model_family: word2vec_skipgram_negative_sampling
+dataset_dir: D:/tool/pycharm_workspace/quant_etl/output/word2vec_dataset/2000_2025
+output_dir: output/recall/word2vec
+dimensions: 64
+window: 5
+min_count: 1
+negative_samples: 5
+epochs: 10
+batch_size: 2048
+learning_rate: 0.003
+checkpoint_steps: 1000
+seed: 20251225
+device: cpu

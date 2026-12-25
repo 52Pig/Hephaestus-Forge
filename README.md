@@ -8,4 +8,4 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for package rules and [docs/REP
 
 Project handoff rules and the current repository map start in [AGENTS.md](AGENTS.md).
 
-There is currently no unified model-training command. See `AGENTS.md` for the current project state and handoff rules.
+The Word2Vec recall training entrypoint is `scripts/recall/train_word2vec.py`. See `docs/WORD2VEC_RECALL_TRAINING.md` for the input contract, output files and validation commands.
