@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from src.recall.word2vec.trainer import build_vocabulary, load_corpus, make_pairs
+from src.recall.word2vec.trainer import build_vocabulary, load_corpus, make_pairs, validate_artifacts
 
 
 def test_word2vec_loader_ignores_short_sequences_and_builds_pairs(tmp_path: Path):

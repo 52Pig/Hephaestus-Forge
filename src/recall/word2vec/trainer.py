@@ -7,7 +7,7 @@ import json
 import random
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, List, Sequence, Tuple
+from typing import Callable, Iterable, List, Sequence, Tuple
 
 import numpy as np
 import torch
@@ -91,7 +91,8 @@ class SkipGramNegativeSampling(nn.Module):
 
 def train_word2vec(corpus: Corpus, vocabulary: Sequence[str], pairs: np.ndarray, *, dimensions: int,
                    epochs: int, batch_size: int, negative_samples: int, learning_rate: float,
-                   window: int, seed: int, device: str) -> tuple[SkipGramNegativeSampling, list[dict[str, float]]]:
+                   window: int, seed: int, device: str,
+                   on_epoch_end: Callable[[dict[str, float]], None] | None = None) -> tuple[SkipGramNegativeSampling, list[dict[str, float]]]:
     del corpus, window
     random.seed(seed)
     np.random.seed(seed)
@@ -119,7 +120,12 @@ def train_word2vec(corpus: Corpus, vocabulary: Sequence[str], pairs: np.ndarray,
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
             optimizer.step()
             total_loss += float(loss.detach()) * len(centers)
-        history.append({"epoch": float(epoch), "loss": total_loss / len(pairs)})
+        epoch_metrics = {"epoch": float(epoch), "loss": total_loss / len(pairs)}
+        if not np.isfinite(epoch_metrics["loss"]):
+            raise FloatingPointError(f"Non-finite training loss at epoch {epoch}")
+        history.append(epoch_metrics)
+        if on_epoch_end is not None:
+            on_epoch_end(epoch_metrics)
     return model, history
 
 
@@ -145,3 +151,18 @@ def export_artifacts(output_dir: Path, model: SkipGramNegativeSampling, vocabula
                 "negative_samples": negative_samples, "seed": seed, "history": history, "vector_file": "stock_vectors.tsv",
                 "vector_format": "first line is <vocabulary_size>\\t<dimensions>, then stock\\tspace-separated normalized vector"}
     (output_dir / "release_manifest.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def validate_artifacts(output_dir: Path) -> dict[str, int]:
+    """Validate the vector files that Atropos will consume."""
+    manifest = json.loads((output_dir / "release_manifest.json").read_text(encoding="utf-8"))
+    vectors = np.load(output_dir / "stock_vectors.npy")
+    vocabulary = json.loads((output_dir / "vocabulary.json").read_text(encoding="utf-8"))
+    if vectors.shape != (manifest["vocabulary_size"], manifest["dimensions"]):
+        raise ValueError(f"Unexpected NumPy vector shape: {vectors.shape}")
+    if len(vocabulary) != vectors.shape[0] or not np.isfinite(vectors).all():
+        raise ValueError("Vocabulary and vector matrix are inconsistent or non-finite")
+    lines = (output_dir / "stock_vectors.tsv").read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0] != f"{vectors.shape[0]}\t{vectors.shape[1]}" or len(lines) != len(vocabulary) + 1:
+        raise ValueError("TSV header or row count does not match exported vectors")
+    return {"vocabulary_size": int(vectors.shape[0]), "dimensions": int(vectors.shape[1])}

@@ -37,6 +37,7 @@ All runtime artifacts stay under `output/recall/word2vec/` and are ignored by Gi
 | `vocabulary.json` | Row order for the NumPy matrix. |
 | `checkpoint.pt` | Forge training checkpoint. |
 | `release_manifest.json` | Dataset fingerprint, parameters, training history and artifact format. |
+| `training.log` | Timestamped startup, per-epoch loss, validation and failure traceback log. |
 
 Atropos should consume `stock_vectors.tsv` together with `release_manifest.json`. Forge does not add production inference or candidate generation.
 
@@ -48,3 +49,5 @@ python -m compileall -q src/recall/word2vec scripts/recall
 ```
 
 Before release, verify that the TSV header dimension matches every row, the vocabulary size matches `vocabulary.json`, and the dataset fingerprint in the release manifest matches the source corpus.
+
+During training, the command logs the loaded sentence, token, vocabulary and pair counts, records one loss value per epoch, rejects non-finite loss values, and validates the NumPy, TSV and vocabulary dimensions before reporting success. Any exception is written with a traceback to `training.log` and the command exits with a non-zero status.
