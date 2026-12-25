@@ -52,3 +52,13 @@ python -m compileall -q src/recall/word2vec scripts/recall
 Before release, verify that the TSV header dimension matches every row, the vocabulary size matches `vocabulary.json`, and the dataset fingerprint in the release manifest matches the source corpus.
 
 During training, the command logs the loaded sentence, token, vocabulary and pair counts, records one loss value per epoch, rejects non-finite loss values, and validates the NumPy, TSV and vocabulary dimensions before reporting success. Any exception is written with a traceback to `training.log` and the command exits with a non-zero status.
+
+## Intrinsic evaluation
+
+Run the evaluation after training with:
+
+```powershell
+python scripts/recall/evaluate_word2vec.py --model-dir output/recall/word2vec --dataset-dir D:/tool/pycharm_workspace/quant_etl/output/word2vec_dataset/2000_2025
+```
+
+The command writes `evaluation_report.json` and `nearest_neighbors.tsv` under the model directory. It measures stock coverage, vector norms, positive co-occurrence cosine, random-negative cosine, MRR, and Recall@1/5/10. These are in-sample intrinsic checks because the vectors were trained from the same corpus. Atropos still needs a separate out-of-sample recall evaluation against its registered labels and capacity protocol.
