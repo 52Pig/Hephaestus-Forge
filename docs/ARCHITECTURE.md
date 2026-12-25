@@ -32,6 +32,9 @@ data/
   evaluation/                     Offline evaluation
   inference/                      Forge-side artifact loading
 scripts/                          Operational and deployment scripts
+  audit/                          Dataset and position-contract audits
+  inference/                      Forge inference entry points
+  position_manage/                Position-management training and evaluation entry points
 tests/                            Unit, integration, and contract tests
 utils/                            Shared utility code
 docs/                             Architecture and operational documentation
