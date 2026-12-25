@@ -14,8 +14,8 @@ from numerous.data import (
     set_reader_config,
 )
 from numerous.train import RunConfig, GPUOptions
-from src.recall.models.contrib.utils.feature_hash import FeatureHash
-from src.recall.models.contrib.utils.feature_desc import (
+from src.recall.contrib.utils.feature_hash import FeatureHash
+from src.recall.contrib.utils.feature_desc import (
     FeatureSpec,
     SharedSparseFeatureSpec,
     SparseFeatureSpec,
@@ -25,10 +25,10 @@ from src.recall.models.contrib.utils.feature_desc import (
 from model_zoo.inputs import Inputs
 from model_zoo.layers import MLP, CrossNet
 from model_zoo.models import NumerousModel
-from src.recall.models.pymodel.din import DINAttention
-from src.recall.models.pymodel.multihead_attention import MultiheadAttention
-from src.recall.models.rough_sort_cross_sample.config.aifm_rough_sort_feature_config_add_v3 import *
-from src.recall.models.rough_sort_cross_sample.config.utils import *
+from src.recall.pymodel.din import DINAttention
+from src.recall.pymodel.multihead_attention import MultiheadAttention
+from src.recall.rough_sort_cross_sample.config.aifm_rough_sort_feature_config_add_v3 import *
+from src.recall.rough_sort_cross_sample.config.utils import *
 from numerous.gpu.train.hstu import HSTUConfig, HSTU
 from numerous.gpu.ops import dense_to_ragged, ragged_to_dense
 from numerous.ops import MetaAttentionType

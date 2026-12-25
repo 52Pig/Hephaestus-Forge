@@ -24,7 +24,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from config import Config
-from src.recall.models.multi_target.multi_target_predictor import MultiTargetPredictor
+from src.recall.multi_target_predictor import MultiTargetPredictor
 
 
 def load_inference_data(data_dir: str, meta_path: str):

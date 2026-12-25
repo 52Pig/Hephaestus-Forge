@@ -51,7 +51,7 @@ def test_public_attention_components_support_transformer_and_din_composition():
 
 
 def test_variable_depth_mlp_preserves_baseline_state_dict_layout():
-    from src.recall.models.xnet.xnet_baselines import MLP as XNetBaselineMLP
+    from src.recall.xnet_baselines import MLP as XNetBaselineMLP
 
     generic = MLP(4, [7, 5], out_dim=3, act="gelu")
     baseline = XNetBaselineMLP(4, [7, 5], out_dim=3, act="gelu")
@@ -63,7 +63,7 @@ def test_variable_depth_mlp_preserves_baseline_state_dict_layout():
 
 
 def test_predictor_group_encoder_reuses_mlp_with_compatible_parameter_layout():
-    from src.recall.models.multi_target.multi_target_predictor import GroupEncoder
+    from src.recall.multi_target_predictor import GroupEncoder
 
     encoder = GroupEncoder(input_dim=9, hidden_dim=6, output_dim=3, dropout=0.0)
     output = encoder(torch.randn(5, 9))
@@ -134,7 +134,7 @@ def test_objective_registry_rejects_duplicates_and_reports_unknown_names():
 
 
 def test_model_registry_builds_builtin_and_custom_architectures():
-    from src.recall.models.registry import build_model, register_model
+    from src.recall.registry import build_model, register_model
 
     builtin = build_model("mlp", in_dim=3, widths=[5], out_dim=2)
     assert builtin(torch.randn(4, 3)).shape == (4, 2)
@@ -231,7 +231,7 @@ def test_multitask_objective_supports_single_sample_and_zero_weight_masks():
 
 def test_multi_target_predictor_uses_shared_objectives_for_pointwise_and_listwise_tasks():
     from config import ModelConfig
-    from src.recall.models.multi_target.multi_target_predictor import MultiTargetPredictor
+    from src.recall.multi_target_predictor import MultiTargetPredictor
 
     config = ModelConfig()
     config.predictor_hidden_dims = [8, 4]

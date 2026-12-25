@@ -13,7 +13,7 @@ from typing import Dict, List, Tuple, Optional, Any
 import pickle
 
 from config import Config
-from src.recall.models.multi_target.multi_target_predictor import MultiTargetPredictor
+from src.recall.multi_target_predictor import MultiTargetPredictor
 from src.position_manage.models.portfolio.portfolio_optimizer import PPOPortfolioOptimizer
 
 

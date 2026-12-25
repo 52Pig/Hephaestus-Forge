@@ -13,7 +13,7 @@ import sys
 # 添加项目根目录到Python路径
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from src.recall.models.multi_target.multi_target_predictor import MultiTargetPredictor
+from src.recall.multi_target_predictor import MultiTargetPredictor
 from src.position_manage.models.portfolio.portfolio_optimizer import PPOPortfolioOptimizer
 from config import Config
 

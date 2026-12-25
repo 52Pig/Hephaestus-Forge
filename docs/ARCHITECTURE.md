@@ -20,11 +20,8 @@ config/
   business/position_manage/       Position-management configuration
 src/
   recall/                         Recall models and composition
-    models/<family>/              One directory per recall model family
   rank/                           Ranking models and composition
-    models/<family>/              One directory per ranking model family
   position_manage/                Position and portfolio models
-    models/<family>/              One directory per position model family
   training/                       Shared training orchestration
   evaluation/                     Offline evaluation
   inference/                      Forge-side artifact loading
@@ -38,10 +35,9 @@ docs/                             Architecture and operational documentation
 
 ## Package boundaries
 
-- `src/recall/models/<family>/` contains one recall model family. Current families are `multi_target`, `xnet`, and `text_embedding`.
+- `src/recall/` owns recall models directly. Model families use clear file prefixes such as `multi_target_predictor`, `xnet`, and `text_embedder`.
 - `src/rank/models/<family>/` contains one ranking model family. Current families are `aifm_rank` and `aifm_rough_sort`.
 - `src/position_manage/models/<family>/` contains one position model family. Current families are `portfolio` and `hierarchical_rl`.
-- Do not place model implementation files directly under a business `models/` directory. Add a family directory when a new model family is introduced.
 - `api/models/` contains components reused by multiple business domains or required by a cross-project artifact contract.
 - `api/losses/`, `api/layers/`, and other `api/` packages are business-neutral and must not import business packages.
 - Shared training orchestration stays in `src/training/` and imports models through their owning package.

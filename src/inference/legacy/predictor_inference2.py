@@ -22,7 +22,7 @@ from config import Config
 # 将Config类添加到安全全局变量中
 torch.serialization.add_safe_globals([Config])
 
-from src.recall.models.multi_target.multi_target_predictor import MultiTargetPredictor
+from src.recall.multi_target_predictor import MultiTargetPredictor
 
 warnings.filterwarnings('ignore')
 
