@@ -27,9 +27,9 @@ import torch
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.recall.cauchy import CauchyActivation, SharedCauchyActivation, cauchy_phi
-from src.recall.xnet import DeepXNet, XNet
-from src.recall.xnet_baselines import MLP, SimpleKAN, b_spline_basis
+from src.recall.xnet.cauchy import CauchyActivation, SharedCauchyActivation, cauchy_phi
+from src.recall.xnet.xnet import DeepXNet, XNet
+from src.recall.xnet.xnet_baselines import MLP, SimpleKAN, b_spline_basis
 from utils.xnet_experiment import regression_metrics, set_seed, train_regression
 
 def test_cauchy_phi_matches_formula():

@@ -7,7 +7,7 @@ from typing import Any, Callable, Dict
 import torch.nn as nn
 
 from api.models import MLP
-from src.recall.xnet import XNet
+from src.recall.xnet.xnet import XNet
 
 ModelFactory = Callable[..., nn.Module]
 MODEL_REGISTRY: Dict[str, ModelFactory] = {

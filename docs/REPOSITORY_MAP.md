@@ -20,6 +20,8 @@
 
 Models are placed according to the business behavior they implement. Training code may compose models from more than one business package, but the model remains owned by its business package.
 
+Recall families currently use `src/recall/xnet/`, `src/recall/text_embedding/`, and `src/recall/word2vec/`. Shared recall orchestration and unrelated recall models remain directly under `src/recall/`.
+
 Training code follows the same ownership rule. Recall training lives under `src/recall/`, position-management training lives under `src/position_manage/`, and no top-level `src/training/` package is maintained.
 
 ## Data ownership

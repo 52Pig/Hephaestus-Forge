@@ -51,7 +51,7 @@ def test_public_attention_components_support_transformer_and_din_composition():
 
 
 def test_variable_depth_mlp_preserves_baseline_state_dict_layout():
-    from src.recall.xnet_baselines import MLP as XNetBaselineMLP
+    from src.recall.xnet.xnet_baselines import MLP as XNetBaselineMLP
 
     generic = MLP(4, [7, 5], out_dim=3, act="gelu")
     baseline = XNetBaselineMLP(4, [7, 5], out_dim=3, act="gelu")

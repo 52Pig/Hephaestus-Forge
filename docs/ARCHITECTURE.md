@@ -40,6 +40,7 @@ docs/                             Architecture and operational documentation
 ## Package boundaries
 
 - `src/recall/` owns recall models directly. Model families use clear file prefixes such as `multi_target_predictor`, `xnet`, and `text_embedder`.
+- Recall model families may use dedicated subdirectories under `src/recall/`. Current family directories are `xnet/`, `text_embedding/`, and `word2vec/`. Unrelated recall code remains directly under `src/recall/`.
 - `src/rank/` owns ranking models directly. Model families use clear file prefixes such as `AifmFavRankHstuBaseFixGRPO` and `aifm_rough_sort`.
 - `src/position_manage/` owns position models directly. Model families use clear file prefixes such as `portfolio_optimizer`, `sac_portfolio`, and `hierarchical_policy`.
 - `src/position_manage/environment/` contains the trading environment, account ledger, execution adapter, and reward calculators used by position-management training.
