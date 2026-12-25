@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent))
 
 from config import Config
-from src.data.data_loader import StockDataLoader
+from data.common.data_loader import StockDataLoader
 from src.training.joint_trainer import JointTrainer
 from utils.visualization1 import Visualizer
 from utils.logger import Logger

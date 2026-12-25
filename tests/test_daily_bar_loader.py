@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from src.data.daily_bar_loader import load_daily_bar_csv, write_quarantine_report
-from src.data.market_data_contract import MarketDataContractError
+from data.common.daily_bar_loader import load_daily_bar_csv, write_quarantine_report
+from data.common.market_data_contract import MarketDataContractError
 
 
 HEADER = "date,open,high,low,close,volume,amount,adj_factor\n"

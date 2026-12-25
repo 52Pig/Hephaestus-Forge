@@ -20,6 +20,17 @@
 
 Models are placed according to the business behavior they implement. Training code may compose models from more than one business package, but the model remains owned by its business package.
 
+## Data ownership
+
+| Path | Responsibility |
+| --- | --- |
+| `data/common/` | Shared data loaders, contracts, and compatibility adapters |
+| `data/recall/` | Recall-side source and dataset utilities |
+| `data/rank/` | Ranking-side source and dataset utilities |
+| `data/position_manage/` | Position-management data utilities |
+
+The data layer belongs at the repository root. `src/data/` must not be recreated.
+
 ## Runtime artifact rule
 
 Accepted datasets, checkpoints, exported models, logs, caches, and reports belong under local ignored output directories. Source code, configuration, contracts, and documentation are versioned.

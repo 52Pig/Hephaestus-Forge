@@ -21,7 +21,7 @@ root_dir = r"D:\tool\pycharm_workspace\Hephaestus-Forge"
 if root_dir not in sys.path:
     sys.path.insert(0, root_dir)
 
-from src.data.sources.kpl_sector.get_block_stocks import fetch_theme_list
+from data.recall.sources.kpl_sector.get_block_stocks import fetch_theme_list
 
 # API配置
 API_BASE = (

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.data.pit_metadata import load_pit_metadata_jsonl
+from data.common.pit_metadata import load_pit_metadata_jsonl
 
 
 def audit_tree(data_root: str | Path) -> dict[str, Any]:

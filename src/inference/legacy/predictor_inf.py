@@ -28,11 +28,11 @@ import pickle
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from config import Config
-from src.data.unified_data_loader import UnifiedDataLoader
+from data.common.unified_data_loader import UnifiedDataLoader
 from src.recall.multi_target_predictor import MultiTargetPredictor
 from utils.metrics import PredictionMetrics, TradingMetrics
 from utils.visualization import Visualizer
-from src.data.mmap_dataset import MMapStockDataset
+from data.common.mmap_dataset import MMapStockDataset
 
 class PredictorInference:
     """预测器推理类"""

@@ -374,7 +374,7 @@ class AccountLedger:
         source-traceable event type the normal replay entry point while
         retaining compatibility with persisted daily records.
         """
-        from src.data.corporate_actions import CorporateActionEvent
+        from data.common.corporate_actions import CorporateActionEvent
         if not isinstance(event, CorporateActionEvent):
             raise TypeError("event must be a CorporateActionEvent")
         return self.apply_account_event(event.to_account_event(

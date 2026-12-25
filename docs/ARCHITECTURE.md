@@ -22,10 +22,14 @@ src/
   recall/                         Recall models and composition
   rank/                           Ranking models and composition
   position_manage/                Position and portfolio models
+data/
+  common/                         Shared data loaders and data contracts
+  recall/                         Recall-side source and dataset utilities
+  rank/                           Ranking-side source and dataset utilities
+  position_manage/                Position-management data utilities
   training/                       Shared training orchestration
   evaluation/                     Offline evaluation
   inference/                      Forge-side artifact loading
-  data/                           Dataset loading adapters
   experiments/                    Isolated research entry points
 scripts/                          Operational and deployment scripts
 tests/                            Unit, integration, and contract tests
@@ -38,6 +42,8 @@ docs/                             Architecture and operational documentation
 - `src/recall/` owns recall models directly. Model families use clear file prefixes such as `multi_target_predictor`, `xnet`, and `text_embedder`.
 - `src/rank/` owns ranking models directly. Model families use clear file prefixes such as `AifmFavRankHstuBaseFixGRPO` and `aifm_rough_sort`.
 - `src/position_manage/` owns position models directly. Model families use clear file prefixes such as `portfolio_optimizer`, `sac_portfolio`, and `hierarchical_policy`.
+- `data/` is the repository data layer. Shared loaders belong in `data/common/`, and business-specific data utilities belong under `data/recall/`, `data/rank/`, or `data/position_manage/`.
+- `src/` contains business model and training code. Do not add a `src/data/` directory.
 - `api/models/` contains components reused by multiple business domains or required by a cross-project artifact contract.
 - `api/losses/`, `api/layers/`, and other `api/` packages are business-neutral and must not import business packages.
 - Shared training orchestration stays in `src/training/` and imports models through their owning package.

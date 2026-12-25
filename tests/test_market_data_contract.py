@@ -1,6 +1,6 @@
 import pytest
 
-from src.data.market_data_contract import (
+from data.common.market_data_contract import (
     MarketDataContractError, normalize_raw_bar, split_adjusted_volume,
 )
 

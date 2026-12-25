@@ -10,7 +10,7 @@ import json
 import numpy as np
 from typing import Dict, Optional, Tuple
 from pathlib import Path
-from src.data.data_loader import MemoryEfficientStockDataset
+from data.common.data_loader import MemoryEfficientStockDataset
 from config import DataConfig
 from torch.utils.data import DataLoader
 
@@ -24,6 +24,7 @@ class UnifiedDataLoader:
         self.feature_scalers = None
         self.sector_to_idx = None
         self.max_sectors_per_stock = 0
+        self.date_stats = None
 
     def create_datasets(self, max_samples: Optional[int] = None) -> Tuple[MemoryEfficientStockDataset,
     MemoryEfficientStockDataset,
@@ -37,7 +38,7 @@ class UnifiedDataLoader:
         print("=== 创建统一的数据集（确保标准化一致）===")
         # 先调试配置
         print("\n调试配置中的特征设置...")
-        from src.data.data_loader import debug_feature_config
+        from data.common.data_loader import debug_feature_config
         debug_feature_config(self.config)
 
         
@@ -48,13 +49,18 @@ class UnifiedDataLoader:
             config=self.config,
             mode='train',
             max_samples=max_samples,
-            use_disk_cache=True
+            use_disk_cache=False
         )
 
         # 保存训练集的标准化器和行业映射
         self.feature_scalers = train_dataset.feature_scalers
         self.sector_to_idx = train_dataset.sector_to_idx
+        # 保存横截面标准化的日期统计量
+        self.date_stats = train_dataset.date_stats
         self.max_sectors_per_stock = train_dataset.sectors.shape[1] if hasattr(train_dataset, 'sectors') else 12
+        #
+        # self.date_stats = getattr(train_dataset, 'date_stats', None)
+        print(f"训练集统计量已保存，日期数: {len(self.date_stats) if self.date_stats else 0}")
 
         print(f"训练集标准化器已保存")
         if self.feature_scalers:
@@ -67,9 +73,10 @@ class UnifiedDataLoader:
             config=self.config,
             mode='val',
             max_samples=max_samples // 5 if max_samples else None,
-            use_disk_cache=True,
+            use_disk_cache=False,
             feature_scalers=self.feature_scalers,
-            sector_to_idx=self.sector_to_idx
+            sector_to_idx=self.sector_to_idx,
+            date_stats=self.date_stats  # 传入训练集计算的统计量
         )
 
         # 创建测试集，使用训练集的标准化器和行业映射
@@ -79,22 +86,24 @@ class UnifiedDataLoader:
             config=self.config,
             mode='test',
             max_samples=max_samples // 5 if max_samples else None,
-            use_disk_cache=True,
+            use_disk_cache=False,
             feature_scalers=self.feature_scalers,
-            sector_to_idx=self.sector_to_idx
+            sector_to_idx=self.sector_to_idx,
+            date_stats=self.date_stats  # 传入训练集计算的统计量
         )
 
-        # 检查数据分布
-        self._check_data_distribution(train_dataset, val_dataset, test_dataset)
+        # 数据分布检查（由于流式数据无法直接获取全部targets，此处略过或可采样检查）
+        # self._check_data_distribution(train_dataset, val_dataset, test_dataset)
 
         return train_dataset, val_dataset, test_dataset
 
     def _check_data_distribution(self, train_dataset, val_dataset, test_dataset):
-        """检查数据分布"""
+        """流式数据集无法直接获取全量目标值，跳过检查"""
         print("\n=== 数据分布检查 ===")
 
+
         target_names = ['next_1d_buy_timing', 'next_2d_7d_log_return', 'next_2d_rank_score', 'next_2d_sector_strength', 'next_2d_log_return_over_sectors',
-        'next_2d_market_positive_log_return', 'next_2d_7d_max_drawdown']
+        'next_2d_market_positive_log_return', 'next_2d_7d_max_drawdown', 'has_limit_in_next_3d']
 
         for i, name in enumerate(target_names):
             if i < train_dataset.targets.shape[1]:

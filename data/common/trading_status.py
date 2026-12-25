@@ -15,7 +15,7 @@ from pathlib import Path
 import re
 from typing import Any, Mapping
 
-from src.data.corporate_actions import HASH_RE
+from data.common.corporate_actions import HASH_RE
 
 
 @dataclass(frozen=True)

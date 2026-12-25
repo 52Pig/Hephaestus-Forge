@@ -10,7 +10,7 @@ import json
 import numpy as np
 from typing import Dict, Optional, Tuple
 from pathlib import Path
-from src.data.data_loader import MemoryEfficientStockDataset
+from data.common.data_loader import MemoryEfficientStockDataset
 from config import DataConfig
 from torch.utils.data import DataLoader
 
@@ -37,7 +37,7 @@ class UnifiedDataLoader:
         print("=== 创建统一的数据集（确保标准化一致）===")
         # 先调试配置
         print("\n调试配置中的特征设置...")
-        from src.data.data_loader import debug_feature_config
+        from data.common.data_loader import debug_feature_config
         debug_feature_config(self.config)
 
         
