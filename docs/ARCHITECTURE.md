@@ -26,7 +26,7 @@ src/
     evaluation/                   Position and portfolio evaluation metrics
 data/
   common/                         Shared data loaders and data contracts
-  recall/                         Recall-side source and dataset utilities
+  recall/                         Recall dataset contracts and accepted-data loaders
   rank/                           Ranking-side source and dataset utilities
   position_manage/                Position-management data utilities
   evaluation/                     Offline evaluation
@@ -50,7 +50,8 @@ docs/                             Architecture and operational documentation
 - `src/position_manage/environment/` contains the trading environment, account ledger, execution adapter, and reward calculators used by position-management training.
 - `src/position_manage/evaluation/` contains evaluation of position-management daily ledger records and Stage 1A risk gates.
 - Experimental code is not part of the active source tree. New research should be introduced as an explicit, reviewed business module when it becomes part of the implementation plan.
-- `data/` is the repository data layer. Shared loaders belong in `data/common/`, and business-specific data utilities belong under `data/recall/`, `data/rank/`, or `data/position_manage/`.
+- `data/` is the repository data layer. Shared loaders belong in `data/common/`, and accepted business datasets or contracts belong under `data/recall/`, `data/rank/`, or `data/position_manage/`.
+- Raw-data parsing, scraping, feature generation, and embedding generation belong to `quant_etl` and must not be added under `data/recall/`.
 - `src/` contains business model and training code. Do not add a `src/data/` directory.
 - `api/models/` contains components reused by multiple business domains or required by a cross-project artifact contract.
 - `api/losses/`, `api/layers/`, and other `api/` packages are business-neutral and must not import business packages.

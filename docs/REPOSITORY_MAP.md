@@ -29,11 +29,11 @@ Training code follows the same ownership rule. Recall training lives under `src/
 | Path | Responsibility |
 | --- | --- |
 | `data/common/` | Shared data loaders, contracts, and compatibility adapters |
-| `data/recall/` | Recall-side source and dataset utilities |
+| `data/recall/` | Recall dataset contracts and accepted-data loaders |
 | `data/rank/` | Ranking-side source and dataset utilities |
 | `data/position_manage/` | Position-management data utilities |
 
-The data layer belongs at the repository root. `src/data/` must not be recreated.
+The data layer belongs at the repository root. `src/data/` must not be recreated. Raw-data parsing and corpus generation remain owned by `quant_etl`, so Forge does not keep a `data/recall/sources/` directory.
 
 Position-management simulation and evaluation live under `src/position_manage/environment/` and `src/position_manage/evaluation/`. They evaluate portfolio decisions and execution records. They do not produce Atropos backtest reports.
 
