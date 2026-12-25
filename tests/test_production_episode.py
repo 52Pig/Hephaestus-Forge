@@ -12,7 +12,7 @@ from src.inference.hierarchical_bundle import (
     load_hierarchical_bundle,
     verify_hierarchical_bundle,
 )
-from src.recall.models.hierarchical_policy import HierarchicalPolicy
+from src.position_manage.models.hierarchical_policy import HierarchicalPolicy
 from src.training.daily_record_store import DailyRecordStore
 from src.training.production_episode import PolicyTrace, ProductionEpisode, build_daily_record
 

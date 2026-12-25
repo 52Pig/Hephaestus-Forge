@@ -14,7 +14,7 @@ import pickle
 
 from config import Config
 from src.recall.models.multi_target_predictor import MultiTargetPredictor
-from src.recall.models.portfolio_optimizer import PPOPortfolioOptimizer
+from src.position_manage.models.portfolio_optimizer import PPOPortfolioOptimizer
 
 
 class ModelManager:
