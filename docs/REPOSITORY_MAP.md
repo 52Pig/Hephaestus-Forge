@@ -13,8 +13,8 @@
 | Path | Responsibility |
 | --- | --- |
 | `src/recall/` | Recall model implementations |
-| `src/rank/models/<family>/` | Ranking model family implementations |
-| `src/position_manage/models/<family>/` | Position, portfolio, and policy family implementations |
+| `src/rank/` | Ranking model implementations |
+| `src/position_manage/` | Position, portfolio, and policy implementations |
 | `api/models/` | Cross-business model components |
 | `api/losses/` | Cross-business losses and objectives |
 

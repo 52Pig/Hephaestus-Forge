@@ -13,7 +13,7 @@ from typing import Any, Dict, Optional
 import torch
 from torch import nn
 
-from src.position_manage.models.hierarchical_rl.centralized_critic import HighActionSetCritic, LowFactorCritic
+from src.position_manage.centralized_critic import HighActionSetCritic, LowFactorCritic
 
 
 def _finite(name: str, value: torch.Tensor) -> None:

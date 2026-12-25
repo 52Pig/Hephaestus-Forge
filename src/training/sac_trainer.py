@@ -12,7 +12,7 @@ from collections import deque
 import random
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from src.position_manage.models.portfolio.sac_portfolio import SACPortfolio
+from src.position_manage.sac_portfolio import SACPortfolio
 from src.environment.trading_env import TradingEnv, DataLoaderForEnv
 from utils.replay_buffer import ReplayBuffer  # 需实现一个高效的回放缓冲区
 

@@ -16,7 +16,7 @@ import numpy as np
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.recall.multi_target_predictor import MultiTargetPredictor
-from src.position_manage.models.portfolio.portfolio_optimizer import PPOPortfolioOptimizer
+from src.position_manage.portfolio_optimizer import PPOPortfolioOptimizer
 from src.training.ppo_trainer import PPOTrainer
 
 class PortfolioTrainer:

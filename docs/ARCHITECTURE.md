@@ -36,8 +36,8 @@ docs/                             Architecture and operational documentation
 ## Package boundaries
 
 - `src/recall/` owns recall models directly. Model families use clear file prefixes such as `multi_target_predictor`, `xnet`, and `text_embedder`.
-- `src/rank/models/<family>/` contains one ranking model family. Current families are `aifm_rank` and `aifm_rough_sort`.
-- `src/position_manage/models/<family>/` contains one position model family. Current families are `portfolio` and `hierarchical_rl`.
+- `src/rank/` owns ranking models directly. Model families use clear file prefixes such as `AifmFavRankHstuBaseFixGRPO` and `aifm_rough_sort`.
+- `src/position_manage/` owns position models directly. Model families use clear file prefixes such as `portfolio_optimizer`, `sac_portfolio`, and `hierarchical_policy`.
 - `api/models/` contains components reused by multiple business domains or required by a cross-project artifact contract.
 - `api/losses/`, `api/layers/`, and other `api/` packages are business-neutral and must not import business packages.
 - Shared training orchestration stays in `src/training/` and imports models through their owning package.

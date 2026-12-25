@@ -26,7 +26,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from src.environment.rl_execution_adapter import ExecutionConfig, Instrument, RLExecutionAdapter
-from src.position_manage.models.hierarchical_rl.hierarchical_policy import HierarchicalPolicy
+from src.position_manage.hierarchical_policy import HierarchicalPolicy
 
 
 @dataclass
