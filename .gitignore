@@ -54,6 +54,9 @@ data/**/log*.txt
 data/dabanke/*.json
 data/dabanke/*.html
 data/market_metadata/*.jsonl.gz
+data/**/dabanke/*.json
+data/**/dabanke/*.html
+data/**/market_metadata/*.jsonl.gz
 evaluate_mark.txt
 inference/backtest_results/
 *.html
