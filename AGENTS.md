@@ -45,7 +45,7 @@ Do not create `src/models/`, `src/data/`, `src/training/`, `src/experiments/`, o
 - Ranking code is under `src/rank/`.
 - Position-management models, environments, and evaluation code are under `src/position_manage/`.
 - Shared accepted-data loaders and contracts are directly under `data/`.
-- The supported Word2Vec recall training command is `scripts/recall/train_word2vec.py`. Do not restore the removed legacy training scripts, ETL scripts, or Atropos inference entrypoints. New training entrypoints must consume a published dataset contract and document their business domain, configuration, output paths, and validation procedure.
+- There is currently no unified, supported model-training command. Do not restore the removed legacy training scripts, ETL scripts, or Atropos inference entrypoints. A new training entrypoint must consume the accepted-data contract and document its business domain, configuration, output paths, and validation procedure.
 - Runtime output is separated by business domain and ignored by Git.
 
 ## Local output layout

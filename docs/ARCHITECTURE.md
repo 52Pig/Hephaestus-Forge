@@ -49,7 +49,7 @@ The shared accepted-data loaders and contracts live directly under `data/`. Add 
 
 ### `scripts/`
 
-`scripts/position_manage/` contains position-management audit and report tools. Recall training entrypoints belong under `scripts/recall/`, with model implementations under the matching `src/recall/<model-family>/` directory.
+`scripts/position_manage/` contains position-management audit and report tools. The repository currently has no unified model-training command.
 
 脚本不得承担 quant_etl 的数据加工，也不得承担 Atropos 的线上推理和回测。
 

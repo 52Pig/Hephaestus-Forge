@@ -50,7 +50,7 @@ validation_report
 
 Before release, validate the checkpoint, exported model structure, artifact checksums, and output consistency on fixed fixtures. Atropos consumes Engine artifacts and the release manifest. Training checkpoints are not production inference inputs.
 
-The Word2Vec recall entrypoint is `scripts/recall/train_word2vec.py`. It validates the published manifest, records data lineage and configuration in `output/recall/word2vec/release_manifest.json`, writes outputs under the recall path, and has focused loader tests. New entrypoints must follow the same contract.
+The repository currently has no unified model-training command. A new entrypoint must validate the accepted dataset manifest, record data lineage and configuration, write outputs under its business-specific `output/` path, and provide a validation command.
 
 ## Inference boundary
 
