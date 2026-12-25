@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from data.common.corporate_actions import audit_suspect_csv
+from data.corporate_actions import audit_suspect_csv
 
 
 def main() -> int:

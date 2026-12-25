@@ -11,7 +11,7 @@ from torch.distributions import Normal, Categorical, Beta
 from typing import Dict, List, Tuple, Optional, Any
 import numpy as np
 
-from config import ModelConfig, PPOConfig
+from utils.config import ModelConfig, PPOConfig
 
 
 class ActorNetwork(nn.Module):

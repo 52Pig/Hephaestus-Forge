@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from data.common.pit_metadata import (
+from data.pit_metadata import (
     load_pit_metadata_jsonl,
     normalize_symbol,
     parse_st_name,

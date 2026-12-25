@@ -20,7 +20,7 @@
 LBFGS + 渐进加密网格 (G = 3,5,10,20,50)。若要严格复现 KAN 侧的数字，
 应装 pykan 后用 scripts/ 里的 --kan-impl pykan 选项（若可用）。
 
-这一点在 docs/experiments/XNET_RESEARCH.md 的"复现边界"一节同样有记录，避免误读实验结论。
+这一点在 the module implementation notes 的"复现边界"一节同样有记录，避免误读实验结论。
 """
 from typing import Sequence
 

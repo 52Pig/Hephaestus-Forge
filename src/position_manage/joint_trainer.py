@@ -15,11 +15,11 @@ import wandb
 import json
 from datetime import datetime
 import torch.nn.functional as F
-from config import Config
+from utils.config import Config
 from src.recall.multi_target_predictor import MultiTargetPredictor
 from src.position_manage.portfolio_optimizer import PPOPortfolioOptimizer
 from src.position_manage.ppo_trainer import PPOTrainer  # 导入PPO训练器
-from data.common.data_loader import StockDataLoader
+from data.data_loader import StockDataLoader
 from utils.logger import Logger
 from utils.metrics import TradingMetrics
 

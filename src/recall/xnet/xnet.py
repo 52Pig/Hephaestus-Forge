@@ -14,7 +14,7 @@ Shallow XNet —— 论文主体架构（全新文件，不修改任何已有代
 即达到误差 ε 所需神经元数 N = O(ε^{-1/r})，r 可任意大（论文 Table 2）。
 对比: ReLU MLP 为 O(N^{-1/d})（维数灾难），KAN 为 O(N^{-k})（k 为样条阶数，固定）。
 
-实现要点（论文未给出的工程决策，见 docs/experiments/XNET_RESEARCH.md "实现决策"）：
+实现要点（论文未给出的工程决策，见 the module implementation notes "实现决策"）：
 - Linear 层不带 bias，平移自由度由 CauchyActivation 的可训练 μ 承担。
   若两者同时保留则 b_i 与 μ_i 是同一个自由度，属冗余参数化，会拖慢收敛。
 - 输入建议先标准化到 ~[-1, 1]，与 μ ~ U(-1, 1) 的初始铺设区间对齐。
@@ -48,7 +48,7 @@ class XNet(nn.Module):
         out_bias: 输出层是否带 bias（拟合非零均值目标时建议 True）
         mu_range: 基函数中心 μ 的初始铺设区间。默认 (-1, 1) 对应标准化输入；
                   输入未标准化时应传入实际数据范围，否则大量基函数落在
-                  无数据区域（见 docs/experiments/XNET_RESEARCH.md 实现决策第 5 条）
+                  无数据区域（见 the module implementation notes 实现决策第 5 条）
     """
 
     def __init__(

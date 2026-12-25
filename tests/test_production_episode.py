@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import torch
 
-from src.inference.hierarchical_bundle import (
+from api.exporters.hierarchical_bundle import (
     BundleError,
     export_hierarchical_bundle,
     load_hierarchical_bundle,

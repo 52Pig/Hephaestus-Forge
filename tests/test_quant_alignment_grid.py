@@ -1,6 +1,6 @@
 import json
 
-from scripts.audit_stage0_dataset import audit_quant_alignment_grid
+from scripts.validation.audit_stage0_dataset import audit_quant_alignment_grid
 
 
 def _record(code, volume, amount):

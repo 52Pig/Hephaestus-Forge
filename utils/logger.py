@@ -15,7 +15,7 @@ import numpy as np
 class Logger:
     """统一的日志记录器"""
 
-    def __init__(self, log_dir: str = "./output/training/logs", use_wandb: bool = False,
+    def __init__(self, log_dir: str = "./output/architecture/logs", use_wandb: bool = False,
                  project_name: str = "a_stock_drl_trading"):
         """
         初始化日志记录器

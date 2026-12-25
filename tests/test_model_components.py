@@ -230,7 +230,7 @@ def test_multitask_objective_supports_single_sample_and_zero_weight_masks():
 
 
 def test_multi_target_predictor_uses_shared_objectives_for_pointwise_and_listwise_tasks():
-    from config import ModelConfig
+    from utils.config import ModelConfig
     from src.recall.multi_target_predictor import MultiTargetPredictor
 
     config = ModelConfig()

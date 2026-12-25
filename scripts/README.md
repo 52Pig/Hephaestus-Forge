@@ -1,11 +1,11 @@
 # Script Entrypoints
 
-Shell wrappers are the supported command-line entrypoints. Run them from any working directory.
+Validation and position-management audit commands live under `scripts/validation/` and `scripts/position_manage/`.
 
 ```bash
-./scripts/position_manage/train.sh
-./scripts/position_manage/evaluate.sh
-./scripts/inference/run.sh
+python scripts/validation/audit_stage0_dataset.py --help
+python scripts/validation/validate_rl_daily_record.py
+python scripts/position_manage/build_stage1a_report.py --help
 ```
 
-The wrappers change to the repository root and forward all arguments to the corresponding Python entrypoint. Business logic remains under `src/`.
+The repository currently has no supported model-training command. A training entrypoint can be added when it consumes an accepted dataset contract and records its input manifest, configuration, output artifacts, and validation results. Raw data processing remains in `quant_etl`. Production inference and backtest reporting remain in `Atropos`.

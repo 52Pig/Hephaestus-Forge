@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from src.position_manage.environment.rl_ledger import AccountLedger, LedgerFill, OrderFeeAccumulator
-from scripts.compare_rl_replays import compare_replays
+from scripts.position_manage.compare_rl_replays import compare_replays
 
 
 def _row(decision_id, trade_date, cash_before, cash_after, qty, sellable,

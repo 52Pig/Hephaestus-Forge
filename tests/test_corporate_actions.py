@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-from data.common.corporate_actions import CorporateActionEvent, audit_suspect_csv, load_events
-from data.common.trading_status import TradingStatus, load_status_snapshot
+from data.corporate_actions import CorporateActionEvent, audit_suspect_csv, load_events
+from data.trading_status import TradingStatus, load_status_snapshot
 from src.position_manage.environment.rl_ledger import AccountLedger, LedgerFill
 
 
