@@ -1,6 +1,6 @@
 import pytest
 
-from src.evaluation.baseline_metrics import check_stage1a_gates, summarize_daily_records
+from src.position_manage.evaluation.baseline_metrics import check_stage1a_gates, summarize_daily_records
 from scripts.build_stage1a_report import fill_key, incomplete_report, read_capacity
 
 
@@ -40,7 +40,7 @@ def test_missing_fill_evidence_fails_gate():
 
 
 def test_paired_bootstrap_is_reproducible():
-    from src.evaluation.baseline_metrics import paired_moving_block_bootstrap
+    from src.position_manage.evaluation.baseline_metrics import paired_moving_block_bootstrap
 
     a = [.001, -.002, .003, .001] * 5
     b = [0.0, -.001, .001, 0.0] * 5

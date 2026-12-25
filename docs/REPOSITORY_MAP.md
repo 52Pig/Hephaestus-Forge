@@ -31,6 +31,8 @@ Models are placed according to the business behavior they implement. Training co
 
 The data layer belongs at the repository root. `src/data/` must not be recreated.
 
+Position-management simulation and evaluation live under `src/position_manage/environment/` and `src/position_manage/evaluation/`. They evaluate portfolio decisions and execution records. They do not produce Atropos backtest reports.
+
 ## Runtime artifact rule
 
 Accepted datasets, checkpoints, exported models, logs, caches, and reports belong under local ignored output directories. Source code, configuration, contracts, and documentation are versioned.

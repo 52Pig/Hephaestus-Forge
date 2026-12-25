@@ -22,6 +22,8 @@ src/
   recall/                         Recall models and composition
   rank/                           Ranking models and composition
   position_manage/                Position and portfolio models
+    environment/                  Trading environment, ledger, execution, and rewards
+    evaluation/                   Position and portfolio evaluation metrics
 data/
   common/                         Shared data loaders and data contracts
   recall/                         Recall-side source and dataset utilities
@@ -42,6 +44,8 @@ docs/                             Architecture and operational documentation
 - `src/recall/` owns recall models directly. Model families use clear file prefixes such as `multi_target_predictor`, `xnet`, and `text_embedder`.
 - `src/rank/` owns ranking models directly. Model families use clear file prefixes such as `AifmFavRankHstuBaseFixGRPO` and `aifm_rough_sort`.
 - `src/position_manage/` owns position models directly. Model families use clear file prefixes such as `portfolio_optimizer`, `sac_portfolio`, and `hierarchical_policy`.
+- `src/position_manage/environment/` contains the trading environment, account ledger, execution adapter, and reward calculators used by position-management research.
+- `src/position_manage/evaluation/` contains evaluation of position-management daily ledger records and Stage 1A risk gates.
 - `data/` is the repository data layer. Shared loaders belong in `data/common/`, and business-specific data utilities belong under `data/recall/`, `data/rank/`, or `data/position_manage/`.
 - `src/` contains business model and training code. Do not add a `src/data/` directory.
 - `api/models/` contains components reused by multiple business domains or required by a cross-project artifact contract.
