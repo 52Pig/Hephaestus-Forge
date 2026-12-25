@@ -9,5 +9,6 @@ negative_samples: 5
 epochs: 10
 batch_size: 2048
 learning_rate: 0.003
+checkpoint_steps: 1000
 seed: 20251225
 device: cpu

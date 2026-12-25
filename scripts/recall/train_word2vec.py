@@ -26,6 +26,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=2048)
     parser.add_argument("--learning-rate", type=float, default=0.003)
+    parser.add_argument("--checkpoint-steps", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=20251225)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--allow-unaccepted", action="store_true", help="Allow a manifest without acceptance_status=accepted")
@@ -60,12 +61,14 @@ def main() -> None:
         model, history = train_word2vec(corpus, vocabulary, pairs, dimensions=args.dimensions, epochs=args.epochs,
                                         batch_size=args.batch_size, negative_samples=args.negative_samples,
                                         learning_rate=args.learning_rate, window=args.window, seed=args.seed, device=args.device,
-                                        on_epoch_end=lambda metrics: logger.info("epoch=%d loss=%.8f", int(metrics["epoch"]), metrics["loss"]))
+                                        checkpoint_dir=args.output_dir / "checkpoints", checkpoint_steps=args.checkpoint_steps,
+                                        on_epoch_end=lambda metrics: logger.info("epoch=%d loss=%.8f", int(metrics["epoch"]), metrics["loss"]),
+                                        on_checkpoint=lambda step: logger.info("checkpoint saved global_step=%d", step))
         export_artifacts(args.output_dir, model, vocabulary, corpus, pairs, history, dimensions=args.dimensions,
                          window=args.window, min_count=args.min_count, negative_samples=args.negative_samples,
                          seed=args.seed, dataset_manifest=manifest_path,
                          dataset_acceptance_status=str(manifest.get("acceptance_status", "missing")),
-                         acceptance_override=args.allow_unaccepted)
+                         acceptance_override=args.allow_unaccepted, checkpoint_steps=args.checkpoint_steps)
         validation = validate_artifacts(args.output_dir)
         logger.info("validation passed vocabulary=%d dimensions=%d", validation["vocabulary_size"], validation["dimensions"])
     except Exception:

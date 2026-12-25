@@ -92,7 +92,9 @@ class SkipGramNegativeSampling(nn.Module):
 def train_word2vec(corpus: Corpus, vocabulary: Sequence[str], pairs: np.ndarray, *, dimensions: int,
                    epochs: int, batch_size: int, negative_samples: int, learning_rate: float,
                    window: int, seed: int, device: str,
-                   on_epoch_end: Callable[[dict[str, float]], None] | None = None) -> tuple[SkipGramNegativeSampling, list[dict[str, float]]]:
+                   checkpoint_dir: Path | None = None, checkpoint_steps: int = 1000,
+                   on_epoch_end: Callable[[dict[str, float]], None] | None = None,
+                   on_checkpoint: Callable[[int], None] | None = None) -> tuple[SkipGramNegativeSampling, list[dict[str, float]]]:
     del corpus, window
     random.seed(seed)
     np.random.seed(seed)
@@ -104,6 +106,7 @@ def train_word2vec(corpus: Corpus, vocabulary: Sequence[str], pairs: np.ndarray,
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     generator = torch.Generator(device=selected_device).manual_seed(seed)
     history: list[dict[str, float]] = []
+    global_step = 0
     for epoch in range(1, epochs + 1):
         order = np.random.permutation(len(pairs))
         total_loss = 0.0
@@ -119,7 +122,16 @@ def train_word2vec(corpus: Corpus, vocabulary: Sequence[str], pairs: np.ndarray,
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
             optimizer.step()
+            global_step += 1
             total_loss += float(loss.detach()) * len(centers)
+            if checkpoint_dir is not None and checkpoint_steps > 0 and global_step % checkpoint_steps == 0:
+                checkpoint_dir.mkdir(parents=True, exist_ok=True)
+                torch.save({"state_dict": model.state_dict(), "optimizer_state_dict": optimizer.state_dict(),
+                            "vocabulary": list(vocabulary), "epoch": epoch, "global_step": global_step,
+                            "loss": float(loss.detach()), "seed": seed},
+                           checkpoint_dir / f"checkpoint_step_{global_step:08d}.pt")
+                if on_checkpoint is not None:
+                    on_checkpoint(global_step)
         epoch_metrics = {"epoch": float(epoch), "loss": total_loss / len(pairs)}
         if not np.isfinite(epoch_metrics["loss"]):
             raise FloatingPointError(f"Non-finite training loss at epoch {epoch}")
@@ -132,7 +144,7 @@ def train_word2vec(corpus: Corpus, vocabulary: Sequence[str], pairs: np.ndarray,
 def export_artifacts(output_dir: Path, model: SkipGramNegativeSampling, vocabulary: Sequence[str], corpus: Corpus,
                      pairs: np.ndarray, history: list[dict[str, float]], *, dimensions: int, window: int,
                      min_count: int, negative_samples: int, seed: int, dataset_manifest: Path,
-                     dataset_acceptance_status: str, acceptance_override: bool) -> None:
+                     dataset_acceptance_status: str, acceptance_override: bool, checkpoint_steps: int) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     vectors = model.input_embeddings.weight.detach().cpu().numpy().astype(np.float32)
     normalized = vectors / np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-12)
@@ -149,6 +161,7 @@ def export_artifacts(output_dir: Path, model: SkipGramNegativeSampling, vocabula
                 "sentence_count": corpus.sentence_count, "token_count": corpus.token_count, "pair_count": int(len(pairs)),
                 "vocabulary_size": len(vocabulary), "dimensions": dimensions, "window": window, "min_count": min_count,
                 "negative_samples": negative_samples, "seed": seed, "history": history, "vector_file": "stock_vectors.tsv",
+                "checkpoint_steps": checkpoint_steps,
                 "vector_format": "first line is <vocabulary_size>\\t<dimensions>, then stock\\tspace-separated normalized vector"}
     (output_dir / "release_manifest.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
 

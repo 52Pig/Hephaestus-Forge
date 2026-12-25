@@ -36,6 +36,7 @@ All runtime artifacts stay under `output/recall/word2vec/` and are ignored by Gi
 | `stock_vectors.npy` | Row-major normalized vectors. Use `vocabulary.json` for row keys. |
 | `vocabulary.json` | Row order for the NumPy matrix. |
 | `checkpoint.pt` | Forge training checkpoint. |
+| `checkpoints/checkpoint_step_*.pt` | Periodic recovery checkpoints containing model, optimizer, epoch and global step. The default interval is 1,000 training steps. |
 | `release_manifest.json` | Dataset fingerprint, parameters, training history and artifact format. |
 | `training.log` | Timestamped startup, per-epoch loss, validation and failure traceback log. |
 
