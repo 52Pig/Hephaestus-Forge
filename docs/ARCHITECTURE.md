@@ -32,7 +32,6 @@ data/
   training/                       Shared training orchestration
   evaluation/                     Offline evaluation
   inference/                      Forge-side artifact loading
-  experiments/                    Isolated research entry points
 scripts/                          Operational and deployment scripts
 tests/                            Unit, integration, and contract tests
 utils/                            Shared utility code
@@ -44,8 +43,9 @@ docs/                             Architecture and operational documentation
 - `src/recall/` owns recall models directly. Model families use clear file prefixes such as `multi_target_predictor`, `xnet`, and `text_embedder`.
 - `src/rank/` owns ranking models directly. Model families use clear file prefixes such as `AifmFavRankHstuBaseFixGRPO` and `aifm_rough_sort`.
 - `src/position_manage/` owns position models directly. Model families use clear file prefixes such as `portfolio_optimizer`, `sac_portfolio`, and `hierarchical_policy`.
-- `src/position_manage/environment/` contains the trading environment, account ledger, execution adapter, and reward calculators used by position-management research.
+- `src/position_manage/environment/` contains the trading environment, account ledger, execution adapter, and reward calculators used by position-management training.
 - `src/position_manage/evaluation/` contains evaluation of position-management daily ledger records and Stage 1A risk gates.
+- Experimental code is not part of the active source tree. New research should be introduced as an explicit, reviewed business module when it becomes part of the implementation plan.
 - `data/` is the repository data layer. Shared loaders belong in `data/common/`, and business-specific data utilities belong under `data/recall/`, `data/rank/`, or `data/position_manage/`.
 - `src/` contains business model and training code. Do not add a `src/data/` directory.
 - `api/models/` contains components reused by multiple business domains or required by a cross-project artifact contract.
