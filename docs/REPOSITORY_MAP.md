@@ -37,7 +37,7 @@ The data layer belongs at the repository root. `src/data/` must not be recreated
 
 Position-management simulation and evaluation live under `src/position_manage/environment/` and `src/position_manage/evaluation/`. They evaluate portfolio decisions and execution records. They do not produce Atropos backtest reports.
 
-Operational scripts are grouped under `scripts/audit/`, `scripts/inference/`, and `scripts/position_manage/`. ETL, scraping, deployment of Atropos, backtest, and historical experiment scripts are not kept in Forge.
+Operational scripts are grouped under `scripts/validation/`, `scripts/inference/`, and `scripts/position_manage/`. Bash wrappers in those directories are the supported command-line entrypoints. ETL, scraping, deployment of Atropos, backtest, and historical experiment scripts are not kept in Forge.
 
 ## Runtime artifact rule
 

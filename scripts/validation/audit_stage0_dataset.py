@@ -4,8 +4,8 @@ The output is a coverage inventory, not a pass/fail approval of point-in-time
 validity, corporate-action accounting, or execution quality.
 
 Usage:
-  python scripts/audit/audit_stage0_dataset.py
-  python scripts/audit/audit_stage0_dataset.py --data-root D:\\tool\\dataset --json-out outputs/stage0_inventory.json
+  python scripts/validation/audit_stage0_dataset.py
+  python scripts/validation/audit_stage0_dataset.py --data-root D:\\tool\\dataset --json-out outputs/stage0_inventory.json
 """
 from __future__ import annotations
 
