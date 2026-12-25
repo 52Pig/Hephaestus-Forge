@@ -1,7 +1,7 @@
 import pytest
 
 from src.position_manage.evaluation.baseline_metrics import check_stage1a_gates, summarize_daily_records
-from scripts.build_stage1a_report import fill_key, incomplete_report, read_capacity
+from scripts.position_manage.build_stage1a_report import fill_key, incomplete_report, read_capacity
 
 
 def _row(day, nav, active=.1, filled=.05):

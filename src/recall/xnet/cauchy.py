@@ -20,7 +20,7 @@ Cauchy 激活函数 —— XNet 的核心组件（全新文件，不修改任何
    逐神经元自适应（论文 4.1.4 抗噪实验的机理）；
 3. 对 d^2 闭式可导（附录 A.4），可配合二阶 / 自适应优化方法。
 
-实现说明（论文未给出、由本实现自行确定的部分，已在 docs/experiments/XNET_RESEARCH.md 记录）：
+实现说明（论文未给出、由本实现自行确定的部分，已在 the module implementation notes 记录）：
 - 分母加 eps 下界，防止 d 被优化到 0 时除零；
 - 初始化策略见 CauchyActivation 的 docstring。
 """

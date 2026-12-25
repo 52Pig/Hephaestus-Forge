@@ -1,6 +1,6 @@
 import csv
 
-from scripts.audit_stage0_dataset import audit_bar_row_quality
+from scripts.validation.audit_stage0_dataset import audit_bar_row_quality
 
 
 def _write_bars(path, rows):

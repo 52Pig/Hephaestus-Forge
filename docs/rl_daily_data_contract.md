@@ -96,7 +96,7 @@ All timestamps must include an explicit timezone. The high- and low-level featur
 
 ## Schema and sample fields
 
-Semantic ledger checks are available with `python scripts/validate_rl_daily_record.py [record.json]`. The script checks high-level masks/pools/exits and joint log-probability, low-level gate and transformed-Beta log-probability, feasible weights and cash constraints, order lifecycle quantities, target-gap classification, account events, cash/share ledgers, NAV, and rewards. It uses the Python standard library for semantic checks and runs Draft 2020-12 JSON Schema validation when `jsonschema` is installed.
+Semantic ledger checks are available with `python scripts/validation/validate_rl_daily_record.py [record.json]`. The script checks high-level masks/pools/exits and joint log-probability, low-level gate and transformed-Beta log-probability, feasible weights and cash constraints, order lifecycle quantities, target-gap classification, account events, cash/share ledgers, NAV, and rewards. It uses the Python standard library for semantic checks and runs Draft 2020-12 JSON Schema validation when `jsonschema` is installed.
 
 ## Version 2.6.0 additions
 

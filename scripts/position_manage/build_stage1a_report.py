@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
 
 from src.position_manage.evaluation.baseline_metrics import (check_stage1a_gates, paired_moving_block_bootstrap,
                                          summarize_daily_records)
-from scripts.validate_rl_daily_record import SCHEMA_PATH, validate
+from src.position_manage.daily_record_validation import SCHEMA_PATH, validate
 
 
 REQUIRED_SCENARIOS = {"base", "cost_stress", "capacity_stress", "combined_severe"}

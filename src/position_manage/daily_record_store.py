@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping
 
-from scripts.validate_rl_daily_record import validate
+from src.position_manage.daily_record_validation import validate
 
 
 class DailyRecordStore:

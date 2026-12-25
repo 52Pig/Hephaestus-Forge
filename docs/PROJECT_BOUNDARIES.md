@@ -1,30 +1,16 @@
-# 跨项目职责边界
+# Project Boundaries
 
-Hephaestus-Forge 是模型训练和部署产物项目。股票关联关系与 Word2Vec 的完整链路由 `quant_etl`、Hephaestus-Forge 和 Atropos 协作完成。后续开发必须遵守下面的边界。
+## Project ownership
 
-| 项目 | 负责内容 | 输入 | 输出 |
-| --- | --- | --- | --- |
-| `quant_etl` | PIT 数据处理、成员审计、事件篮子和训练数据视图 | PIT 行情、题材成员、交易日历 | 数据集、manifest、审计报告 |
-| `Hephaestus-Forge` | 数据加载、模型训练和部署格式导出 | `quant_etl` 数据集和 manifest | checkpoint、ONNX、TensorRT Engine、训练报告 |
-| `Atropos` | Engine 推理、候选生成和回测报告 | Engine、推理输入、PIT 回测行情 | 推理结果、候选结果、回测报告 |
+| Project | Owns | Does not own |
+| --- | --- | --- |
+| `quant_etl` | Raw PIT parsing, minute-level aggregation, sector processing, corpus generation, dataset validation and acceptance | Model training and model export |
+| `Hephaestus-Forge` | Accepted dataset loading, model training, training validation, checkpointing, ONNX export and TensorRT Engine export | Raw ETL, production inference, candidate generation and backtest reports |
+| `Atropos` | Engine loading, production inference, candidate generation and backtest reports | Model training and raw data processing |
 
-## Forge 负责的内容
+## Dataset acceptance contract
 
-- 读取 `quant_etl` 已发布且通过验收的数据集，不从原始行情重新拼接事件篮子。
-- 负责训练数据切分、词表构建、Word2Vec 训练、训练验证、checkpoint 保存和模型版本管理。
-- 负责将已验收模型导出为 ONNX 和 TensorRT Engine，并验证导出前后输出的一致性。
-- 在 checkpoint、ONNX、Engine 和训练报告中记录数据集 fingerprint、源 fingerprint、代码版本、配置版本、随机种子、词表版本和导出校验结果。
-
-## Forge 不负责的内容
-
-- 不负责原始行情采集、题材成员历史修复、PIT 成员审计或事件篮子生成。
-- 不修改 `quant_etl` 的数据集、manifest 或审计报告，不用当前成员名单回填历史。
-- 不负责生产推理、候选发布、交易执行或回测报告。
-- 不把训练 checkpoint 当作 Atropos 的推理输入。Atropos 只消费 Engine 和模型发布清单。
-
-## 上游数据契约
-
-Forge 只接受带有以下信息的数据集发布清单：
+Forge training must consume a dataset that `quant_etl` has published and marked accepted. The release manifest must identify at least:
 
 ```text
 dataset_version
@@ -39,11 +25,13 @@ end_date
 acceptance_status
 ```
 
-`acceptance_status` 不是通过状态、fingerprint 缺失、输入文件哈希不匹配或版本冲突时，训练入口必须 fail closed。训练代码不能绕过数据审计重新读取外部数据。
+A missing or non-accepted status, missing fingerprint, input hash mismatch, or incompatible schema/version must stop training. Forge must not reconstruct event baskets or sector membership from raw market files.
 
-## 模型发布契约
+## Training and export contract
 
-Forge 交付给 Atropos 的模型发布清单至少包含：
+Forge owns accepted-data loading, training splits, vocabulary construction when required by the accepted dataset contract, checkpoint management, export validation, and release manifests. Training implementations stay under their business domain in `src/recall/`, `src/rank/`, or `src/position_manage/`.
+
+A model release manifest delivered to Atropos must identify at least:
 
 ```text
 model_family
@@ -60,14 +48,18 @@ export_config
 validation_report
 ```
 
-Engine 发布前必须完成 checkpoint、ONNX 和 Engine 的结构校验，以及固定 fixture 上的输出一致性检查。清单缺失或哈希不匹配时，不能交给 Atropos 推理。
+Before release, validate the checkpoint, exported model structure, artifact checksums, and output consistency on fixed fixtures. Atropos consumes Engine artifacts and the release manifest. Training checkpoints are not production inference inputs.
 
-## 开发规则
+The repository currently has no unified model-training command. A new entrypoint must validate the accepted dataset manifest, record data lineage and configuration, write outputs under its business-specific `output/` path, and provide a validation command.
 
-- 共享模型组件放在 `models/components/`，共享训练能力放在 `training/`，业务语义保留在对应业务域。
-- 训练运行配置、checkpoint 和导出文件写入 `artifacts/`，不写入源码目录。
-- 训练入口必须记录完整数据血缘和配置，不允许在训练脚本内隐式读取机器私有路径。
-- 训练验证、checkpoint 选择和导出校验都必须使用固定的时间切分和明确版本，不能读取待评估区间的未来标签。
-- Atropos 的回测结果不能被 Forge 当作训练验收，模型训练报告和回测报告必须分开。
+## Inference boundary
 
-项目结构和训练规范见 [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)，当前交付状态见 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)。
+Atropos owns production inference, candidate generation, execution integration, and backtest reporting. Forge may validate its own training and export artifacts, but it must not add production inference or backtest code.
+
+## Repository boundary
+
+`docs/` contains documentation, JSON Schema files, and JSON examples only. Source code belongs in `api/`, `data/`, `src/`, `scripts/`, `tests/`, or `utils/`. Runtime datasets, logs, caches, checkpoints, model binaries, reports, and virtual environments remain local and ignored by Git.
+
+## Change review
+
+Every new file must identify its owning domain, input contract, configuration path, command entrypoint, output path, and validation command. A new top-level directory or cross-domain package requires an architecture document update in the same change.

@@ -6,7 +6,7 @@ import json
 import unittest
 from pathlib import Path
 
-from scripts.validate_rl_daily_record import validate
+from src.position_manage.daily_record_validation import validate
 
 
 ROOT = Path(__file__).resolve().parents[1]

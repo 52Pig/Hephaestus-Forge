@@ -11,7 +11,7 @@ from api.models import MLP
 from typing import Dict, List, Tuple, Optional, Any
 import numpy as np
 
-from config import ModelConfig
+from utils.config import ModelConfig
 
 
 from api.losses import MultiTaskObjective, build_target_criterion

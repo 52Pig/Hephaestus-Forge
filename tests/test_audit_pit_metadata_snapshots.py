@@ -1,6 +1,6 @@
 import json
 
-from scripts.audit_pit_metadata_snapshots import audit_tree
+from scripts.validation.audit_pit_metadata_snapshots import audit_tree
 
 
 def test_audit_tree_reports_quarantine_reasons_and_manifest(tmp_path):

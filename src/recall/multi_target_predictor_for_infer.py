@@ -8,7 +8,7 @@ import torch.nn as nn
 from typing import Dict, List, Optional, Tuple
 import numpy as np
 
-from config import ModelConfig
+from utils.config import ModelConfig
 
 
 class MultiTargetPredictor(nn.Module):

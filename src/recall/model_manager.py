@@ -12,7 +12,7 @@ from datetime import datetime
 from typing import Dict, List, Tuple, Optional, Any
 import pickle
 
-from config import Config
+from utils.config import Config
 from src.recall.multi_target_predictor import MultiTargetPredictor
 from src.position_manage.portfolio_optimizer import PPOPortfolioOptimizer
 
