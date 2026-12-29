@@ -33,6 +33,8 @@ The `output/` and `artifacts/` directories are local runtime locations and are i
 
 ## Local output
 
+[Phase 1 ranking](PROJECT_BOUNDARIES.md#ranking-handoff) uses `output/rank/{model_family}/{model_version}/runs/{run_id}/release_manifest.json`. The optional accepted dataset directory below is not a required copy of the quant_etl training dataset.
+
 | Path | Contents |
 | --- | --- |
 | `output/recall` | Recall logs, checkpoints, exports and reports |
