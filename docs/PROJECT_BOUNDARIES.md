@@ -1,5 +1,23 @@
 # Project Boundaries
 
+## Ranking handoff
+
+Phase 1 requires a single unsplit 2000–2025 dataset. `manifest.json` covers the full period. Forge owns the chronological training, validation and test split. Freeze boundaries before fitting, keep each session intact and mask labels unavailable at the applicable cutoff. Fit only on training data, select on validation, then evaluate the locked model on test data. Record prior use of historical dates.
+
+Pretrain on the full PIT market. Compare the frozen parent, pool-only training from scratch, pool fine-tuning and matched-step market continuation on identical frozen Atropos pools. Freeze selection before the final chronological test. Record fold-specific parent hashes and pool fingerprints. See [loader modes](DATA_BOUNDARY.md#planned-rank-loader).
+
+The Phase 1 training contract reads `quant_etl/output/rank/datasets/{version}/manifest.json` directly through a configured, read-only path. Verify acceptance, schema, version and hashes before loading. Do not select the newest directory or copy the dataset into Forge.
+
+Write each run under `Hephaestus-Forge/output/rank/{model_family}/{model_version}/runs/{run_id}/`. Keep logs, checkpoints, ONNX and TensorRT exports and training reports in `logs/`, `checkpoints/`, `exports/` and `reports/` respectively. Publish `release_manifest.json` at the run root only after validation. Resolve release paths relative to that root. Atropos reads the released Engine and a restricted as-of feature projection, then writes its own predictions and account reports. No generated files belong in Git.
+
+Use model_family for the network family and model_version for architecture and input/output revisions. Allocate a fresh run_id for retraining or rebuilding a signed release. Reference the parent run and weight digest for rebuilds. Keep checkpoints/{fold_id}/ and exports/{fold_id}/{build_id}/ separate. Bind each release to its market data components, view and projection hashes, configuration, effective intervals, transforms, hardware, CUDA, TensorRT, precision and artifact hashes. Publish once and keep the run immutable.
+
+Read full-market labels.parquet by projected columns. No persistent dataset copies or split-specific feature caches. Forge for pool experiments and Atropos for inference join candidates to the same-day full-market row index in `metadata/universe/`.
+
+Budget all concurrent writers per volume before launch and before checkpoint or export writes. Reserve max(20 GiB, 5% of volume capacity) beyond projected peak including staging. Stop safely if insufficient. Keep one rotating resumable checkpoint per active fold. Stage weights only at scheduled monitoring steps until locked test replay and curve verification finish. Keep the best weights, accepted exports, metrics and all signed dependencies. Reclaim only unreferenced temporary files owned by the run. Never prune previous releases automatically.
+
+These paths specify the planned ranking integration. They do not change the Word2Vec entrypoint.
+
 ## Project ownership
 
 | Project | Owns | Does not own |

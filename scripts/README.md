@@ -1,5 +1,7 @@
 # Script Entrypoints
 
+The [ranking handoff](../docs/PROJECT_BOUNDARIES.md#ranking-handoff) defines the planned training and export layout under `output/rank/{model_family}/{model_version}/runs/{run_id}/`. The recall commands below do not train the Phase 1 ranker.
+
 Validation and position-management audit commands live under `scripts/validation/` and `scripts/position_manage/`.
 
 ```bash

@@ -19,7 +19,7 @@ utils/      跨业务工具
 docs/       文档、契约说明、JSON Schema 和示例
 ```
 
-仓库根目录不放业务 Python 文件。运行产物放在本地 `output/` 或 `artifacts/`，两个目录都不能提交。
+仓库根目录不放业务 Python 文件。新运行产物只写本地 `output/`。历史 `artifacts/` 仍由 Git 忽略。
 
 ## 文件归属规则
 
@@ -73,4 +73,4 @@ The shared accepted-data loaders and contracts live directly under `data/`. Add 
 
 ## Local output layout
 
-Training files are separated by business domain under `output/recall/`, `output/rank/`, and `output/position/`. Framework diagnostics use `output/architecture/`. Accepted datasets use `output/datasets/accepted/`. Logs, checkpoints, exports, and reports stay in their domain directory. The root `output/` directory is ignored by Git.
+Training files are separated by business domain under `output/recall/`, `output/rank/`, and `output/position/`. Framework diagnostics use `output/architecture/`. Existing local datasets may use `output/datasets/accepted/`. [Phase 1 ranking](PROJECT_BOUNDARIES.md#ranking-handoff) reads the accepted quant_etl manifest in place and writes logs, checkpoints, exports and reports to `output/rank/{model_family}/{model_version}/runs/{run_id}/`. Git ignores the entire output tree.

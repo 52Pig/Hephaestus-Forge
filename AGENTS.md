@@ -50,6 +50,8 @@ Do not create `src/models/`, `src/data/`, `src/training/`, `src/experiments/`, o
 
 ## Local output layout
 
+For ranking, follow the [release contract](docs/PROJECT_BOUNDARIES.md#ranking-handoff). Read the configured quant_etl manifest in place. Write only to `output/rank/{model_family}/{model_version}/runs/{run_id}/` for each Phase 1 run.
+
 | Path | Contents |
 | --- | --- |
 | `output/recall/` | Recall logs, checkpoints, exports, and reports |
